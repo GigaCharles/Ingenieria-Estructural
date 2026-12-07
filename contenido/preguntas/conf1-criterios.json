@@ -1,0 +1,83 @@
+{
+  "titulo": "Criterios básicos de diseño sismorresistente (Conferencia 1)",
+  "preguntas": [
+    {
+      "id": "cf1-01", "tema": "conf1-criterios-sismo", "parcial": 1, "tipo": "correcta",
+      "enunciado": "Para que un sismo genere un tsunami, ¿qué conjunto de condiciones debe cumplirse?",
+      "opciones": ["Epicentro en tierra firme, M > 6 y foco profundo", "Epicentro bajo el océano o cerca, movimiento vertical del fondo marino, M > 7.5 y foco < 70 km", "Cualquier sismo de magnitud mayor que 7 en la costa", "Movimiento horizontal del fondo marino y foco > 70 km", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Las tres condiciones van juntas: epicentro bajo o cerca del océano, desplazamiento vertical del fondo y sismo grande (> 7.5) y superficial (< 70 km).",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, p. 11"
+    },
+    {
+      "id": "cf1-02", "tema": "conf1-criterios-sismo", "parcial": 1, "tipo": "ordenar",
+      "enunciado": "Ordene el recorrido de las fuerzas de inercia desde donde se generan hasta donde terminan.",
+      "opciones": ["Losa de piso", "Muros y/o columnas", "Cimentación", "Suelo"],
+      "respuesta": [0, 1, 2, 3],
+      "explicacion": "La fuerza de inercia nace en la masa (losas), baja por los elementos verticales a la cimentación y de ahí al suelo.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, p. 49"
+    },
+    {
+      "id": "cf1-03", "tema": "conf1-criterios-sismo", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál NO es una de las causas más comunes de daños en edificios según la conferencia?",
+      "opciones": ["Falla de la cimentación (licuefacción, deslizamiento)", "Estimación inadecuada de la demanda", "Detallado estructural no dúctil", "Uso de columnas más resistentes que las vigas", "Mala calidad de la construcción"],
+      "respuesta": 3,
+      "explicacion": "Columna fuerte - viga débil es justamente el criterio deseado. Lo peligroso es lo contrario (viga fuerte - columna débil), como en Banda Aceh 2004.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, pp. 20, 40-46"
+    },
+    {
+      "id": "cf1-04", "tema": "conf1-criterios-sismo", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada nivel de sismo de FEMA 350 con su definición.",
+      "opciones": { "izquierda": ["MPE (sismo probable máximo)", "DBE (sismo base de diseño)", "MCE (sismo considerado máximo)"], "derecha": ["50 % de excedencia en 50 años", "2/3 del MCE", "2 % de excedencia en 50 años"] },
+      "respuesta": [0, 1, 2],
+      "explicacion": "Son las filas de la matriz de desempeño de FEMA 350.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, p. 94"
+    },
+    {
+      "id": "cf1-05", "tema": "conf1-criterios-sismo", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Según FEMA 273-356, para pórticos de concreto reforzado en el nivel de Protección de la Vida, las derivas son:",
+      "opciones": ["1 % transitoria; permanente despreciable", "2 % transitoria; 1 % permanente", "4 % transitoria o permanente", "0.5 % transitoria; 0 % permanente", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "OI: 1 % transitoria, permanente despreciable. PV: 2 % transitoria, 1 % permanente. PC: 4 % transitoria o permanente.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, p. 98"
+    },
+    {
+      "id": "cf1-06", "tema": "conf1-criterios-sismo", "parcial": 1, "tipo": "vf",
+      "enunciado": "FEMA 350 y FEMA 450 son códigos de cumplimiento obligatorio.",
+      "respuesta": false,
+      "explicacion": "No son códigos: son recomendaciones que se van incorporando poco a poco a los códigos.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, p. 105"
+    },
+    {
+      "id": "cf1-07", "tema": "conf1-configuracion", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Un edificio con planta en L debe, según la conferencia:",
+      "opciones": ["Diseñarse con un R mayor", "Subdividirse en plantas simples y regulares mediante juntas sísmicas", "Construirse con columnas flotantes en la esquina", "Rigidizarse solo en el último piso", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Las plantas en T, L o curvas deben evitarse; si existen, se separan con juntas sísmicas en partes regulares.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, pp. 56-57"
+    },
+    {
+      "id": "cf1-08", "tema": "conf1-configuracion", "parcial": 2, "tipo": "relacionar",
+      "enunciado": "Relacione cada término con lo que le falta al entrepiso.",
+      "opciones": { "izquierda": ["Entrepiso débil", "Entrepiso suave"], "derecha": ["Resistencia", "Rigidez"] },
+      "respuesta": [0, 1],
+      "explicacion": "Débil = poca resistencia; suave = poca rigidez (caso Hospital Olive View, 1971).",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, pp. 62-66"
+    },
+    {
+      "id": "cf1-09", "tema": "conf1-configuracion", "parcial": 2, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de estas situaciones NO produce torsión en planta?",
+      "opciones": ["Más masa concentrada en un lado del edificio", "Elementos verticales distintos en uno o dos sentidos", "Edificio construido en terreno con pendiente", "Elementos verticales idénticos repartidos uniformemente en la planta", "NDLA"],
+      "respuesta": 3,
+      "explicacion": "Con elementos verticales idénticos y uniformes, todos los puntos del piso se desplazan lo mismo.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, pp. 79-82"
+    },
+    {
+      "id": "cf1-10", "tema": "conf1-configuracion", "parcial": 2, "tipo": "vf",
+      "enunciado": "Se recomienda evitar las columnas flotantes y mantener la columna continua hasta la cimentación.",
+      "respuesta": true,
+      "explicacion": "Las columnas flotantes y los miembros discontinuos son irregularidades verticales que deben evitarse.",
+      "fuente": "CONFERENCIA 1 Criterios Rev. 2024.pdf, pp. 68-69"
+    }
+  ]
+}

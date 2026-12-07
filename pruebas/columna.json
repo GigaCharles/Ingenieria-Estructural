@@ -1,0 +1,24 @@
+{
+  "modulo": "columna",
+  "casos": [
+    {
+      "nombre": "Ej. 2.4 · armado de la columna 40 × 40 con ρ = 1.25 %",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 33",
+      "entradas": { "origen": "directo", "rho": 1.25, "b": 40, "h": 40, "barra": 18 },
+      "resultados": { "As": "20", "nb": "7.87", "N": "8" }
+    },
+    {
+      "nombre": "Comprobación del diagrama: φPn,máx = 0.65 × 0.80 × [0.85 f'c (Ag − As) + fy As] con ρ = 1 %",
+      "fuente": "ACI 318-19 22.4.2.1 y 21.2.2 (fórmula de la norma; no es un ejemplo del profesor)",
+      "entradas": { "origen": "tabla", "norma": "nec", "alternancia": "no", "P_D": -1, "Ms_D": 0.1, "Mi_D": -0.1, "P_L": 0, "Ms_L": 0, "Mi_L": 0, "P_E": 0, "Ms_E": 0, "Mi_E": 0, "b": 40, "h": 40, "dp": 6, "nc": 3, "fc": 280, "fy": 4200, "barra": 18 },
+      "resultados": { "phiPnMax": "230.98", "rho": "1.00" }
+    },
+    {
+      "nombre": "Ej. 2.3 · combinación 1.4D + 1.7L+ en la columna exterior izquierda (pórtico calculado)",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 31",
+      "entradas": { "origen": "portico", "norma": "cec", "vanos": [6, 6, 6], "alturas": [3.5], "bViga": 0.3, "hViga": 0.6, "Ec": 2500000, "base": "empotrada", "qD": 2, "qL": 0.75, "fuerzas": [7], "eje": 1, "piso": 1, "b": 40, "h": 40, "dp": 6, "nc": 3, "fc": 280, "fy": 4200, "barra": 18 },
+      "resultados": { "Pu.0": "-11.12", "Mus.0": "6.03", "Mui.0": "-2.81" },
+      "explicacion": "DIFERENCIA CONOCIDA (−6 % en Mus). El profesor usa su modelo de SAP2000; aquí el pórtico se calcula con secciones brutas, bases empotradas y sin peso propio. Se probó con deformación por corte, inercias agrietadas (0.5 Ig vigas y 0.8 Ig columnas) y bases articuladas: ninguna reproduce sus valores. Además, el texto del Ej. 2.3 escribe la segunda combinación como 0.75(1.4D + 1.7L− + E+), sin el 1.87 del CEC (ec. 2.9a): hay que confirmar con el profesor."
+    }
+  ]
+}

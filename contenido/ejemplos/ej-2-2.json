@@ -1,0 +1,28 @@
+{
+  "id": "ej-2-2",
+  "titulo": "Ejemplo 2.2 · Acero a flexión de la viga del tramo 1 (30 × 60 cm)",
+  "capitulo": 2,
+  "parcial": 1,
+  "tema": "cap1-diseno-vigas",
+  "fuente": "CAPÍTULO 2 IE - 2025.pdf, pp. 26-27",
+  "enunciado": "Para la viga del tramo 1 (30 × 60 cm) del Ejemplo 2.1, determine el acero de refuerzo negativo y positivo a flexión.",
+  "datos": [
+    { "nombre": "Momentos (envolvente del Ej. 2.1)", "valor": "Mu− = −18.6 t·m; Mu+ = 10 t·m" },
+    { "nombre": "Sección", "valor": "b = 30 cm, h = 60 cm; r = 4 cm, estribo 1 cm, l = 1 cm" },
+    { "nombre": "Materiales", "valor": "fy = 4200 kg/cm²; f'c = 4000 psi (≈ 280 kg/cm²)" },
+    { "nombre": "Varilla", "valor": "φ18 mm (Ab = 2.54 cm²)" }
+  ],
+  "modulo": "viga-diseno",
+  "entradas": { "objetivo": "flexion", "redondeo": "si", "sismo": "especial", "Mneg": -18.6, "Mpos": 10, "b": 30, "h": 60, "r": 4, "est": 1, "l": 1, "fc": 280, "fy": 4200, "barra": 18 },
+  "pasos": [
+    { "seccion": "Paso 2: áreas de acero", "titulo": "Peralte efectivo", "formula": "d = h - r - e - l", "sustitucion": "d = 60 - 4 - 1 - 1", "resultado": "54", "unidad": "cm", "norma": "" },
+    { "seccion": "Paso 2: áreas de acero", "titulo": "Acero negativo", "formula": "A_s = \\dfrac{M_u}{3400\\,d}\\quad(1.4)", "sustitucion": "A_s^- = \\dfrac{18.6 \\times 10^5}{3400 \\times 54}", "resultado": "10.13", "unidad": "cm²", "norma": "Cap. 1 ec. (1.4); φ = j = 0.90" },
+    { "seccion": "Paso 2: áreas de acero", "titulo": "Acero positivo", "formula": "A_s = \\dfrac{M_u}{3400\\,d}", "sustitucion": "A_s^+ = \\dfrac{10 \\times 10^5}{3400 \\times 54}", "resultado": "5.45", "unidad": "cm²", "norma": "Cap. 1 ec. (1.4)" },
+    { "seccion": "Paso 2: áreas de acero", "titulo": "Acero mínimo", "formula": "A_{s,min} = 0.0033\\,b\\,d", "sustitucion": "A_{s,min} = 0.0033 \\times 30 \\times 54", "resultado": "5.35 → ok", "unidad": "cm²", "norma": "ACI 318-19 9.6.1.2 (14/fy)" },
+    { "seccion": "Paso 2: áreas de acero", "titulo": "Acero máximo", "formula": "\\rho_{max} = 0.75\\rho_b,\\quad \\rho_b = \\dfrac{0.85\\beta_1 f'_c}{f_y}\\left[\\dfrac{87000}{87000 + f_y}\\right]\\ (\\text{psi})", "sustitucion": "A_{s,max} = 0.0214 \\times 30 \\times 54", "resultado": "34.67 → ok", "unidad": "cm²", "norma": "Procedimiento de clase (ρ ≤ 0.75 ρb)" },
+    { "seccion": "Paso 3: armado", "titulo": "Varillas negativas", "formula": "n = \\dfrac{A_s}{A_b}", "sustitucion": "n^- = \\dfrac{10.13}{2.54} = 3.99", "resultado": "4 φ18 mm", "unidad": "", "norma": "", "nota": "2 continuas + 2 de refuerzo." },
+    { "seccion": "Paso 3: armado", "titulo": "Varillas positivas", "formula": "n = \\dfrac{A_s}{A_b}", "sustitucion": "n^+ = \\dfrac{5.45}{2.54} = 2.15", "resultado": "3 φ18 mm", "unidad": "", "norma": "", "nota": "2 continuas + 1 de refuerzo. Alternativa: 2 φ18 + 1 φ14." }
+  ],
+  "graficos": [],
+  "comentario": "La calculadora usa 14/4200 = 0.00333 para el acero mínimo (5.40 cm²) y ρmáx = 0.02142 sin redondear (34.70 cm²); el armado final es el mismo."
+}

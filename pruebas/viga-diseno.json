@@ -1,0 +1,24 @@
+{
+  "modulo": "viga-diseno",
+  "casos": [
+    {
+      "nombre": "Ej. 2.2 · acero a flexión de la viga del tramo 1 (30 × 60 cm)",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, pp. 26-27",
+      "entradas": { "objetivo": "flexion", "redondeo": "si", "sismo": "especial", "Mneg": -18.6, "Mpos": 10, "b": 30, "h": 60, "r": 4, "est": 1, "l": 1, "fc": 280, "fy": 4200, "barra": 18 },
+      "resultados": { "d": "54", "AsNeg": "10.13", "AsPos": "5.45", "AsMin": "5.35", "rhoMax": "0.0214", "AsMax": "34.67", "nNeg": "3.99", "NNeg": "4", "NPos": "3" },
+      "explicacion": "As,mín: el profesor usa 0.0033 (14/fy redondeado) y obtiene 5.35 cm²; el módulo usa 14/4200 = 0.00333 y obtiene 5.40 cm² (0.9 %). As,máx: el profesor redondea ρmáx = 0.0214 antes de multiplicar (34.67); el módulo usa 0.02142 (34.70). El armado (4φ18 y 3φ18) coincide."
+    },
+    {
+      "nombre": "Cap. 1 · tabla de Ku = 0.145 f'c",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 14",
+      "entradas": { "objetivo": "predimensionar", "Mneg": -18.6, "Mpos": 10, "b": 30, "r": 4, "est": 1, "l": 1, "fy": 4200 },
+      "variantes": [
+        { "entradas": { "fc": 210 }, "resultados": { "Ku": "30.45" } },
+        { "entradas": { "fc": 250 }, "resultados": { "Ku": "36.25" } },
+        { "entradas": { "fc": 280 }, "resultados": { "Ku": "40.60" } },
+        { "entradas": { "fc": 320 }, "resultados": { "Ku": "46.40" } },
+        { "entradas": { "fc": 350 }, "resultados": { "Ku": "50.75" } }
+      ]
+    }
+  ]
+}

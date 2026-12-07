@@ -1,0 +1,35 @@
+{
+  "nombre": "Losas en dos direcciones (Método 2)",
+  "parcial": 2,
+  "tablas": [
+    {
+      "id": "coeficientes",
+      "titulo": "Coeficientes de momento C del Método 2 (M = C·w·S²)",
+      "norma": "Método 2 · material de apoyo de la Tarea 7, Tabla 2.1",
+      "fuente": "Tarea 7 · material de apoyo «Cargas de gravedad», Tabla 2.1",
+      "etiquetaFilas": "Caso · momento",
+      "etiquetaColumnas": "m",
+      "columnas": [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, "Luz larga (todo m)"],
+      "filas": {
+        "1 · negativo en borde continuo": [0.033, 0.040, 0.048, 0.055, 0.063, 0.083, 0.033],
+        "1 · positivo": [0.025, 0.030, 0.036, 0.041, 0.047, 0.062, 0.025],
+        "2 · negativo en borde continuo": [0.041, 0.048, 0.055, 0.062, 0.069, 0.085, 0.041],
+        "2 · negativo en borde discontinuo": [0.021, 0.024, 0.027, 0.031, 0.035, 0.042, 0.021],
+        "2 · positivo": [0.031, 0.036, 0.041, 0.047, 0.052, 0.064, 0.031],
+        "3 · negativo en borde continuo": [0.049, 0.057, 0.064, 0.071, 0.078, 0.090, 0.049],
+        "3 · negativo en borde discontinuo": [0.025, 0.028, 0.032, 0.036, 0.039, 0.045, 0.025],
+        "3 · positivo": [0.037, 0.043, 0.048, 0.054, 0.059, 0.068, 0.037],
+        "4 · negativo en borde continuo": [0.058, 0.066, 0.074, 0.082, 0.090, 0.098, 0.058],
+        "4 · negativo en borde discontinuo": [0.029, 0.033, 0.037, 0.041, 0.045, 0.049, 0.029],
+        "4 · positivo": [0.044, 0.050, 0.056, 0.062, 0.068, 0.074, 0.044],
+        "5 · negativo en borde discontinuo": [0.033, 0.038, 0.043, 0.047, 0.053, 0.055, 0.033],
+        "5 · positivo": [0.050, 0.057, 0.064, 0.072, 0.080, 0.083, 0.050]
+      },
+      "notas": [
+        "m = S/L (luz corta / luz larga). La columna m = 0.5 vale para m ≤ 0.5.",
+        "Casos: 1 = panel interior; 2 = un borde discontinuo; 3 = dos bordes discontinuos; 4 = tres bordes discontinuos; 5 = cuatro bordes discontinuos.",
+        "Franja de columna: 2/3 del momento de la franja central. Si el negativo menor es menos del 80 % del mayor, se reparten 2/3 de la diferencia."
+      ]
+    }
+  ]
+}

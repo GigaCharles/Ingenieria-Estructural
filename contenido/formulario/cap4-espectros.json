@@ -1,0 +1,21 @@
+{
+  "titulo": "Espectros de diseño (Capítulo 4)",
+  "parcial": 1,
+  "capitulo": 4,
+  "formulas": [
+    { "nombre": "Período To (NEC)", "formula": "T_o = 0.10\\,F_s\\,\\dfrac{F_d}{F_a}", "norma": "NEC-SE-DS 3.3.1 · ec. (4.9)", "tema": "cap4-espectro-nec" },
+    { "nombre": "Período Tc (NEC)", "formula": "T_c = 0.55\\,F_s\\,\\dfrac{F_d}{F_a}", "norma": "NEC-SE-DS 3.3.1 · ec. (4.10)", "tema": "cap4-espectro-nec" },
+    { "nombre": "Región 1 NEC (T ≤ To)", "formula": "S_a = Z\\,F_a\\left[1+(\\eta-1)\\dfrac{T}{T_o}\\right]", "norma": "NEC-SE-DS 3.3.1 · ec. (4.11)", "tema": "cap4-espectro-nec" },
+    { "nombre": "Meseta NEC (To < T ≤ Tc)", "formula": "S_a = \\eta\\,Z\\,F_a", "norma": "NEC-SE-DS 3.3.1 · ec. (4.12)", "tema": "cap4-espectro-nec" },
+    { "nombre": "Rama descendente NEC (T > Tc)", "formula": "S_a = \\eta\\,Z\\,F_a\\left(\\dfrac{T_c}{T}\\right)^r,\\quad r = 1.0\\ (A\\text{ a }D),\\ 1.5\\ (E)", "norma": "NEC-SE-DS 3.3.1 · ec. (4.13)", "tema": "cap4-espectro-nec" },
+    { "nombre": "Espectro de desplazamientos NEC", "formula": "S_d = S_a\\,g\\left(\\dfrac{T}{2\\pi}\\right)^2,\\quad T_L = 2.4\\,F_d", "norma": "NEC-2015 · Cap. 4 Fig. 9, p. 21", "tema": "cap4-espectro-nec" },
+    { "nombre": "Parámetros ajustados ASCE", "formula": "S_{MS} = F_a\\,S_S,\\qquad S_{M1} = F_v\\,S_1", "norma": "ASCE 7-16 11.4.4 · ec. (4.1a, 4.1b)", "tema": "cap4-espectro-asce" },
+    { "nombre": "Parámetros de diseño ASCE", "formula": "S_{DS} = \\tfrac{2}{3}S_{MS},\\qquad S_{D1} = \\tfrac{2}{3}S_{M1}", "norma": "ASCE 7-16 11.4.5 · ec. (4.2a, 4.2b)", "tema": "cap4-espectro-asce" },
+    { "nombre": "Períodos Ts y T0 (ASCE)", "formula": "T_S = \\dfrac{S_{D1}}{S_{DS}},\\qquad T_0 = 0.2\\,T_S", "norma": "ASCE 7-16 11.4.6 · ec. (4.5, 4.3)", "tema": "cap4-espectro-asce" },
+    { "nombre": "Espectro ASCE por regiones", "formula": "S_a = \\begin{cases} S_{DS}(0.4+0.6\\,T/T_0) & T \\le T_0 \\\\ S_{DS} & T_0 < T \\le T_S \\\\ S_{D1}/T & T_S < T \\le T_L \\\\ S_{D1}T_L/T^2 & T > T_L \\end{cases}", "norma": "ASCE 7-16 11.4.6 · ec. (4.4, 4.6, 4.7, 4.8)", "tema": "cap4-espectro-asce" },
+    { "nombre": "Espectro inelástico NEC", "formula": "S_{a,inel} = \\dfrac{I\\,S_a}{R\\,\\phi_P\\,\\phi_E}", "norma": "NEC-SE-DS 6.3.2 · Cap. 4 p. 25", "tema": "cap4-espectro-inelastico" },
+    { "nombre": "Coeficiente sísmico ASCE", "formula": "C_s = \\dfrac{S_a}{R/I_e}", "norma": "ASCE 7-16 12.8.1.1 · Cap. 4 p. 25", "tema": "cap4-espectro-inelastico" },
+    { "nombre": "Cs mínimo ASCE", "formula": "C_{s,mín} = 0.044\\,S_{DS}\\,I_e \\ge 0.01;\\quad S_1 \\ge 0.6g:\\ C_{s,mín} \\ge \\dfrac{0.5\\,S_1}{R/I_e}", "norma": "ASCE 7-16 ec. 12.8-5 y 12.8-6 · ec. (4.14)", "tema": "cap4-espectro-inelastico" },
+    { "nombre": "Deriva de entrepiso", "formula": "\\theta_i = \\dfrac{\\Delta_i - \\Delta_{i-1}}{h_i} \\le \\theta_{adm}", "norma": "Cap. 4 p. 1 · ec. (3.2)", "tema": "cap4-espectro-inelastico" }
+  ]
+}

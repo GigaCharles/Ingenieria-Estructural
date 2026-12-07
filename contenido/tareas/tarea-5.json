@@ -1,0 +1,39 @@
+{
+  "id": "tarea-5",
+  "titulo": "Tarea 5 · Espectros de respuesta del sismo de Pedernales 2016",
+  "capitulo": 3,
+  "parcial": 1,
+  "tema": "cap3-espectro-respuesta",
+  "fuente": "Tarea No. 5.pdf (enunciado); resultados de la resolución de Carlos (resumen_resultados.csv)",
+  "enunciado": "Con los registros N-S y E-O de Pedernales (APED) y Guayaquil (AGYE) del sismo del 16 de abril de 2016 (Mw 7.8): 1) grafique los acelerogramas (una gráfica por ciudad); 2) los 4 espectros elásticos de aceleración en una gráfica; 3) los 4 espectros de seudo-desplazamiento en una gráfica; 4) comente las diferencias. Use PRISM u otro programa.",
+  "datos": [
+    { "nombre": "Estaciones", "valor": "APED (Pedernales) y AGYE (Guayaquil), componentes N-S y E-O" },
+    { "nombre": "Amortiguamiento", "valor": "β = 5 %" },
+    { "nombre": "Programa", "valor": "PRISM for Earthquake Engineering (o la calculadora de esta página)" },
+    { "nombre": "Fuente de los registros", "valor": "Red Nacional de Acelerógrafos del Instituto Geofísico (IG-EPN): https://www.igepn.edu.ec/red-nacional-de-acelerografos (dirección citada en 3.1 SISMOLOGIA). Los registros no se incluyen en esta página." }
+  ],
+  "pasos": [
+    { "seccion": "1) Procedimiento", "titulo": "Por cada registro", "formula": "S_d(T) = \\max|u(t)|;\\quad S_a = \\omega_n^2 S_d;\\quad PSV = \\omega_n S_d", "sustitucion": "", "resultado": "", "unidad": "", "norma": "Cap. 3 ec. (3.7) y (3.8)", "nota": "Cargue el archivo del registro, verifique sus unidades (cm/s² o g), corrija la línea base si hace falta y calcule el espectro para T de 0 a unos 5 s." },
+    { "seccion": "2) Resultados", "titulo": "Resumen de valores máximos", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Registro", "PGA (g)", "t de PGA (s)", "Sa máx (g)", "T de Sa máx (s)", "Sd máx (cm)", "T de Sd máx (s)"], "filas": [["APED N-S", "0.8284", "7.16", "3.4601", "0.14", "35.48", "3.80"], ["APED E-O", "1.4072", "7.34", "3.4186", "0.11", "50.12", "4.45"], ["AGYE N-S", "0.0235", "43.19", "0.0708", "0.18", "2.77", "5.80"], ["AGYE E-O", "0.0187", "49.61", "0.0533", "0.17", "2.14", "4.95"]] } },
+    { "seccion": "3) Comentario", "titulo": "Diferencias entre ciudades", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Pedernales está junto al epicentro: su PGA es unas 35 a 75 veces la de Guayaquil y su Sa máxima pasa de 3 g en períodos cortos (0.1-0.15 s). En Guayaquil la Sa máxima no llega a 0.1 g. En ambas ciudades Sd crece con el período; los máximos de Sd aparecen en períodos largos (4-6 s), donde los edificios altos son los que más se desplazan." }
+  ],
+  "graficos": [
+    { "titulo": "Sa máxima de cada registro y el período donde ocurre", "ejeX": "T (s)", "ejeY": "Sa (g)", "nombreX": "T", "unidadTxtX": "s", "nombreY": "Sa", "unidadY": "g",
+      "nota": "Valores de la tabla de resultados (su resolución con Newmark, β = 5 %). Para ver las curvas completas, cargue cada registro en la calculadora «Espectro de respuesta».",
+      "series": [
+        { "nombre": "APED N-S", "puntos": [{ "x": 0.14, "y": 3.4601 }], "marcadores": true, "color": 0 },
+        { "nombre": "APED E-O", "puntos": [{ "x": 0.11, "y": 3.4186 }], "marcadores": true, "color": 1 },
+        { "nombre": "AGYE N-S", "puntos": [{ "x": 0.18, "y": 0.0708 }], "marcadores": true, "color": 2 },
+        { "nombre": "AGYE E-O", "puntos": [{ "x": 0.17, "y": 0.0533 }], "marcadores": true, "color": 3 }
+      ] },
+    { "titulo": "Sd máximo de cada registro y el período donde ocurre", "ejeX": "T (s)", "ejeY": "Sd (cm)", "nombreX": "T", "unidadTxtX": "s", "nombreY": "Sd", "unidadY": "cm", "decimalesY": 2,
+      "series": [
+        { "nombre": "APED N-S", "puntos": [{ "x": 3.80, "y": 35.48 }], "marcadores": true, "color": 0 },
+        { "nombre": "APED E-O", "puntos": [{ "x": 4.45, "y": 50.12 }], "marcadores": true, "color": 1 },
+        { "nombre": "AGYE N-S", "puntos": [{ "x": 5.80, "y": 2.77 }], "marcadores": true, "color": 2 },
+        { "nombre": "AGYE E-O", "puntos": [{ "x": 4.95, "y": 2.14 }], "marcadores": true, "color": 3 }
+      ] }
+  ],
+  "comentario": "Los registros del Instituto Geofísico no se copian a la página. Para obtener los espectros aquí: abra la calculadora «Espectro de respuesta», pulse «Cargar archivo .txt» y elija el archivo de cada componente. Los valores de la tabla son los de su propia resolución en Python (método de Newmark), no del profesor."
+}

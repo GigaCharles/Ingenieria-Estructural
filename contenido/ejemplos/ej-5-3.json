@@ -1,0 +1,46 @@
+{
+  "id": "ej-5-3",
+  "titulo": "Ejemplo 5.3 · Edificio de 5 pisos: columna, cortante basal y fuerzas por piso (ASCE 7-16)",
+  "capitulo": 5,
+  "parcial": 2,
+  "tema": "cap5-distribucion-vertical",
+  "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 25-30",
+  "enunciado": "Edificio de 5 pisos. Planta con vanos de 6, 7 y 6 m en X (ejes A a D) y de 5, 4 y 4 m en Y (ejes 1 a 4). Primer piso de 4 m y los demás de 3 m. En X hay pórticos especiales; en Y, pórticos en los ejes B y C y muros de mampostería en los ejes A y D. a) Predimensione la columna C2. b) Calcule las fuerzas sísmicas por piso en cada dirección con ASCE 7-16.",
+  "datos": [
+    { "nombre": "Planta", "valor": "19 × 13 m = 247 m²" },
+    { "nombre": "Alturas", "valor": "4 + 3 + 3 + 3 + 3 = 16 m (52.48 ft)" },
+    { "nombre": "Cargas de terraza", "valor": "wD + wPP = 0.64 T/m², wL = 0.07 T/m²" },
+    { "nombre": "Cargas de pisos", "valor": "wD + wPP = 0.79 T/m², wL = 0.25 T/m²" },
+    { "nombre": "Hormigón", "valor": "f'c = 280 kgf/cm²" },
+    { "nombre": "Sitio", "valor": "Ss = 1.5 g, S1 = 0.6 g, clase E, Fa = 0.90, Fv = 2.40" },
+    { "nombre": "Sistemas", "valor": "X: pórticos especiales (R = 8). Y: muros especiales de mampostería reforzada A7 (R = 5)" }
+  ],
+  "modulo": "cortante",
+  "entradas": { "norma": "asce", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "sistemaASCE": "PCRM", "metodoTa": "promedio", "origenASCE": "calcular", "Ss": 1.5, "S1": 0.6, "sitio": "E", "FaManual": 0.9, "FvManual": 2.4, "Ie": 1.0, "R": 8, "CsAdoptado": 0.11 },
+  "entradasBase": { "norma": "asce", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "origenASCE": "calcular", "Ss": 1.5, "S1": 0.6, "sitio": "E", "FaManual": 0.9, "FvManual": 2.4, "Ie": 1.0 },
+  "casos": [
+    { "id": "x", "nombre": "Dirección X (pórticos, R = 8)", "entradas": { "sistemaASCE": "PCRM", "metodoTa": "promedio", "R": 8, "CsAdoptado": 0.11 } },
+    { "id": "y", "nombre": "Dirección Y (mampostería, R = 5)", "entradas": { "sistemaASCE": "otros", "metodoTa": "ct", "R": 5 } }
+  ],
+  "pasos": [
+    { "seccion": "a) Predimensionamiento de la columna C2", "titulo": "Área tributaria", "formula": "A_i = \\dfrac{7+6}{2} \\times \\dfrac{5+4}{2}", "sustitucion": "A_i = 6.5 \\times 4.5", "resultado": "29.25", "unidad": "m²", "norma": "" },
+    { "seccion": "a) Predimensionamiento de la columna C2", "titulo": "Reducción de carga viva", "formula": "L = L_o\\left(0.25 + \\dfrac{4.57}{\\sqrt{K_{LL}A_T}}\\right)", "sustitucion": "K_{LL}A_T = 4 \\times 29.25 = 117 > 37.16;\\quad L = 0.25\\left(0.25 + \\dfrac{4.57}{\\sqrt{117}}\\right)", "resultado": "0.17 (32 % menos)", "unidad": "T/m²", "norma": "ASCE 7-16 4.7.2", "nota": "La carga viva de la terraza no se reduce." },
+    { "seccion": "a) Predimensionamiento de la columna C2", "titulo": "Carga en la columna del piso 1", "formula": "P = (w_D + w_L)_{terraza}A_i + 4\\,(w_D + L)\\,A_i", "sustitucion": "P = (0.64 + 0.07)(29.25) + 4\\,(0.79 + 0.17)(29.25) = 20.77 + 4 \\times 28.08", "resultado": "133.09", "unidad": "T", "norma": "" },
+    { "seccion": "a) Predimensionamiento de la columna C2", "titulo": "Área de columna", "formula": "A_c = \\dfrac{P}{\\alpha\\,f'_c}\\quad(5.26)", "sustitucion": "A_c = \\dfrac{133.09}{0.21 \\times 0.28}", "resultado": "2264", "unidad": "cm²", "norma": "Cap. 5 Parte 1, pp. 25-27", "nota": "α = 0.17 esquinera, 0.20 exterior, 0.25 interior; se usa el promedio 0.21." },
+    { "seccion": "a) Predimensionamiento de la columna C2", "titulo": "Sección", "formula": "h = \\dfrac{A_c}{b}", "sustitucion": "b = 40\\ \\text{cm} \\Rightarrow h = 56.6\\ \\text{cm}", "resultado": "40 × 60", "unidad": "cm", "norma": "" },
+
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Período en X (pórticos)", "formula": "T_a = 0.016 \\times 52.48^{0.9} = 0.57;\\quad T_a = 0.1 \\times 5 = 0.5", "sustitucion": "T_x = \\dfrac{0.57 + 0.5}{2}", "resultado": "0.535", "unidad": "s", "norma": "ASCE 7-16 12.8.2.1" },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Período en Y (muros, «otros sistemas»)", "formula": "T_a = 0.02\\,h_n^{0.75}", "sustitucion": "T_y = 0.02 \\times 52.48^{0.75}", "resultado": "0.39", "unidad": "s", "norma": "ASCE 7-16 Tabla 12.8-2" },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Peso sísmico", "formula": "W_5 = 0.64 \\times 247;\\quad W_{1-4} = 0.79 \\times 247", "sustitucion": "W = 158 + 4 \\times 195", "resultado": "938", "unidad": "T", "norma": "ASCE 7-16 12.7.2" },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Parámetros de diseño", "formula": "S_{MS} = 0.90 \\times 1.5 = 1.35;\\quad S_{M1} = 2.40 \\times 0.6 = 1.44", "sustitucion": "S_{DS} = \\tfrac{2}{3}(1.35);\\quad S_{D1} = \\tfrac{2}{3}(1.44)", "resultado": "SDS = 0.90 g; SD1 = 0.96 g", "unidad": "", "norma": "ASCE 7-16 11.4.4 y 11.4.5" },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Coeficiente y cortante en X", "formula": "C_s = \\dfrac{0.90}{8} \\approx 0.11", "sustitucion": "\\text{Límite sup. } 0.22 \\text{ ok; mín. } 0.038 \\text{ ok};\\quad V_x = 0.11 \\times 938", "resultado": "103", "unidad": "T", "norma": "ASCE 7-16 12.8.1", "nota": "0.90/8 = 0.1125; el profesor sigue con 0.11." },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Coeficiente y cortante en Y", "formula": "C_s = \\dfrac{0.90}{5} = 0.18", "sustitucion": "\\text{Límite sup. } 0.49 \\text{ ok; mín. } 0.06 \\text{ ok};\\quad V_y = 0.18 \\times 938", "resultado": "169", "unidad": "T", "norma": "ASCE 7-16 12.8.1" },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Exponente k", "formula": "k = 0.75 + 0.5\\,T", "sustitucion": "k_x = 0.75 + 0.5 \\times 0.535 = 1.02;\\quad k_y = 1.0\\ (T_y \\le 0.5)", "resultado": "kx = 1.02; ky = 1.0", "unidad": "", "norma": "ASCE 7-16 12.8.3" },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Distribución en X (Σ W·h^k = 9603)", "formula": "F_x = \\dfrac{W_x h_x^k}{\\sum W_i h_i^k}\\,V", "sustitucion": "", "resultado": "", "unidad": "", "norma": "ASCE 7-16 12.8.3",
+      "tabla": { "columnas": ["Piso", "h (m)", "W (T)", "W·h^k", "Cv", "F (T)", "V (T)"], "filas": [["5", "16", "158", "2672", "0.28", "28.7", "28.7"], ["4", "13", "195", "2668", "0.28", "28.6", "57.3"], ["3", "10", "195", "2042", "0.21", "21.9", "79.2"], ["2", "7", "195", "1419", "0.15", "15.2", "94.4"], ["1", "4", "195", "802", "0.083", "8.6", "103.0"]], "muestra": "piso 5: 158 × 16^1.02 = 2672; Cv = 2672/9603 = 0.28; F = 0.28 × 103 = 28.7 T" } },
+    { "seccion": "b) Fuerzas sísmicas", "titulo": "Distribución en Y (Σ W·h = 9158)", "formula": "F_x = \\dfrac{W_x h_x}{\\sum W_i h_i}\\,V", "sustitucion": "", "resultado": "", "unidad": "", "norma": "ASCE 7-16 12.8.3",
+      "tabla": { "columnas": ["Piso", "W·h", "Cv", "F (T)", "V (T)"], "filas": [["5", "2528", "0.28", "46.70", "46.70"], ["4", "2535", "0.28", "46.80", "93.50"], ["3", "1950", "0.21", "36.00", "129.50"], ["2", "1365", "0.15", "25.20", "154.70"], ["1", "780", "0.085", "14.40", "169"]] } }
+  ],
+  "graficos": [{ "tipo": "modulo", "objetivo": "distribucion", "titulo": "Dirección X: fuerzas y cortante por piso" }],
+  "comentario": "La parte a) también se puede repetir en la calculadora «Predimensionamiento de columnas». En Y el período es menor y R también, por eso el cortante es mucho mayor (169 frente a 103 T)."
+}

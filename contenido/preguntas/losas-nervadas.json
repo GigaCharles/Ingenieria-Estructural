@@ -1,0 +1,58 @@
+{
+  "titulo": "Losas nervadas",
+  "preguntas": [
+    {
+      "id": "ln-01", "tema": "losas-nervadas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Para usar los coeficientes de momento del ACI en una losa nervada en una dirección, las luces adyacentes no deben diferir en más de:",
+      "opciones": ["10 %", "20 %", "30 %", "50 %", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Condiciones: dos o más vanos, luces adyacentes que no difieran más de 20 %, cargas uniformes, L ≤ 3D y elementos prismáticos.",
+      "fuente": "Material de apoyo de la Tarea 7 (coeficientes ACI); ACI 318-19 6.5.1"
+    },
+    {
+      "id": "ln-02", "tema": "losas-nervadas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "En un nervio continuo de más de dos vanos, el momento negativo en la cara exterior del primer apoyo interior es:",
+      "opciones": ["wu·ln²/24", "wu·ln²/14", "wu·ln²/10", "wu·ln²/16", "wu·ln²/11"],
+      "respuesta": 2,
+      "explicacion": "1/10 con más de dos vanos (1/9 con dos vanos). 1/24 es el apoyo exterior, 1/14 el positivo del vano extremo, 1/16 el positivo interior y 1/11 los demás apoyos interiores.",
+      "fuente": "Material de apoyo de la Tarea 7; ACI 318-19 Tabla 6.5.2"
+    },
+    {
+      "id": "ln-03", "tema": "losas-nervadas", "parcial": 2, "tipo": "completar",
+      "enunciado": "Losa nervada con wu = 1.25 T/m² y nervios cada 0.50 m. La carga por nervio es qu = ___ T/m.",
+      "respuesta": { "valor": 0.625, "tolerancia": 0.02 },
+      "explicacion": "qu = wu × separación = 1.25 × 0.50 = 0.625 T/m.",
+      "fuente": "Resolución de la Tarea 7, Losa 1"
+    },
+    {
+      "id": "ln-04", "tema": "losas-nervadas", "parcial": 2, "tipo": "vf",
+      "enunciado": "En el Método 2 para losas en dos direcciones, los momentos de la dirección larga se calculan con la luz larga L: M = C·w·L².",
+      "respuesta": false,
+      "explicacion": "Todos los momentos del Método 2 usan la luz corta S: M = C·w·S² (ec. 2.12), con el coeficiente de la columna «luz larga».",
+      "fuente": "Material de apoyo de la Tarea 7, ec. (2.12)"
+    },
+    {
+      "id": "ln-05", "tema": "losas-nervadas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "En el Método 2, el momento de la franja de columna es:",
+      "opciones": ["igual al de la franja central", "la mitad del de la franja central", "2/3 del de la franja central", "1.5 veces el de la franja central", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "La franja de columna toma 2/3 del momento de la franja central.",
+      "fuente": "Material de apoyo de la Tarea 7"
+    },
+    {
+      "id": "ln-06", "tema": "losas-nervadas", "parcial": 2, "tipo": "completar",
+      "enunciado": "Panel interior cuadrado (m = 1, caso 1) con wu = 1.40 T/m² y S = 8 m. El coeficiente del negativo continuo es 0.033. El momento negativo es M = ___ T·m/m.",
+      "respuesta": { "valor": 2.957, "tolerancia": 0.02 },
+      "explicacion": "M = 0.033 × 1.40 × 8² = 0.033 × 89.6 = 2.957 T·m/m.",
+      "fuente": "Material de apoyo de la Tarea 7, Tabla 2.1; resolución de la Tarea 7"
+    },
+    {
+      "id": "ln-07", "tema": "losas-nervadas", "parcial": 2, "tipo": "incorrecta",
+      "enunciado": "Sobre el diseño de un nervio, ¿cuál enunciado es falso?",
+      "opciones": ["En el momento positivo trabaja a compresión la loseta", "En el momento negativo trabaja a compresión solo el nervio (bw)", "El ACI permite tomar un Vc 10 % mayor en nervaduras", "Si el nervio no resiste el cortante, se maciza junto a la viga", "La luz para los coeficientes es la distancia entre ejes de vigas"],
+      "respuesta": 4,
+      "explicacion": "Los coeficientes del ACI usan la luz libre ln (entre caras de apoyos), no la distancia entre ejes.",
+      "fuente": "Material de apoyo de la Tarea 7; ACI 318-19 6.5.2 y 9.8.1.5"
+    }
+  ]
+}

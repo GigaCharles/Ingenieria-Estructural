@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estudio IE</title>
+  <meta name="description" content="Estudio y práctica diaria de Ingeniería Estructural (UCSG): teoría, ejemplos, tareas, práctica y calculadoras.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    try { var t = JSON.parse(localStorage.getItem('ie-estudio-v1') || '{}').ajustes?.tema; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--acento)"/><path d="M7 24V12l9-5 9 5v12M11 24v-8h10v8M7 16h18" fill="none" stroke="var(--acento-texto)" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Estudio IE</span>
+    </a>
+    <div class="espacio"></div>
+    <div class="controles">
+      <div class="segmentado" id="filtro-parcial" role="group" aria-label="Filtrar por parcial">
+        <button data-parcial="todos">Todo</button><button data-parcial="1">P1</button><button data-parcial="2">P2</button>
+      </div>
+      <div class="segmentado" id="selector-unidades" role="group" aria-label="Sistema de unidades">
+        <button data-unidades="SI" title="SI: kN, MPa, m">SI</button><button data-unidades="tecnico" title="Técnico: T, kgf/cm², m">Téc</button>
+      </div>
+      <button class="boton-icono" id="boton-tema" title="Cambiar modo claro u oscuro" aria-label="Cambiar modo claro u oscuro"></button>
+    </div>
+  </header>
+  <div class="contenedor">
+    <nav class="lateral" id="lateral" aria-label="Secciones"></nav>
+    <main id="vista" tabindex="-1"><p class="vacio">Cargando…</p></main>
+  </div>
+  <nav class="menu-movil" id="menu-movil" aria-label="Secciones"></nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" defer></script>  <script type="module" src="js/app.js"></script>
+</body>
+</html>

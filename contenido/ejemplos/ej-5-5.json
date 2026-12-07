@@ -1,0 +1,29 @@
+{
+  "id": "ej-5-5",
+  "titulo": "Ejemplo 5.5 · Distribución horizontal del cortante con torsión (piso 4)",
+  "capitulo": 5,
+  "parcial": 2,
+  "tema": "cap5-distribucion-horizontal",
+  "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 40-52 (numeración del capítulo)",
+  "enunciado": "Para el piso 4 del edificio del Ej. 5.3, reparta el cortante de piso entre los pórticos y muros de cada dirección, incluyendo la torsión.",
+  "datos": [
+    { "nombre": "Cortantes del piso 4", "valor": "Vx = 57.3 T, Vy = 93.5 T (Ej. 5.3)" },
+    { "nombre": "Columnas", "valor": "Ic = 213 300 cm⁴ → kc = 711" },
+    { "nombre": "Vigas 25 × 55", "valor": "I = 346 615 cm⁴ → kl = 578 (6 m) y 495 (7 m)" },
+    { "nombre": "Vigas del eje 4 (25 × 70)", "valor": "I = 714 600 cm⁴ → 1191 (6 m) y 1021 (7 m)" },
+    { "nombre": "Vigas de los ejes B y C", "valor": "693 (5 m) y 867 (4 m)" }
+  ],
+  "pasos": [
+    { "seccion": "1) Rigideces de piso (fórmula de Wilbur)", "titulo": "Pórticos en X", "formula": "R_n = \\dfrac{48E}{h_n\\left(\\dfrac{4h_n}{\\sum K_c} + \\dfrac{h_m+h_n}{\\sum K_{lm}} + \\dfrac{h_n+h_o}{\\sum K_{ln}}\\right)}", "sustitucion": "K_{1x} = K_{2x} = K_{3x} = 0.14E;\\quad K_{4x} = 0.21E", "resultado": "", "unidad": "", "norma": "Cap. 5 Parte 3 (1.5 a 1.8)", "nota": "El pórtico del eje 4 tiene vigas más peraltadas (25 × 70), por eso es más rígido." },
+    { "seccion": "1) Rigideces de piso (fórmula de Wilbur)", "titulo": "Pórticos y muros en Y", "formula": "", "sustitucion": "K_{By} = K_{Cy} = 0.17E;\\quad K_{Ay} = K_{Dy} = 1.5E\\ (\\text{muros})", "resultado": "", "unidad": "", "norma": "" },
+    { "seccion": "2) Centros de masa y de rigidez", "titulo": "Centro de masas", "formula": "", "sustitucion": "CM = (9.5;\\ 6.5)\\ \\text{m}", "resultado": "", "unidad": "", "norma": "" },
+    { "seccion": "2) Centros de masa y de rigidez", "titulo": "Centro de rigidez", "formula": "X_T = \\dfrac{\\sum K_{iy}x_i}{\\sum K_{iy}},\\quad Y_T = \\dfrac{\\sum K_{ix}y_i}{\\sum K_{ix}}\\quad(5.30)", "sustitucion": "CR = (9.5;\\ 5.56)\\ \\text{m}", "resultado": "", "unidad": "", "norma": "", "nota": "En X la planta es simétrica; en Y el eje 4 rígido corre el CR." },
+    { "seccion": "3) Torsión", "titulo": "Excentricidades de diseño", "formula": "e_d = e + 0.05\\,L\\quad(5.34)", "sustitucion": "e_{x,d} = 0 + 0.05 \\times 19 = 0.95;\\quad e_{y,d} = (6.5 - 5.56) + 0.05 \\times 13 = 1.59", "resultado": "", "unidad": "m", "norma": "ASCE 7-16 12.8.4.2" },
+    { "seccion": "3) Torsión", "titulo": "Momentos torsores", "formula": "M_t = V\\,e\\quad(5.31)", "sustitucion": "M_{tx} = 57.3 \\times 1.59 = 91.1;\\quad M_{ty} = 93.5 \\times 0.95 = 88.8", "resultado": "", "unidad": "T·m", "norma": "" },
+    { "seccion": "3) Torsión", "titulo": "Momento polar de rigidez", "formula": "I_p = \\sum K_{iy}x_{it}^2 + \\sum K_{ix}y_{it}^2", "sustitucion": "", "resultado": "290.3", "unidad": "", "norma": "" },
+    { "seccion": "4) Cortantes finales", "titulo": "Sismo en X: pórticos 1 a 4", "formula": "V_{ix} = \\dfrac{K_{ix}}{\\sum K_{ix}}V_x + \\dfrac{K_{ix}\\,y_{it}}{I_p}\\,V_x\\,e_y\\quad(5.29,\\ 5.32)", "sustitucion": "", "resultado": "13.03; 12.81; 12.63; 18.73", "unidad": "T", "norma": "" },
+    { "seccion": "4) Cortantes finales", "titulo": "Sismo en Y: ejes A a D", "formula": "", "sustitucion": "", "resultado": "37.64; 4.62; 4.98; 46.36", "unidad": "T", "norma": "", "nota": "Los muros de mampostería (A y D) se llevan casi todo el cortante en Y porque son unas 9 veces más rígidos que los pórticos." }
+  ],
+  "graficos": [],
+  "comentario": "No hay calculadora para este ejemplo; los valores son los de la diapositiva."
+}

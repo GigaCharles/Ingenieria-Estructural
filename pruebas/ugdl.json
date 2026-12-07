@@ -1,0 +1,18 @@
+{
+  "modulo": "ugdl",
+  "casos": [
+    {
+      "nombre": "Ej. 3.1 a) y 3.2 a) · Tanque de agua",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, pp. 11 y 13",
+      "entradas": { "sistema": "ingles", "datos": "periodo", "objetivo": "fuerza", "Wk": 720, "T": 0.5, "beta": 5, "Saft": 26.25, "Hft": 50 },
+      "resultados": { "F": "587", "FW": "0.82", "Mv": "29350" },
+      "explicacion": "El profesor redondea F = 587 kip antes de calcular Mv = 587 × 50 = 29350 kip·pie; el módulo usa F = 586.96 kip (Mv = 29348, diferencia 0.01 %)."
+    },
+    {
+      "nombre": "Ej. 3.1 b) y 3.2 b) · Restaurante",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, pp. 11 y 13",
+      "entradas": { "sistema": "ingles", "datos": "periodo", "objetivo": "fuerza", "Wk": 2400, "T": 1.0, "beta": 10, "Saft": 11.25, "Hft": 250 },
+      "resultados": { "F": "838.51", "FW": "0.35", "Mv": "209627.5" }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ej-3-1",
+  "titulo": "Ejemplos 3.1 y 3.2 · Fuerza sísmica, cortante basal y volcamiento con el espectro de El Centro",
+  "capitulo": 3,
+  "parcial": 1,
+  "tema": "cap3-oscilador",
+  "fuente": "CAPITULO 3 - IE 2024.pdf, pp. 11-13 (tomado de Taranath 1988)",
+  "enunciado": "Para un tanque de agua y un restaurante elevado, determine la fuerza sísmica de diseño con el espectro de El Centro 1940 (Ej. 3.1), y luego el cortante basal y el momento de volcamiento (Ej. 3.2).",
+  "datos": [
+    { "nombre": "Tanque", "valor": "W = 720 kip; T = 0.5 s; β = 5 %; H = 50 pie" },
+    { "nombre": "Restaurante", "valor": "W = 2400 kip; T = 1.0 s; β = 10 %; H = 250 pie" },
+    { "nombre": "Gravedad", "valor": "g = 32.2 pie/s²" }
+  ],
+  "modulo": "ugdl",
+  "entradasBase": { "sistema": "ingles", "datos": "periodo", "objetivo": "fuerza" },
+  "casos": [
+    { "id": "tanque", "nombre": "a) Tanque de agua", "entradas": { "Wk": 720, "T": 0.5, "beta": 5, "Saft": 26.25, "Hft": 50 } },
+    { "id": "restaurante", "nombre": "b) Restaurante", "entradas": { "Wk": 2400, "T": 1.0, "beta": 10, "Saft": 11.25, "Hft": 250 } }
+  ],
+  "pasos": [
+    { "seccion": "a) Tanque de agua", "titulo": "Aceleración espectral (de la gráfica)", "formula": "T = 0.5\\ s,\\ \\beta = 5\\%", "sustitucion": "", "resultado": "26.25", "unidad": "pie/s²", "norma": "Espectro de El Centro 1940" },
+    { "seccion": "a) Tanque de agua", "titulo": "Fuerza sísmica", "formula": "F = m\\,\\ddot u = \\dfrac{W}{g}S_a\\quad(3.1)", "sustitucion": "F = \\dfrac{720}{32.2} \\times 26.25", "resultado": "587", "unidad": "kip", "norma": "Cap. 3 ec. (3.1)" },
+    { "seccion": "a) Tanque de agua", "titulo": "Fracción del peso", "formula": "\\dfrac{F}{W} = \\dfrac{S_a}{g}", "sustitucion": "\\dfrac{587}{720} = \\dfrac{26.25}{32.2}", "resultado": "0.82", "unidad": "", "norma": "" },
+    { "seccion": "a) Tanque de agua", "titulo": "Cortante basal y volcamiento (Ej. 3.2)", "formula": "V = F;\\quad M_v = F\\,H\\quad(3.9)", "sustitucion": "M_v = 587 \\times 50", "resultado": "29 350", "unidad": "kip·pie", "norma": "Cap. 3 ec. (3.9)" },
+    { "seccion": "b) Restaurante", "titulo": "Aceleración espectral (de la gráfica)", "formula": "T = 1.0\\ s,\\ \\beta = 10\\%", "sustitucion": "", "resultado": "11.25", "unidad": "pie/s²", "norma": "Espectro de El Centro 1940" },
+    { "seccion": "b) Restaurante", "titulo": "Fuerza sísmica", "formula": "F = \\dfrac{W}{g}S_a", "sustitucion": "F = \\dfrac{2400}{32.2} \\times 11.25", "resultado": "838.51", "unidad": "kip", "norma": "Cap. 3 ec. (3.1)" },
+    { "seccion": "b) Restaurante", "titulo": "Fracción del peso", "formula": "\\dfrac{F}{W} = \\dfrac{S_a}{g}", "sustitucion": "\\dfrac{838.51}{2400} = \\dfrac{11.25}{32.2}", "resultado": "0.35", "unidad": "", "norma": "" },
+    { "seccion": "b) Restaurante", "titulo": "Cortante basal y volcamiento (Ej. 3.2)", "formula": "M_v = F\\,H", "sustitucion": "M_v = 838.51 \\times 250", "resultado": "209 627.5", "unidad": "kip·pie", "norma": "Cap. 3 ec. (3.9)" }
+  ],
+  "graficos": [],
+  "comentario": "El restaurante tiene más amortiguamiento (10 %) y un período mayor, por eso su Sa es mucho menor que la del tanque."
+}

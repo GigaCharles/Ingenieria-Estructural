@@ -1,0 +1,124 @@
+{
+  "id": "nec-se-ds",
+  "nombre": "NEC-SE-DS 2015 · Peligro sísmico",
+  "parcial": 1,
+  "tablas": [
+    {
+      "id": "zonas",
+      "titulo": "Factor de zona sísmica Z",
+      "norma": "NEC-SE-DS 3.1.1, Tabla 1",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 16",
+      "etiquetaFilas": "Zona",
+      "etiquetaColumnas": "",
+      "columnas": ["Z", "Peligro sísmico"],
+      "filas": {
+        "I": [0.15, "Intermedia"],
+        "II": [0.25, "Alta"],
+        "III": [0.30, "Alta"],
+        "IV": [0.35, "Alta"],
+        "V": [0.40, "Alta"],
+        "VI": [0.50, "Muy alta (Z ≥ 0.50)"]
+      },
+      "notas": ["Para el valor de Z de cada población, ver NEC-SE-DS sección 10.2."]
+    },
+    {
+      "id": "Fa",
+      "titulo": "Coeficiente de sitio Fa (amplifica aceleraciones en período corto)",
+      "norma": "NEC-SE-DS 3.2.2 a), Tabla 3",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 18",
+      "etiquetaFilas": "Suelo",
+      "etiquetaColumnas": "Z",
+      "columnas": [0.15, 0.25, 0.30, 0.35, 0.40, 0.50],
+      "filas": {
+        "A": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+        "B": [1, 1, 1, 1, 1, 1],
+        "C": [1.4, 1.3, 1.25, 1.23, 1.2, 1.18],
+        "D": [1.6, 1.4, 1.3, 1.25, 1.2, 1.12],
+        "E": [1.8, 1.4, 1.25, 1.1, 1.0, 0.85]
+      },
+      "notas": ["La columna 0.50 corresponde a Z ≥ 0.50 (zona VI).", "Suelo F: requiere estudio de sitio (NEC-SE-DS 10.5.4)."]
+    },
+    {
+      "id": "Fd",
+      "titulo": "Coeficiente de sitio Fd (amplifica desplazamientos)",
+      "norma": "NEC-SE-DS 3.2.2 b), Tabla 4",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 18",
+      "etiquetaFilas": "Suelo",
+      "etiquetaColumnas": "Z",
+      "columnas": [0.15, 0.25, 0.30, 0.35, 0.40, 0.50],
+      "filas": {
+        "A": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+        "B": [1, 1, 1, 1, 1, 1],
+        "C": [1.36, 1.28, 1.19, 1.15, 1.11, 1.06],
+        "D": [1.62, 1.45, 1.36, 1.28, 1.19, 1.11],
+        "E": [2.1, 1.75, 1.7, 1.65, 1.6, 1.5]
+      },
+      "notas": ["Suelo F: requiere estudio de sitio (NEC-SE-DS 10.6.4)."]
+    },
+    {
+      "id": "Fs",
+      "titulo": "Coeficiente de sitio Fs (comportamiento no lineal del suelo)",
+      "norma": "NEC-SE-DS 3.2.2 c), Tabla 5",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 19",
+      "etiquetaFilas": "Suelo",
+      "etiquetaColumnas": "Z",
+      "columnas": [0.15, 0.25, 0.30, 0.35, 0.40, 0.50],
+      "filas": {
+        "A": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+        "B": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+        "C": [0.85, 0.94, 1.02, 1.06, 1.11, 1.23],
+        "D": [1.02, 1.06, 1.11, 1.19, 1.28, 1.40],
+        "E": [1.5, 1.6, 1.7, 1.8, 1.9, 2.0]
+      },
+      "notas": []
+    },
+    {
+      "id": "eta",
+      "titulo": "Razón de amplificación espectral η",
+      "norma": "NEC-SE-DS 3.3.1",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 19",
+      "etiquetaFilas": "Región",
+      "etiquetaColumnas": "",
+      "columnas": ["η", "Provincias"],
+      "filas": {
+        "costa": [1.8, "Costa, excepto Esmeraldas"],
+        "sierra": [2.48, "Sierra, Esmeraldas y Galápagos"],
+        "oriente": [2.6, "Oriente"]
+      },
+      "notas": ["η es la razón entre Sa (T = 0.1 s) y el PGA para el período de retorno seleccionado."]
+    },
+    {
+      "id": "suelos",
+      "titulo": "Tipos de perfil de suelo",
+      "norma": "NEC-SE-DS 3.2.1, Tabla 2",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 17",
+      "etiquetaFilas": "Perfil",
+      "etiquetaColumnas": "",
+      "columnas": ["Descripción", "Criterio"],
+      "filas": {
+        "A": ["Roca competente", "Vs ≥ 1500 m/s"],
+        "B": ["Roca de rigidez media", "1500 m/s > Vs ≥ 760 m/s"],
+        "C": ["Suelo muy denso o roca blanda", "760 m/s > Vs ≥ 360 m/s, o N ≥ 50, o Su ≥ 100 kPa"],
+        "D": ["Suelo rígido", "360 m/s > Vs ≥ 180 m/s, o 50 > N ≥ 15, o 100 kPa > Su ≥ 50 kPa"],
+        "E": ["Suelo blando", "Vs < 180 m/s, o más de 3 m de arcillas blandas (IP > 20, w ≥ 40 %, Su < 50 kPa)"],
+        "F": ["Requiere evaluación en sitio", "F1 a F6: licuables, turbas, arcillas de alta plasticidad, rellenos sin control, etc."]
+      },
+      "notas": []
+    },
+    {
+      "id": "importancia",
+      "titulo": "Coeficiente de importancia I",
+      "norma": "NEC-SE-DS 4.1, Tabla 6",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 24",
+      "etiquetaFilas": "Categoría",
+      "etiquetaColumnas": "",
+      "columnas": ["I", "Ejemplos"],
+      "filas": {
+        "Edificaciones esenciales": [1.5, "Hospitales, bomberos, policía, torres de control aéreo, centros de emergencia"],
+        "Ocupación especial": [1.3, "Escuelas, iglesias, museos y centros que albergan más de 300 personas"],
+        "Otras estructuras": [1.0, "Todas las demás (oficinas, viviendas)"]
+      },
+      "notas": []
+    }
+  ]
+}

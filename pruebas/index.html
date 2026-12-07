@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de módulos</title>
+  <style>
+    :root { --fondo: #f7f8f7; --superficie: #fff; --texto: #1c2321; --suave: #5d6866; --linea: #dfe4e2; --ok: #0a7d32; --aprox: #9a6400; --falla: #c0392b; }
+    @media (prefers-color-scheme: dark) { :root { --fondo: #121615; --superficie: #1b2120; --texto: #e7ecea; --suave: #9aa6a3; --linea: #2c3533; --ok: #4cc27a; --aprox: #e0a63a; --falla: #ef6f62; } }
+    body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--texto); }
+    main { max-width: 980px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    h2 { font-size: 1.05rem; margin: 28px 0 4px; }
+    .suave { color: var(--suave); font-size: .9rem; }
+    .resumen { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; font-weight: 600; }
+    .tabla { overflow-x: auto; background: var(--superficie); border: 1px solid var(--linea); border-radius: 10px; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .9rem; }
+    th, td { padding: 6px 10px; border-bottom: 1px solid var(--linea); text-align: left; white-space: nowrap; }
+    th { color: var(--suave); font-weight: 600; }
+    .ok { color: var(--ok); } .aprox { color: var(--aprox); } .falla { color: var(--falla); }
+    .nota { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--aprox); background: var(--superficie); border-radius: 0 8px 8px 0; font-size: .9rem; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pruebas de los módulos de cálculo</h1>
+  <p class="suave">Cada módulo se compara con los ejemplos resueltos. Verde: coincide al redondear a los decimales publicados. Ámbar: diferencia menor a 2 % (se explica la causa). Rojo: diferencia mayor a 2 %. <a href="../">Volver al sitio</a></p>
+  <div id="resultado">Ejecutando…</div>
+</main>
+<script type="module" src="ejecutar.js"></script>
+</body>
+</html>

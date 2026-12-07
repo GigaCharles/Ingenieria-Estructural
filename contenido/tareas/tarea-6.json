@@ -1,0 +1,88 @@
+{
+  "id": "tarea-6",
+  "titulo": "Tarea 6 · Espectros de diseño ASCE 7-16 y NEC-2015 en Pedernales",
+  "capitulo": 4,
+  "parcial": 1,
+  "tema": "cap4-espectro-nec",
+  "fuente": "Tarea # 6.pdf (enunciado); resolución: Tarea 6 - Espectros de diseño ASCE 7-16 y NEC 2015 (Pedernales).docx",
+  "enunciado": "Edificio de oficinas en Pedernales. 1) Espectros elásticos de diseño para clases de sitio A a E según a) ASCE 7-16 (adoptar Ss y S1) y b) NEC-2015. 2) Espectros inelásticos para pórticos resistentes a momento (R = 8 en ambas normas). 3) Comparar los espectros elásticos y analizar semejanzas y diferencias. Período máximo: 3.5 s.",
+  "datos": [
+    { "nombre": "Uso", "valor": "Oficinas · ASCE riesgo II, Ie = 1.0 · NEC otras estructuras, I = 1.0" },
+    { "nombre": "Peligro ASCE 7-16", "valor": "Ss = 1.50 g, S1 = 0.60 g (valores por defecto, Fig. 21.2-1; los mapas USGS no cubren Ecuador)" },
+    { "nombre": "Peligro NEC-2015", "valor": "Z = 0.50 (zona VI), Costa: η = 1.8" },
+    { "nombre": "Sistema", "valor": "Pórticos especiales resistentes a momento, R = 8; NEC regular: φP = φE = 1.0" },
+    { "nombre": "Período máximo", "valor": "3.5 s (TL > 3.5 s, no se usa la región 4 del ASCE)" }
+  ],
+  "modulo": "espectros",
+  "entradasBase": { "objetivo": "inelastico", "Ss": 1.5, "S1": 0.6, "Z": 0.50, "region": "costa", "R": 8, "I": 1.0, "Ie": 1.0, "phiP": 1, "phiE": 1, "Tmax": 3.5, "paso": 0.25 },
+  "casos": [
+    { "id": "asce-A", "nombre": "ASCE 7-16 · sitio A", "entradas": { "norma": "asce", "sitio": "A" } },
+    { "id": "asce-B", "nombre": "ASCE 7-16 · sitio B", "entradas": { "norma": "asce", "sitio": "B" } },
+    { "id": "asce-C", "nombre": "ASCE 7-16 · sitio C", "entradas": { "norma": "asce", "sitio": "C" } },
+    { "id": "asce-D", "nombre": "ASCE 7-16 · sitio D", "entradas": { "norma": "asce", "sitio": "D" } },
+    { "id": "asce-E", "nombre": "ASCE 7-16 · sitio E", "entradas": { "norma": "asce", "sitio": "E", "FaManual": 1.2, "FvManual": 2.0 } },
+    { "id": "nec-A", "nombre": "NEC-2015 · suelo A", "entradas": { "norma": "nec", "suelo": "A" } },
+    { "id": "nec-B", "nombre": "NEC-2015 · suelo B", "entradas": { "norma": "nec", "suelo": "B" } },
+    { "id": "nec-C", "nombre": "NEC-2015 · suelo C", "entradas": { "norma": "nec", "suelo": "C" } },
+    { "id": "nec-D", "nombre": "NEC-2015 · suelo D", "entradas": { "norma": "nec", "suelo": "D" } },
+    { "id": "nec-E", "nombre": "NEC-2015 · suelo E", "entradas": { "norma": "nec", "suelo": "E" } }
+  ],
+  "pasos": [
+    { "seccion": "1a) Espectros elásticos ASCE 7-16", "titulo": "Coeficientes de sitio Fa y Fv", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "ASCE 7-16 Tablas 11.4-1 y 11.4-2",
+      "nota": "Columna Ss ≥ 1.5 y columna S1 ≥ 0.6. (*) y (**) Sitio E: la tabla del ASCE 7-16 remite a 11.4.8. Esta resolución (no es del profesor) toma Fa del sitio C (Excepción 1 de 11.4.8) y Fv = 2.0 (Suplemento N.° 1 del ASCE 7-16, según la resolución). POR CONFIRMAR con el profesor: en el Ej. 5.3 él usa Fa = 0.90 y Fv = 2.40 (valores del ASCE 7-10), que es lo que la calculadora usa por defecto.",
+      "tabla": { "columnas": ["Sitio", "Fa", "Fv"], "filas": [["A", "0.8", "0.8"], ["B", "0.9", "0.8"], ["C", "1.2", "1.4"], ["D", "1.0", "1.7"], ["E", "1.2 (*)", "2.0 (**)"]] } },
+    { "seccion": "1a) Espectros elásticos ASCE 7-16", "titulo": "Cálculo de muestra · sitio D", "formula": "S_{MS} = F_a S_S \\quad S_{M1} = F_v S_1 \\quad S_{DS} = \\tfrac{2}{3}S_{MS} \\quad S_{D1} = \\tfrac{2}{3}S_{M1}", "sustitucion": "S_{MS} = 1.0 \\times 1.5 = 1.500;\\ S_{M1} = 1.7 \\times 0.6 = 1.020;\\ S_{DS} = 1.000;\\ S_{D1} = 0.680;\\ T_S = 0.680;\\ T_0 = 0.136", "resultado": "SDS = 1.000 g, SD1 = 0.680 g", "unidad": "", "norma": "ASCE 7-16 11.4.4 a 11.4.6", "nota": "" },
+    { "seccion": "1a) Espectros elásticos ASCE 7-16", "titulo": "Resumen de parámetros", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Sitio", "SMS (g)", "SM1 (g)", "SDS (g)", "SD1 (g)", "T0 (s)", "Ts (s)"], "filas": [["A", "1.200", "0.480", "0.800", "0.320", "0.080", "0.400"], ["B", "1.350", "0.480", "0.900", "0.320", "0.071", "0.356"], ["C", "1.800", "0.840", "1.200", "0.560", "0.093", "0.467"], ["D", "1.500", "1.020", "1.000", "0.680", "0.136", "0.680"], ["E", "1.800", "1.200", "1.200", "0.800", "0.133", "0.667"]] } },
+    { "seccion": "1a) Espectros elásticos ASCE 7-16", "titulo": "Tablas de cálculo por sitio", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "ASCE 7-16 11.4.6", "nota": "Generadas por la calculadora con los mismos datos.",
+      "tablasModulo": [{ "caso": "asce-A", "objetivo": "espectro", "paso": "asce-tabla" }, { "caso": "asce-B", "objetivo": "espectro", "paso": "asce-tabla" }, { "caso": "asce-C", "objetivo": "espectro", "paso": "asce-tabla" }, { "caso": "asce-D", "objetivo": "espectro", "paso": "asce-tabla" }, { "caso": "asce-E", "objetivo": "espectro", "paso": "asce-tabla" }] },
+
+    { "seccion": "1b) Espectros elásticos NEC-2015", "titulo": "Coeficientes de sitio (zona VI, Z ≥ 0.50)", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "NEC-SE-DS Tablas 3, 4 y 5",
+      "tabla": { "columnas": ["Suelo", "Fa", "Fd", "Fs", "r"], "filas": [["A", "0.90", "0.90", "0.75", "1.0"], ["B", "1.00", "1.00", "0.75", "1.0"], ["C", "1.18", "1.06", "1.23", "1.0"], ["D", "1.12", "1.11", "1.40", "1.0"], ["E", "0.85", "1.50", "2.00", "1.5"]] } },
+    { "seccion": "1b) Espectros elásticos NEC-2015", "titulo": "Cálculo de muestra · suelo E", "formula": "T_o = 0.10\\,F_s\\dfrac{F_d}{F_a} \\quad T_c = 0.55\\,F_s\\dfrac{F_d}{F_a}", "sustitucion": "F_s\\dfrac{F_d}{F_a} = 2.00 \\times \\dfrac{1.50}{0.85} = 3.5294;\\ T_o = 0.353;\\ T_c = 1.9412;\\ \\eta Z F_a = 1.8 \\times 0.50 \\times 0.85 = 0.765", "resultado": "Tc = 1.941 s", "unidad": "", "norma": "NEC-SE-DS 3.3.1", "nota": "Suelo E: meseta baja pero muy larga, y caída más lenta (r = 1.5)." },
+    { "seccion": "1b) Espectros elásticos NEC-2015", "titulo": "Resumen de parámetros", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Suelo", "To (s)", "Tc (s)", "Z·Fa (g)", "η·Z·Fa (g)"], "filas": [["A", "0.075", "0.4125", "0.450", "0.810"], ["B", "0.075", "0.4125", "0.500", "0.900"], ["C", "0.110", "0.6077", "0.590", "1.062"], ["D", "0.139", "0.7631", "0.560", "1.008"], ["E", "0.353", "1.9412", "0.425", "0.765"]] } },
+    { "seccion": "1b) Espectros elásticos NEC-2015", "titulo": "Tablas de cálculo por suelo", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "NEC-SE-DS 3.3.1", "nota": "Generadas por la calculadora con los mismos datos.",
+      "tablasModulo": [{ "caso": "nec-A", "objetivo": "espectro", "paso": "nec-tabla" }, { "caso": "nec-B", "objetivo": "espectro", "paso": "nec-tabla" }, { "caso": "nec-C", "objetivo": "espectro", "paso": "nec-tabla" }, { "caso": "nec-D", "objetivo": "espectro", "paso": "nec-tabla" }, { "caso": "nec-E", "objetivo": "espectro", "paso": "nec-tabla" }] },
+
+    { "seccion": "2) Espectros inelásticos (R = 8)", "titulo": "Cs mínimo del ASCE 7-16", "formula": "C_{s,mín} = \\max\\left(0.044\\,S_{DS} I_e;\\ 0.01;\\ \\dfrac{0.5\\,S_1}{R/I_e}\\right)\\ \\text{con } S_1 \\ge 0.6g", "sustitucion": "\\dfrac{0.5 \\times 0.60}{8/1.0} = 0.0375 \\text{ (igual para todos los sitios)}", "resultado": "", "unidad": "", "norma": "ASCE 7-16 ec. 12.8-5 y 12.8-6", "nota": "T* es el período desde el cual gobierna Cs,mín (recta horizontal).",
+      "tabla": { "columnas": ["Sitio", "0.044·SDS·Ie", "0.5·S1/(R/Ie)", "Cs,mín", "T* (s)"], "filas": [["A", "0.0352", "0.0375", "0.0375", "1.067"], ["B", "0.0396", "0.0375", "0.0396", "1.010"], ["C", "0.0528", "0.0375", "0.0528", "1.326"], ["D", "0.0440", "0.0375", "0.0440", "1.932"], ["E", "0.0528", "0.0375", "0.0528", "1.894"]] } },
+    { "seccion": "2) Espectros inelásticos (R = 8)", "titulo": "Espectro inelástico NEC-2015", "formula": "S_{a,inel} = \\dfrac{I\\,S_a}{R\\,\\phi_P\\,\\phi_E} = \\dfrac{1.0\\,S_a}{8 \\times 1.0 \\times 1.0} = \\dfrac{S_a}{8}", "sustitucion": "", "resultado": "Sa/8", "unidad": "g", "norma": "NEC-SE-DS 6.3.2", "nota": "La NEC no fija un Cs mínimo de este tipo." },
+    { "seccion": "2) Espectros inelásticos (R = 8)", "titulo": "Tablas de cálculo inelásticas", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Generadas por la calculadora.",
+      "tablasModulo": [{ "caso": "asce-A", "paso": "asce-tabla" }, { "caso": "asce-B", "paso": "asce-tabla" }, { "caso": "asce-C", "paso": "asce-tabla" }, { "caso": "asce-D", "paso": "asce-tabla" }, { "caso": "asce-E", "paso": "asce-tabla" }, { "caso": "nec-A", "paso": "nec-tabla" }, { "caso": "nec-B", "paso": "nec-tabla" }, { "caso": "nec-C", "paso": "nec-tabla" }, { "caso": "nec-D", "paso": "nec-tabla" }, { "caso": "nec-E", "paso": "nec-tabla" }] },
+
+    { "seccion": "3) Comparación de los espectros elásticos", "titulo": "Mesetas y valores a 1 s", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Suelo", "SDS ASCE (g)", "η·Z·Fa NEC (g)", "Ts ASCE (s)", "Tc NEC (s)", "Sa(1 s) ASCE", "Sa(1 s) NEC", "NEC/ASCE"], "filas": [["A", "0.800", "0.810", "0.400", "0.413", "0.320", "0.334", "1.04"], ["B", "0.900", "0.900", "0.356", "0.413", "0.320", "0.371", "1.16"], ["C", "1.200", "1.062", "0.467", "0.608", "0.560", "0.645", "1.15"], ["D", "1.000", "1.008", "0.680", "0.763", "0.680", "0.769", "1.13"], ["E", "1.200", "0.765", "0.667", "1.941", "0.800", "0.765", "0.96"]] } },
+    { "seccion": "3) Comparación de los espectros elásticos", "titulo": "Semejanzas", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "lista": ["Misma forma: rampa desde T = 0, meseta y rama descendente.", "Ambos representan el sismo de diseño (unos 475 años de período de retorno; en el ASCE, 2/3 del MCE).", "En suelos A, B y D las mesetas casi coinciden (0.800 frente a 0.810 g; 0.900 frente a 0.900 g; 1.000 frente a 1.008 g).", "En suelos A a D ambas ramas descendentes caen con 1/T, por eso la relación NEC/ASCE es constante en la región 3.", "En los dos códigos el suelo blando alarga la meseta y levanta la rama descendente."] },
+    { "seccion": "3) Comparación de los espectros elásticos", "titulo": "Diferencias", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "lista": ["En T = 0 el ASCE parte de 0.4·SDS y la NEC de Z·Fa (la meseta dividida para η).", "Tc de la NEC es mayor que Ts del ASCE en todos los suelos: la meseta NEC es más larga.", "En períodos largos (A a D) la NEC queda entre 4 % y 16 % por encima del ASCE.", "Suelo C: única meseta ASCE mayor que la NEC (1.200 frente a 1.062 g).", "Suelo E: el ASCE da una meseta alta y corta; la NEC una baja (Fa = 0.85) pero muy larga (hasta 1.941 s) y con r = 1.5. Las curvas se cruzan cerca de T = 1.05 s.", "Inelásticos: el ASCE impone un piso Cs,mín que la NEC no tiene."] }
+  ],
+  "graficos": [
+    { "tipo": "casos", "titulo": "1a) ASCE 7-16 elástico · sitios A a E", "series": [
+      { "caso": "asce-A", "serie": "asce-elastico", "nombre": "Sitio A", "color": 0 }, { "caso": "asce-B", "serie": "asce-elastico", "nombre": "Sitio B", "color": 1 },
+      { "caso": "asce-C", "serie": "asce-elastico", "nombre": "Sitio C", "color": 2 }, { "caso": "asce-D", "serie": "asce-elastico", "nombre": "Sitio D", "color": 3 },
+      { "caso": "asce-E", "serie": "asce-elastico", "nombre": "Sitio E", "color": 4 }] },
+    { "tipo": "casos", "titulo": "1b) NEC-2015 elástico · suelos A a E", "series": [
+      { "caso": "nec-A", "serie": "nec-elastico", "nombre": "Suelo A", "color": 0 }, { "caso": "nec-B", "serie": "nec-elastico", "nombre": "Suelo B", "color": 1 },
+      { "caso": "nec-C", "serie": "nec-elastico", "nombre": "Suelo C", "color": 2 }, { "caso": "nec-D", "serie": "nec-elastico", "nombre": "Suelo D", "color": 3 },
+      { "caso": "nec-E", "serie": "nec-elastico", "nombre": "Suelo E", "color": 4 }] },
+    { "tipo": "casos", "titulo": "2) ASCE 7-16 elástico (continuo) e inelástico (discontinuo)", "series": [
+      { "caso": "asce-A", "serie": "asce-elastico", "nombre": "A elástico", "color": 0 }, { "caso": "asce-A", "serie": "asce-inelastico", "nombre": "A inelástico", "color": 0, "discontinua": true },
+      { "caso": "asce-B", "serie": "asce-elastico", "nombre": "B elástico", "color": 1 }, { "caso": "asce-B", "serie": "asce-inelastico", "nombre": "B inelástico", "color": 1, "discontinua": true },
+      { "caso": "asce-C", "serie": "asce-elastico", "nombre": "C elástico", "color": 2 }, { "caso": "asce-C", "serie": "asce-inelastico", "nombre": "C inelástico", "color": 2, "discontinua": true },
+      { "caso": "asce-D", "serie": "asce-elastico", "nombre": "D elástico", "color": 3 }, { "caso": "asce-D", "serie": "asce-inelastico", "nombre": "D inelástico", "color": 3, "discontinua": true },
+      { "caso": "asce-E", "serie": "asce-elastico", "nombre": "E elástico", "color": 4 }, { "caso": "asce-E", "serie": "asce-inelastico", "nombre": "E inelástico", "color": 4, "discontinua": true }] },
+    { "tipo": "casos", "titulo": "2) NEC-2015 elástico (continuo) e inelástico (discontinuo)", "series": [
+      { "caso": "nec-A", "serie": "nec-elastico", "nombre": "A elástico", "color": 0 }, { "caso": "nec-A", "serie": "nec-inelastico", "nombre": "A inelástico", "color": 0, "discontinua": true },
+      { "caso": "nec-B", "serie": "nec-elastico", "nombre": "B elástico", "color": 1 }, { "caso": "nec-B", "serie": "nec-inelastico", "nombre": "B inelástico", "color": 1, "discontinua": true },
+      { "caso": "nec-C", "serie": "nec-elastico", "nombre": "C elástico", "color": 2 }, { "caso": "nec-C", "serie": "nec-inelastico", "nombre": "C inelástico", "color": 2, "discontinua": true },
+      { "caso": "nec-D", "serie": "nec-elastico", "nombre": "D elástico", "color": 3 }, { "caso": "nec-D", "serie": "nec-inelastico", "nombre": "D inelástico", "color": 3, "discontinua": true },
+      { "caso": "nec-E", "serie": "nec-elastico", "nombre": "E elástico", "color": 4 }, { "caso": "nec-E", "serie": "nec-inelastico", "nombre": "E inelástico", "color": 4, "discontinua": true }] },
+    { "tipo": "casos", "titulo": "3) Suelo A · NEC-2015 frente a ASCE 7-16", "series": [{ "caso": "nec-A", "serie": "nec-elastico", "nombre": "NEC-2015", "color": 0 }, { "caso": "asce-A", "serie": "asce-elastico", "nombre": "ASCE 7-16", "color": 1 }] },
+    { "tipo": "casos", "titulo": "3) Suelo B · NEC-2015 frente a ASCE 7-16", "series": [{ "caso": "nec-B", "serie": "nec-elastico", "nombre": "NEC-2015", "color": 0 }, { "caso": "asce-B", "serie": "asce-elastico", "nombre": "ASCE 7-16", "color": 1 }] },
+    { "tipo": "casos", "titulo": "3) Suelo C · NEC-2015 frente a ASCE 7-16", "series": [{ "caso": "nec-C", "serie": "nec-elastico", "nombre": "NEC-2015", "color": 0 }, { "caso": "asce-C", "serie": "asce-elastico", "nombre": "ASCE 7-16", "color": 1 }] },
+    { "tipo": "casos", "titulo": "3) Suelo D · NEC-2015 frente a ASCE 7-16", "series": [{ "caso": "nec-D", "serie": "nec-elastico", "nombre": "NEC-2015", "color": 0 }, { "caso": "asce-D", "serie": "asce-elastico", "nombre": "ASCE 7-16", "color": 1 }] },
+    { "tipo": "casos", "titulo": "3) Suelo E · NEC-2015 frente a ASCE 7-16", "series": [{ "caso": "nec-E", "serie": "nec-elastico", "nombre": "NEC-2015", "color": 0 }, { "caso": "asce-E", "serie": "asce-elastico", "nombre": "ASCE 7-16", "color": 1 }] }
+  ]
+}

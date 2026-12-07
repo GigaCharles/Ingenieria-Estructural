@@ -1,0 +1,22 @@
+{
+  "id": "ej-2-4",
+  "titulo": "Ejemplo 2.4 · Armado de la columna 40 × 40 con ρ = 1.25 %",
+  "capitulo": 2,
+  "parcial": 1,
+  "tema": "cap2-columnas",
+  "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 33",
+  "enunciado": "Para la columna del Ejemplo 2.3, suponga que la combinación crítica da una cuantía de 1.25 %. Determine el armado a flexocompresión de la columna de 40 × 40 cm.",
+  "datos": [
+    { "nombre": "Sección", "valor": "b = h = 40 cm" },
+    { "nombre": "Cuantía crítica", "valor": "ρ = 1.25 %" },
+    { "nombre": "Varilla", "valor": "φ18 mm (Ab = 2.54 cm²)" }
+  ],
+  "modulo": "columna",
+  "entradas": { "origen": "directo", "rho": 1.25, "b": 40, "h": 40, "barra": 18 },
+  "pasos": [
+    { "seccion": "Paso 1: límites de cuantía", "titulo": "Verificación", "formula": "\\rho_{min} \\le \\rho \\le \\rho_{max}", "sustitucion": "1\\% \\le 1.25\\% \\le 6\\%", "resultado": "ok", "unidad": "", "norma": "ACI 318-19 10.6.1 (1-8 %) y 18.7.4.1 (máx. 6 % sísmico); NEC-SE-HM 4.3.3 (máx. 3 %)" },
+    { "seccion": "Paso 2: área de acero", "titulo": "As", "formula": "A_s = \\rho\\,b\\,h", "sustitucion": "A_s = 0.0125 \\times 40 \\times 40", "resultado": "20", "unidad": "cm²", "norma": "" },
+    { "seccion": "Paso 3: armado", "titulo": "Número de varillas", "formula": "n = \\dfrac{A_s}{A_b}", "sustitucion": "n = \\dfrac{20}{2.54} = 7.87", "resultado": "8 φ18 mm", "unidad": "", "norma": "" }
+  ],
+  "graficos": []
+}

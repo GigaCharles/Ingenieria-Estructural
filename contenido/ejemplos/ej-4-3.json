@@ -1,0 +1,25 @@
+{
+  "id": "ej-4-3",
+  "titulo": "Ejemplo 4.3 · Espectros inelásticos de los Ej. 4.1 y 4.2",
+  "capitulo": 4,
+  "parcial": 1,
+  "tema": "cap4-espectro-inelastico",
+  "fuente": "CAPITULO 4 - IE 2024.pdf, p. 26",
+  "enunciado": "Construya los espectros inelásticos (R = 8, I = Ie = 1.0) para el Ejemplo 4.1 (ASCE 7-16) y el Ejemplo 4.2 (NEC-2015).",
+  "datos": [
+    { "nombre": "Ej. 4.1 (ASCE 7-16)", "valor": "Ss = 1.5, S1 = 0.4, sitio D → SDS = 1.0, SD1 = 0.51" },
+    { "nombre": "Ej. 4.2 (NEC-2015)", "valor": "Z = 0.40, suelo D, Costa" },
+    { "nombre": "Reducción", "valor": "R = 8; I = Ie = 1.0" }
+  ],
+  "modulo": "espectros",
+  "entradas": { "norma": "ambas", "objetivo": "inelastico", "Z": 0.40, "suelo": "D", "region": "costa", "Ss": 1.5, "S1": 0.4, "sitio": "D", "R": 8, "I": 1.0, "Ie": 1.0, "phiP": 1, "phiE": 1, "Tmax": 4, "paso": 0.5 },
+  "pasos": [
+    { "seccion": "1) ASCE 7-16", "titulo": "Cs mínimo", "formula": "C_s = 0.044\\,S_{DS}\\,I_e \\ge 0.01\\quad(4.14)", "sustitucion": "C_s = 0.044 \\times 1.0 \\times 1.0", "resultado": "0.044", "unidad": "g", "norma": "ASCE 7-16 ec. 12.8-5" },
+    { "seccion": "1) ASCE 7-16", "titulo": "Espectro inelástico", "formula": "S_a^{inel} = \\max\\!\\left(\\dfrac{S_a\\,I_e}{R},\\ C_{s,min}\\right)", "sustitucion": "\\text{meseta: } \\dfrac{1.0 \\times 1.0}{8}", "resultado": "0.125", "unidad": "g", "norma": "ASCE 7-16 12.8.1.1" },
+    { "seccion": "2) NEC-2015", "titulo": "Espectro inelástico", "formula": "S_a^{inel} = \\dfrac{S_a\\,I}{R\\,\\phi_P\\,\\phi_E}", "sustitucion": "\\text{meseta: } \\dfrac{0.864 \\times 1.0}{8 \\times 1 \\times 1}", "resultado": "0.108", "unidad": "g", "norma": "NEC-SE-DS 6.3.2", "nota": "Meseta elástica del Ej. 4.2: η·Z·Fa = 1.80 × 0.40 × 1.20 = 0.864 g. La NEC no fija un Cs mínimo." }
+  ],
+  "graficos": [
+    { "tipo": "modulo", "titulo": "Espectros elásticos e inelásticos, ASCE 7-16 y NEC-2015 (R = 8)" }
+  ],
+  "comentario": "El profesor solo escribe el cálculo de Cs mínimo; los demás valores se leyeron de sus gráficas (p. 26)."
+}

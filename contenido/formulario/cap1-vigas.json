@@ -1,0 +1,23 @@
+{
+  "titulo": "Vigas: cargas, coeficientes y diseño (Capítulo 1)",
+  "parcial": 1,
+  "capitulo": 1,
+  "formulas": [
+    { "nombre": "Carga sobre la viga secundaria", "formula": "q_u = w_u\\,s\\,f,\\quad f = 1.05", "norma": "Cap. 1 ec. (1.1), p. 9", "tema": "cap1-viga-continua" },
+    { "nombre": "Carga muerta de losa nervada", "formula": "w_D = 0.46 + 1.12\\,h_c\\ \\ (\\text{t/m}^2)", "norma": "Cap. 1 p. 9", "tema": "cap1-viga-continua" },
+    { "nombre": "Peralte mínimo (un extremo continuo)", "formula": "h_{min} = \\dfrac{l}{18.5}", "norma": "Cap. 1 p. 10 · ACI 318-19 Tabla 9.3.1.1", "tema": "cap1-viga-continua" },
+    { "nombre": "Momento negativo exterior (viga de borde)", "formula": "M_u = -\\dfrac{q_u\\,l_{n}^2}{24}", "norma": "ACI 318-19 Tabla 6.5.2", "tema": "cap1-viga-continua" },
+    { "nombre": "Momento negativo, primer apoyo interior", "formula": "M_u = -\\dfrac{q_u\\,\\bar l_n^2}{9}\\ (2\\ \\text{vanos}),\\quad -\\dfrac{q_u\\,\\bar l_n^2}{10}\\ (\\text{más vanos})", "norma": "ACI 318-19 Tabla 6.5.2", "tema": "cap1-viga-continua" },
+    { "nombre": "Momento positivo", "formula": "M_u = \\dfrac{q_u\\,l_n^2}{14}\\ (\\text{vano extremo}),\\quad \\dfrac{q_u\\,l_n^2}{16}\\ (\\text{interior})", "norma": "ACI 318-19 Tabla 6.5.2", "tema": "cap1-viga-continua" },
+    { "nombre": "Cortante en el primer apoyo interior", "formula": "V_u = 1.15\\,\\dfrac{q_u\\,\\bar l_n}{2}", "norma": "ACI 318-19 Tabla 6.5.4", "tema": "cap1-viga-continua" },
+    { "nombre": "Resistencia a flexión", "formula": "M_u = \\phi\\,b_w d^2 f'_c\\,w(1-0.59w),\\quad w = \\rho\\dfrac{f_y}{f'_c}", "norma": "Cap. 1 ec. (1.2)", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Predimensionado", "formula": "b_w d^2 = \\dfrac{M_u}{K_u},\\quad K_u = 0.145\\,f'_c", "norma": "Cap. 1 ec. (1.3)", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Acero a flexión (clase)", "formula": "A_s = \\dfrac{M_u}{\\phi\\,j\\,d\\,f_y} = \\dfrac{M_u}{3400\\,d}", "norma": "Cap. 1 ec. (1.4); φ = j = 0.90, fy = 4200 kg/cm²", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Acero mínimo", "formula": "A_{s,min} = \\max\\!\\left(\\dfrac{0.8\\sqrt{f'_c}}{f_y},\\ \\dfrac{14}{f_y}\\right) b_w d", "norma": "ACI 318-19 9.6.1.2 (kg/cm²)", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Cuantía balanceada", "formula": "\\rho_b = \\dfrac{0.85\\,\\beta_1 f'_c}{f_y}\\cdot\\dfrac{6120}{6120 + f_y},\\quad \\rho_{max} = 0.75\\rho_b", "norma": "Procedimiento de clase (Cap. 2 p. 26), en kg/cm²", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Resistencia del hormigón a corte", "formula": "V_c = 0.53\\sqrt{f'_c}\\,b_w d", "norma": "ACI 318-19 22.5.5.1 · Cap. 1 ec. (1.7)", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Corte de los estribos", "formula": "V_s = \\dfrac{V_u}{\\phi} - V_c \\le 2.2\\sqrt{f'_c}\\,b_w d", "norma": "ACI 318-19 22.5.1.2 · Cap. 1 ec. (1.6)", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Área de estribos", "formula": "A_v = \\dfrac{V_s\\,s}{f_y\\,d}", "norma": "ACI 318-19 22.5.8.5.3 · Cap. 1 ec. (1.8)", "tema": "cap1-diseno-vigas" },
+    { "nombre": "Deflexión inmediata", "formula": "\\Delta_{max} = c\\,\\dfrac{qL^4}{EI}\\ \\ (\\text{distribuida}),\\quad d\\,\\dfrac{PL^3}{EI}\\ \\ (\\text{puntual})", "norma": "Cap. 1 p. 15 · ACI 318-19 cap. 24", "tema": "cap1-diseno-vigas" }
+  ]
+}

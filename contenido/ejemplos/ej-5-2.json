@@ -1,0 +1,27 @@
+{
+  "id": "ej-5-2",
+  "titulo": "Ejemplo 5.2 · Cortante basal con NEC-2015 y NEC 2011 (mismo edificio)",
+  "capitulo": 5,
+  "parcial": 2,
+  "tema": "cap5-cortante-basal",
+  "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 20-21",
+  "enunciado": "Repita el Ejemplo 5.1 con la NEC-2015 y compárelo con la NEC 2011.",
+  "datos": [
+    { "nombre": "Edificio", "valor": "El del Ej. 5.1: 4 pisos, hn = 13 m, W = 420 T" },
+    { "nombre": "Sistema", "valor": "Pórticos de hormigón armado sin muros, R = 8 (NEC-2015)" },
+    { "nombre": "Espectro", "valor": "Sa = 0.864 g en la meseta (T < Tc)" }
+  ],
+  "modulo": "cortante",
+  "entradas": { "norma": "nec", "objetivo": "cortante", "alturas": [4, 3, 3, 3], "pesos": [105, 105, 105, 105], "sistemaNEC": "hormigon", "Z": 0.40, "suelo": "D", "region": "costa", "I": 1.0, "phiP": 1, "phiE": 1, "R": 8 },
+  "pasos": [
+    { "seccion": "NEC-2015", "titulo": "Período", "formula": "T = C_t\\,h_n^{\\alpha}\\quad(5.17)", "sustitucion": "T = 0.055 \\times 13^{0.9}", "resultado": "0.55", "unidad": "s", "norma": "NEC-SE-DS 6.3.3" },
+    { "seccion": "NEC-2015", "titulo": "Aceleración espectral", "formula": "S_a = \\eta\\,Z\\,F_a", "sustitucion": "T < T_c \\Rightarrow \\text{meseta}", "resultado": "0.864", "unidad": "g", "norma": "NEC-SE-DS 3.3.1" },
+    { "seccion": "NEC-2015", "titulo": "Coeficiente sísmico", "formula": "C_s = \\dfrac{I\\,S_a}{R\\,\\phi_P\\,\\phi_E}\\quad(5.16)", "sustitucion": "C_s = \\dfrac{1 \\times 0.864}{8 \\times 1 \\times 1}", "resultado": "0.108", "unidad": "", "norma": "NEC-SE-DS 6.3.2" },
+    { "seccion": "NEC-2015", "titulo": "Cortante basal", "formula": "V = C_s\\,W", "sustitucion": "V = 0.108 \\times 420", "resultado": "45.36", "unidad": "T", "norma": "NEC-SE-DS 6.3.2" },
+    { "seccion": "NEC 2011 (comparación)", "titulo": "Período", "formula": "T = C_t\\,h_n^{\\alpha}", "sustitucion": "T = 0.047 \\times 13^{0.9}", "resultado": "0.47", "unidad": "s", "norma": "NEC 2011" },
+    { "seccion": "NEC 2011 (comparación)", "titulo": "Peso sísmico", "formula": "W = (w_D + 0.25\\,w_L)\\,A\\,N", "sustitucion": "W = (1.05 + 0.25 \\times 0.25) \\times 400", "resultado": "445", "unidad": "T", "norma": "NEC 2011" },
+    { "seccion": "NEC 2011 (comparación)", "titulo": "Coeficiente sísmico y cortante", "formula": "C_s = \\dfrac{S_a}{R},\\quad R = 6", "sustitucion": "C_s = 0.144;\\quad V = 0.144 \\times 445", "resultado": "64.08", "unidad": "T", "norma": "NEC 2011", "nota": "En la diapositiva aparece «(0.0144)(445)», pero el producto 64.08 corresponde a 0.144." }
+  ],
+  "graficos": [],
+  "comentario": "La NEC-2015 da un cortante menor que la NEC 2011 (45.36 frente a 64.08 T) porque sube R de 6 a 8 y ya no suma carga viva al peso. En la calculadora se usa Z = 0.40 y suelo D, que dan la meseta de 0.864 g."
+}

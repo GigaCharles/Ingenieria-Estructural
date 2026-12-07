@@ -1,0 +1,11 @@
+{
+  "modulo": "respuesta",
+  "casos": [
+    {
+      "nombre": "Escalón de aceleración sin amortiguamiento: Sd = 2·a0/ω², Sa = 2·a0",
+      "fuente": "Solución exacta del oscilador de 1 GDL ante una carga súbita (factor de amplificación dinámica = 2; comprobación del método, no es un ejemplo del profesor)",
+      "entradas": { "fuente": "sintetico", "forma": "escalon", "a0": 0.3, "duracion": 2, "beta": 0, "Tmin": 0.1, "Tmax": 1, "dT": 0.1, "Tmuestra": 0.5 },
+      "resultados": { "PGA": "0.300", "SdMuestra": "3.728", "SaMuestra": "0.600" }
+    }
+  ]
+}

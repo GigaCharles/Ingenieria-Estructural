@@ -1,0 +1,32 @@
+{
+  "id": "ej-4-2",
+  "titulo": "Ejemplo 4.2 · Espectro elástico NEC-2015 en Guayaquil",
+  "capitulo": 4,
+  "parcial": 1,
+  "tema": "cap4-espectro-nec",
+  "fuente": "CAPITULO 4 - IE 2024.pdf, pp. 22-23",
+  "enunciado": "Construya el espectro elástico de diseño para un edificio en Guayaquil, sobre un suelo con número de golpes N = 40, usando la NEC-2015.",
+  "datos": [
+    { "nombre": "Ciudad", "valor": "Guayaquil (Costa)" },
+    { "nombre": "Número de golpes", "valor": "N = 40" },
+    { "nombre": "Norma", "valor": "NEC-2015 (NEC-SE-DS)" }
+  ],
+  "modulo": "espectros",
+  "entradas": { "norma": "nec", "objetivo": "espectro", "Z": 0.40, "suelo": "D", "region": "costa", "Tmax": 4, "paso": 0.5 },
+  "pasos": [
+    { "titulo": "Factor de zona", "formula": "Z", "sustitucion": "\\text{Guayaquil} \\Rightarrow Z = 0.40", "resultado": "0.40", "unidad": "g", "norma": "NEC-SE-DS Tabla 1", "nota": "" },
+    { "titulo": "Tipo de suelo", "formula": "", "sustitucion": "50 > N = 40 \\ge 15 \\Rightarrow \\text{suelo D}", "resultado": "D", "unidad": "", "norma": "NEC-SE-DS Tabla 2", "nota": "" },
+    { "titulo": "Coeficientes de sitio", "formula": "F_a,\\ F_d,\\ F_s", "sustitucion": "\\text{Suelo D},\\ Z = 0.40:\\quad F_a = 1.2,\\ F_d = 1.19,\\ F_s = 1.28", "resultado": "1.2 · 1.19 · 1.28", "unidad": "", "norma": "NEC-SE-DS Tablas 3, 4 y 5", "nota": "" },
+    { "titulo": "Factor η", "formula": "\\eta", "sustitucion": "\\text{Costa} \\Rightarrow \\eta = 1.8", "resultado": "1.8", "unidad": "", "norma": "NEC-SE-DS 3.3.1", "nota": "" },
+    { "titulo": "Período To", "formula": "T_o = 0.10\\,F_s\\,\\dfrac{F_d}{F_a}\\quad(4.9)", "sustitucion": "T_o = 0.10 \\times 1.28 \\times \\dfrac{1.19}{1.2}", "resultado": "0.127", "unidad": "s", "norma": "NEC-SE-DS 3.3.1", "nota": "" },
+    { "titulo": "Período Tc", "formula": "T_c = 0.55\\,F_s\\,\\dfrac{F_d}{F_a}\\quad(4.10)", "sustitucion": "T_c = 0.55 \\times 1.28 \\times \\dfrac{1.19}{1.2}", "resultado": "0.70", "unidad": "s", "norma": "NEC-SE-DS 3.3.1", "nota": "El valor exacto es 0.698 s; en clase se redondea a 0.70 s." },
+    { "titulo": "Región 1 (T ≤ 0.127 s)", "formula": "S_a = Z\\,F_a\\left[1+(\\eta-1)\\dfrac{T}{T_o}\\right]\\quad(4.11)", "sustitucion": "T = 0:\\ S_a = 0.4 \\times 1.2 = 0.48;\\qquad T = T_o:\\ S_a = 0.4 \\times 1.2 \\times 1.8 = 0.864", "resultado": "0.48 → 0.864", "unidad": "g", "norma": "NEC-SE-DS 3.3.1", "nota": "" },
+    { "titulo": "Región 2 (0.127 < T ≤ 0.70 s)", "formula": "S_a = \\eta\\,Z\\,F_a\\quad(4.12)", "sustitucion": "S_a = 1.8 \\times 0.40 \\times 1.2", "resultado": "0.864", "unidad": "g", "norma": "NEC-SE-DS 3.3.1", "nota": "" },
+    { "titulo": "Región 3 (T > 0.70 s), r = 1.0", "formula": "S_a = \\eta\\,Z\\,F_a\\left(\\dfrac{T_c}{T}\\right)^r\\quad(4.13)", "sustitucion": "S_a = 0.864\\left(\\dfrac{0.70}{T}\\right)^1 = \\dfrac{0.605}{T}", "resultado": "0.605/T", "unidad": "g", "norma": "NEC-SE-DS 3.3.1", "nota": "Con r = 1 basta dividir 0.605 para cada período.",
+      "tabla": { "columnas": ["T (s)", "Sa (g)"], "filas": [["1.0", "0.605"], ["1.5", "0.403"], ["2.0", "0.303"], ["2.5", "0.242"], ["3.0", "0.202"], ["3.5", "0.173"], ["4.0", "0.151"]], "muestra": "T = 1.5 s: Sa = 0.605 / 1.5 = 0.403 g" } }
+  ],
+  "graficos": [
+    { "tipo": "modulo", "titulo": "Espectro elástico NEC-2015 · Z = 0.40, suelo D, I = 1.0" }
+  ],
+  "comentario": "La calculadora usa Tc = 0.698 s sin redondear; por eso en la región 3 da valores hasta 0.5 % menores (0.603 en lugar de 0.605 a T = 1 s)."
+}

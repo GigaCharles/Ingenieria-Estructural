@@ -1,0 +1,30 @@
+{
+  "id": "tarea-3",
+  "titulo": "Tarea 3 · Envolvente de momentos de la viga del tramo 2 (NEC-2015)",
+  "capitulo": 2,
+  "parcial": 1,
+  "tema": "cap2-envolvente",
+  "fuente": "Tarea # 3.pdf (enunciado y tabla de momentos)",
+  "enunciado": "Para el pórtico del Ejemplo 2.1, construya la envolvente de momentos de la viga del tramo 2 con la NEC-2015, usando los momentos por estado de carga que da el profesor. Para el máximo positivo del tramo 2, la carga viva se coloca solo en ese tramo.",
+  "datos": [
+    { "nombre": "Estaciones", "valor": "x = 0 a 6 m, cada 0.6 m" },
+    { "nombre": "Estados de carga", "valor": "D, L+, L−, E→ y E← (tabla del profesor)" },
+    { "nombre": "Norma", "valor": "NEC-SE-CG 3.4.3, con factor 1.0 para L" },
+    { "nombre": "Presentación", "valor": "A mano, tablas en hoja cuadriculada, gráficas en papel milimetrado, envolvente con resaltador" }
+  ],
+  "modulo": "envolvente",
+  "entradasBase": { "origen": "tabla", "norma": "nec", "factorL": "1" },
+  "casos": [
+    { "id": "t3", "nombre": "Tramo 2 · NEC-2015", "entradas": {} }
+  ],
+  "pasos": [
+    { "seccion": "1) Combinaciones NEC-2015", "titulo": "Combinaciones que se grafican", "formula": "1.4D;\\ \\ 1.2D + 1.6L^{\\pm};\\ \\ 1.2D \\pm E + L^{\\pm};\\ \\ 0.9D \\pm E", "sustitucion": "", "resultado": "", "unidad": "", "norma": "NEC-SE-CG 3.4.3 (comb. 1, 2, 5 y 7)", "nota": "El factor de L en la combinación con sismo es 1.0; la NEC permite 0.5 si Lo ≤ 4.8 kN/m² (la calculadora tiene esa opción)." },
+    { "seccion": "2) Tabla de cálculo", "titulo": "Momento de cada combinación en cada estación", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Cálculo de muestra en x = 0: con los valores de la tabla del profesor se evalúan todas las combinaciones y se toma la menor (más negativa) y la mayor.", "tablasModulo": [{ "caso": "t3", "objetivo": "envolvente", "paso": "tablaComb" }] },
+    { "seccion": "3) Máximos de diseño", "titulo": "Máximo momento negativo", "formula": "M_u^- = \\min_x\\,M(x)", "sustitucion": "", "resultado": "−19.94", "unidad": "t·m", "norma": "" },
+    { "seccion": "3) Máximos de diseño", "titulo": "Máximo momento positivo", "formula": "M_u^+ = \\max_x\\,M(x)", "sustitucion": "", "resultado": "9.78", "unidad": "t·m", "norma": "" }
+  ],
+  "graficos": [
+    { "tipo": "modulo", "caso": "t3" }
+  ],
+  "comentario": "No hay resolución del profesor: los valores de comprobación (Mu− = −19.94 y Mu+ = 9.78 t·m) son un cálculo a mano con la NEC-SE-CG 3.4.3, y la calculadora los reproduce."
+}

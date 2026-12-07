@@ -1,0 +1,23 @@
+{
+  "modulo": "losas",
+  "casos": [
+    {
+      "nombre": "Tarea 7 · Losa 1, nervada en una dirección (4 vanos de 4.5 m)",
+      "fuente": "Tarea 7 - Losas nervadas (resolucion).pdf (resolución de la tarea, no del profesor)",
+      "entradas": { "tipo": "una", "L": 4.5, "vanos": 4, "bv": 0.35, "h": "", "ts": 5, "bw": 10, "sep": 50, "gc": 2.4, "gb": 0.8, "wAdic": 0.34, "wL": 0.25, "redondeo": "si", "fc": 240, "fy": 4200, "rec": 3 },
+      "resultados": { "h": "25", "wD": "0.684", "wu": "1.25", "qu": "0.625", "q2": "10.764", "M1": "0.449", "M2": "0.769", "M3": "1.076", "M4": "0.673", "M5": "0.979", "V0": "1.297", "V1": "1.491", "Vd": "1.354", "dreq": "17.6", "Asmin": "0.73", "phiVc": "1.49", "At": "0.90", "R0": "2.59", "R1": "5.58", "R2": "5.19" }
+    },
+    {
+      "nombre": "Tarea 7 · Losa 2, nervada en dos direcciones (paneles de 8 × 8 m)",
+      "fuente": "Tarea 7 - Losas nervadas (resolucion).pdf (resolución de la tarea, no del profesor)",
+      "entradas": { "tipo": "dos", "S": 8, "Llarga": 8, "caso": 1, "bv": 0.35, "h": 30, "ts": 5, "bw": 10, "sep": 50, "gc": 2.4, "gb": 0.8, "wAdic": 0.34, "wL": 0.25, "redondeo": "si", "fc": 240, "fy": 4200, "rec": 4 },
+      "resultados": { "heq": "21.5", "wD": "0.804", "wu": "1.40", "m": "1.00", "wS2": "89.6", "Mneg": "2.957", "Mpos": "2.240", "Vm": "3.733", "Vn": "1.867", "Vd": "1.740", "phiVc": "1.761", "Vlarga": "3.73" },
+      "variantes": [
+        {},
+        { "entradas": { "caso": 2 }, "resultados": { "Mneg": "3.674", "Mdisc": "1.882", "Mpos": "2.778" } },
+        { "entradas": { "caso": 3 }, "resultados": { "Mneg": "4.390", "Mdisc": "2.240", "Mpos": "3.315" } }
+      ],
+      "explicacion": "En dos direcciones la resolución usa d = h − 4 cm = 26 cm (acero en dos capas); por eso el caso usa 4 cm hasta el centro del acero."
+    }
+  ]
+}

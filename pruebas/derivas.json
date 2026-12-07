@@ -1,0 +1,19 @@
+{
+  "modulo": "derivas",
+  "casos": [
+    {
+      "nombre": "Caso de verificación NEC-2015 (hecho a mano)",
+      "fuente": "No hay un ejemplo numérico del profesor para derivas: valores calculados a mano con las ecuaciones (5.36) y (5.37) del Cap. 5",
+      "entradas": { "norma": "nec", "objetivo": "pdelta", "alturas": [4, 3], "desplazamientos": [0.5, 1.0], "R": 8, "limiteNEC": 0.02, "cargas": [400, 200], "cortantes": [50, 30], "deltaNEC": "elastico" },
+      "resultados": { "amp": "6", "piso.1.di": "3.00", "piso.2.di": "6.00", "piso.1.Delta": "3.00", "piso.2.Delta": "3.00", "piso.1.theta": "0.0075", "piso.2.theta": "0.0100", "thetaMax": "0.0100", "piso.1.Q": "0.0100", "piso.2.Q": "0.0111" },
+      "explicacion": "δxi = 0.75 × 8 × δxe. Piso 2: θ = (6 − 3)/300 = 0.010. Q1 = 400 × 0.005/(50 × 4) = 0.010 (con Δ elástico)."
+    },
+    {
+      "nombre": "Caso de verificación ASCE 7-16 (hecho a mano)",
+      "fuente": "No hay un ejemplo numérico del profesor para derivas: valores calculados a mano con las ecuaciones (5.2), (5.36), (5.38) y (5.40) del Cap. 5",
+      "entradas": { "norma": "asce", "objetivo": "pdelta", "alturas": [4, 3], "desplazamientos": [0.5, 1.0], "Cd": 5.5, "Ie": 1.0, "tipoASCE": "otras", "cargas": [400, 200], "cortantes": [50, 30] },
+      "resultados": { "amp": "5.5", "piso.1.di": "2.75", "piso.2.di": "5.50", "piso.2.theta": "0.00917", "limite": "0.020", "amax": "0.0909", "piso.1.Q": "0.0100" },
+      "explicacion": "α1 = 400 × (2.75/400) × 1/(50 × 5.5) = 0.010. αmáx = 0.5/5.5 = 0.091."
+    }
+  ]
+}

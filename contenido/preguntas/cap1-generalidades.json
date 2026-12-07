@@ -1,0 +1,112 @@
+{
+  "titulo": "Generalidades y vigas (Capítulo 1)",
+  "preguntas": [
+    {
+      "id": "c1-01", "tema": "cap1-generalidades", "parcial": 1, "tipo": "multiple",
+      "enunciado": "El análisis estructural es la determinación de:",
+      "opciones": ["Cargas, materiales y planos", "Reacciones, fuerzas internas y deformaciones", "Resistencia, servicio y economía", "Dimensiones preliminares de los elementos", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Reacciones (para la cimentación), fuerzas internas (para los elementos) y deformaciones (para la funcionalidad).",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 1"
+    },
+    {
+      "id": "c1-02", "tema": "cap1-generalidades", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada sistema de protección estructural con lo que hace.",
+      "opciones": { "izquierda": ["Aislamiento sísmico de base", "Control activo", "Control pasivo"], "derecha": ["Aisladores colocados en la cimentación", "Fuerzas de control con actuadores hidráulicos, sensores y computadores", "Disipadores o amortiguadores que disipan la energía del sismo"] },
+      "respuesta": [0, 1, 2],
+      "explicacion": "Así los define el capítulo 1 (tercer campo de la ingeniería estructural).",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 4"
+    },
+    {
+      "id": "c1-03", "tema": "cap1-generalidades", "parcial": 1, "tipo": "ordenar",
+      "enunciado": "Ordene los pasos del diseño estructural.",
+      "opciones": ["Arreglo estructural", "Determinación de cargas", "Predimensionamiento", "Análisis estructural", "Diseño estructural", "Planos estructurales"],
+      "respuesta": [0, 1, 2, 3, 4, 5],
+      "explicacion": "Primero se decide el sistema y el material, luego cargas, dimensiones preliminares, análisis, diseño y planos.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 2"
+    },
+    {
+      "id": "c1-04", "tema": "cap1-generalidades", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes enunciados es falso?",
+      "opciones": ["La rehabilitación estructural da a la estructura más resistencia y/o ductilidad", "La rehabilitación se aplica típicamente a estructuras existentes, en el país anteriores a 1970", "En la rehabilitación hay que determinar f'c, f'm y fy de los materiales existentes", "Un poste inclinado se llama tirante", "Una viga-columna está sometida a carga axial y momento flector"],
+      "respuesta": 3,
+      "explicacion": "Un poste inclinado se llama puntal. El tirante (tensor) trabaja a tensión.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, pp. 3 y 5-6"
+    },
+    {
+      "id": "c1-05", "tema": "cap1-generalidades", "parcial": 1, "tipo": "vf",
+      "enunciado": "Según el ASCE 7-22, los hospitales, estaciones de bomberos y de policía pertenecen a la categoría de riesgo I.",
+      "respuesta": false,
+      "explicacion": "Son estructuras esenciales: categoría de riesgo IV. La categoría I es la de menor peligro para la vida.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, pp. 20-21"
+    },
+    {
+      "id": "c1-06", "tema": "cap1-generalidades", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Una estructura compuesta exclusivamente por vigas, cuyos elementos pueden estar sometidos a flexión, cortante y torsión (por ejemplo, las vigas del tablero de un puente), es:",
+      "opciones": ["Un marco plano", "Una armadura", "Una parrilla", "Un cascarón", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "La parrilla está formada solo por vigas y trabaja a flexión, corte y torsión. En la armadura las fuerzas son solo axiales.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 7"
+    },
+    {
+      "id": "c1-07", "tema": "cap1-viga-continua", "parcial": 1, "tipo": "completar",
+      "enunciado": "Una losa nervada tiene hc = 0.20 m. Con la expresión del profesor, la carga muerta vale wD = 0.46 + 1.12 hc = ___ t/m².",
+      "respuesta": { "valor": 0.684, "tolerancia": 0.02 },
+      "explicacion": "0.46 + 1.12 × 0.20 = 0.684 ≈ 0.68 t/m² (fila h = 0.25 m de la tabla del capítulo 1).",
+      "fuente": "CAPITULO 1- IE 2024.pdf, pp. 9-10"
+    },
+    {
+      "id": "c1-08", "tema": "cap1-viga-continua", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál NO es una condición para usar el método de los coeficientes del ACI 318-19 (sec. 6.5)?",
+      "opciones": ["Que haya 2 o más vanos", "Que el mayor de dos vanos adyacentes no exceda al menor en más del 20 %", "Que la carga sea uniformemente distribuida", "Que la carga viva no mayorada no exceda 3 veces la muerta", "Que la viga tenga extremos empotrados"],
+      "respuesta": 4,
+      "explicacion": "Las condiciones son: 2 o más vanos, vanos parecidos (20 %), carga uniforme, L ≤ 3D y elementos prismáticos. Los extremos pueden ser vigas de borde, columnas o apoyos libres.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 11"
+    },
+    {
+      "id": "c1-09", "tema": "cap1-viga-continua", "parcial": 1, "tipo": "caso",
+      "enunciado": "Viga secundaria de 2 vanos con qu = 5.10 t/m y luces libres de 5.25 m y 6.25 m. Con los coeficientes del ACI, ¿cuánto vale el momento negativo en el apoyo interior B?",
+      "opciones": ["−14.06 t·m", "−16.86 t·m", "−18.73 t·m", "−19.92 t·m", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "Con 2 vanos el coeficiente es 1/9 y se usa el promedio de luces: ln = (5.25 + 6.25)/2 = 5.75 m; Mu = 5.10 × 5.75²/9 = 18.73 t·m.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 12"
+    },
+    {
+      "id": "c1-10", "tema": "cap1-viga-continua", "parcial": 1, "tipo": "vf",
+      "enunciado": "En la expresión qu = wu·s·f, el factor f = 1.05 toma en cuenta el peso propio de la viga y debe verificarse cuando se conocen sus dimensiones.",
+      "respuesta": true,
+      "explicacion": "Es exactamente lo que indica el capítulo 1 en la ec. (1.1).",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 9"
+    },
+    {
+      "id": "c1-11", "tema": "cap1-diseno-vigas", "parcial": 1, "tipo": "completar",
+      "enunciado": "Para f'c = 280 kg/cm², el coeficiente de predimensionado Ku = 0.145 f'c vale ___ kg/cm².",
+      "respuesta": { "valor": 40.6, "tolerancia": 0.01 },
+      "explicacion": "0.145 × 280 = 40.60 kg/cm² (tabla de Ku del capítulo 1).",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 14"
+    },
+    {
+      "id": "c1-12", "tema": "cap1-diseno-vigas", "parcial": 1, "tipo": "caso",
+      "enunciado": "Una viga tiene d = 54 cm y Mu = 18.6 t·m. Con As = Mu/(3400 d), el acero requerido es:",
+      "opciones": ["5.45 cm²", "8.53 cm²", "10.13 cm²", "12.40 cm²", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "As = 18.6 × 10⁵ / (3400 × 54) = 10.13 cm². Mu va en kg·cm.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 26"
+    },
+    {
+      "id": "c1-13", "tema": "cap1-diseno-vigas", "parcial": 1, "tipo": "correcta",
+      "enunciado": "¿Cuál de los siguientes enunciados es verdadero sobre el diseño a cortante de vigas?",
+      "opciones": ["φ = 0.90 para cortante", "Vc = 0.53 √f'c · bw · d (kg/cm²)", "Si Vs > 2.2 √f'c · bw · d basta con colocar más estribos", "Av no depende de la separación s", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Vc = 0.53√f'c·bw·d (ACI 22.5.5.1). φ es 0.75 para cortante; si Vs supera el límite hay que agrandar la sección; Av = Vs·s/(fy·d) depende de s.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 14"
+    },
+    {
+      "id": "c1-14", "tema": "cap1-diseno-vigas", "parcial": 1, "tipo": "vf",
+      "enunciado": "Las deflexiones admisibles de los elementos de hormigón las presenta el ACI 318-19 en su capítulo 24.",
+      "respuesta": true,
+      "explicacion": "El capítulo 24 (Serviceability) trata las deflexiones. El flujo plástico aumenta la deflexión con el tiempo.",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 15"
+    }
+  ]
+}

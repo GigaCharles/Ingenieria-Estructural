@@ -1,0 +1,123 @@
+{
+  "titulo": "Sismos y desempeño sísmico (Capítulo 3)",
+  "preguntas": [
+    {
+      "id": "c3-01", "tema": "cap3-sismologia", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes enunciados sobre ondas sísmicas es falso?",
+      "opciones": ["Las ondas P son las más rápidas", "Las ondas S son transversales", "Las ondas S se propagan por sólidos y líquidos", "Las ondas Love producen corte horizontal en la superficie", "Las ondas Rayleigh producen un movimiento elíptico retrógrado"],
+      "respuesta": 2,
+      "explicacion": "Las ondas S solo viajan por sólidos. Las P pasan por sólidos y líquidos.",
+      "fuente": "3.1 SISMOLOGIA (presentación), diap. 34-35"
+    },
+    {
+      "id": "c3-02", "tema": "cap3-sismologia", "parcial": 1, "tipo": "multiple",
+      "enunciado": "La medida relativa de la severidad con que se manifiesta un sismo en un sitio, que no cuantifica la energía liberada, es:",
+      "opciones": ["La magnitud de Richter", "La magnitud de momento", "La intensidad (Mercalli)", "El momento sísmico", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "La intensidad mide los efectos en un lugar (escala de Mercalli, I a XII). La magnitud mide la energía.",
+      "fuente": "3.1 SISMOLOGIA (presentación), diap. 37"
+    },
+    {
+      "id": "c3-03", "tema": "cap3-sismologia", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada término con su definición.",
+      "opciones": { "izquierda": ["Hipocentro", "Epicentro", "Isosista", "Homosista"], "derecha": ["Punto interior donde se inicia la ruptura", "Proyección del foco sobre la superficie", "Línea que une puntos con la misma intensidad", "Línea que une puntos donde el sismo se sintió al mismo instante"] },
+      "respuesta": [0, 1, 2, 3],
+      "explicacion": "Terminología sísmica de la presentación de sismología.",
+      "fuente": "3.1 SISMOLOGIA (presentación), diap. 30-31 y 73-74"
+    },
+    {
+      "id": "c3-04", "tema": "cap3-sismologia", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Una falla generada por compresión horizontal, con un plano típicamente a 30° de la horizontal, es una falla:",
+      "opciones": ["Normal", "Inversa", "De desgarre", "Transformante", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Inversa: compresión, ≈ 30°. Normal: tensión, ≈ 60°. Desgarre: vertical con movimiento horizontal.",
+      "fuente": "3.1 SISMOLOGIA (presentación), diap. 23-25"
+    },
+    {
+      "id": "c3-05", "tema": "cap3-pedernales", "parcial": 1, "tipo": "correcta",
+      "enunciado": "Sobre el terremoto de Pedernales del 16 de abril de 2016, ¿cuál enunciado es verdadero?",
+      "opciones": ["Tuvo magnitud 6.9 Mw", "Su hipocentro estuvo a 200 km de profundidad", "Se debió a la subducción de la placa de Nazca bajo la Sudamericana, con falla inversa", "Se originó en una falla de desgarre", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "Mw 7.8, hipocentro a 20 km, subducción de Nazca bajo la Sudamericana con falla inversa.",
+      "fuente": "3.1.2 Lecciones Pedernales (presentación), diap. 2"
+    },
+    {
+      "id": "c3-06", "tema": "cap3-pedernales", "parcial": 1, "tipo": "multiple",
+      "enunciado": "En Guayaquil, el daño más destacado del sismo de 2016 que señala el profesor fue:",
+      "opciones": ["Licuefacción generalizada", "Golpeteo entre edificios con distintos períodos de vibración", "Colapso de puentes", "Falla de presas", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Golpeteo entre edificios con períodos de vibración distintos.",
+      "fuente": "3.1.2 Lecciones Pedernales (presentación), diap. 17-19"
+    },
+    {
+      "id": "c3-07", "tema": "cap3-oscilador", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada nivel de sismo con su probabilidad de excedencia en 50 años.",
+      "opciones": { "izquierda": ["Frecuente (MPE)", "De diseño (DBE)", "Máximo considerado (MCE)"], "derecha": ["50 % (período de retorno 75 años)", "10 % (período de retorno 475 años)", "2 % (período de retorno 2475 años)"] },
+      "respuesta": [0, 1, 2],
+      "explicacion": "TAE: 1.33 %, 0.21 % y 0.04 %, respectivamente. El DBE ≈ 2/3 del MCE.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 2"
+    },
+    {
+      "id": "c3-08", "tema": "cap3-oscilador", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Durante un sismo, las aceleraciones ü de la estructura están en el orden de:",
+      "opciones": ["0.5 veces üg", "Igual a üg", "2 a 4 veces üg", "10 veces üg", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "La estructura amplifica la aceleración del suelo entre 2 y 4 veces.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 2"
+    },
+    {
+      "id": "c3-09", "tema": "cap3-oscilador", "parcial": 1, "tipo": "caso",
+      "enunciado": "Un tanque de agua pesa 720 kip, tiene T = 0.5 s y β = 5 %; del espectro de El Centro Sa = 26.25 pie/s². Con g = 32.2 pie/s², la fuerza sísmica es:",
+      "opciones": ["420 kip", "587 kip", "720 kip", "838.51 kip", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "F = (720/32.2) × 26.25 = 587 kip, es decir, 82 % de W (Ej. 3.1).",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 11"
+    },
+    {
+      "id": "c3-10", "tema": "cap3-oscilador", "parcial": 1, "tipo": "completar",
+      "enunciado": "Una estructura tiene T = 0.5 s. Su frecuencia circular natural ωn = 2π/T vale ___ rad/s.",
+      "respuesta": { "valor": 12.566, "tolerancia": 0.02 },
+      "explicacion": "ωn = 2π/0.5 = 12.57 rad/s (ec. 3.4).",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 10"
+    },
+    {
+      "id": "c3-11", "tema": "cap3-oscilador", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes enunciados sobre el amortiguamiento es falso?",
+      "opciones": ["El amortiguamiento crítico es el mínimo necesario para que el sistema no oscile", "Cc = 2 m ωn", "β = C/Cc", "β ≈ 5 % en edificios de hormigón armado", "β ≈ 15 % en edificios de acero estructural"],
+      "respuesta": 4,
+      "explicacion": "En acero estructural β ≈ 2-3 %.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, pp. 7 y 10"
+    },
+    {
+      "id": "c3-12", "tema": "cap3-espectro-respuesta", "parcial": 1, "tipo": "correcta",
+      "enunciado": "Sobre el espectro de aceleraciones, ¿cuál enunciado es verdadero?",
+      "opciones": ["A mayor período la estructura es más rígida", "Es una gráfica Sa vs. T que considera la estructura como un sistema de un grado de libertad", "No depende del amortiguamiento", "En suelos blandos las aceleraciones espectrales disminuyen en todo el rango de períodos", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Sa vs. T, modelo de UGDL, depende de β. A mayor T la estructura es más flexible; en suelos menos competentes Sa tiende a aumentar en un rango amplio de períodos.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 7"
+    },
+    {
+      "id": "c3-13", "tema": "cap3-espectro-respuesta", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada valor espectral con la respuesta máxima a la que está asociado.",
+      "opciones": { "izquierda": ["Sa", "Sv", "Sd"], "derecha": ["Cortante basal", "Energía de deformación", "Desplazamiento de la masa"] },
+      "respuesta": [0, 1, 2],
+      "explicacion": "Así los describe la sección 3.3.3.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 10"
+    },
+    {
+      "id": "c3-14", "tema": "cap3-desempeno", "parcial": 1, "tipo": "ordenar",
+      "enunciado": "Ordene los estados límite de la SEAOC del sismo más pequeño al más severo.",
+      "opciones": ["Serviciabilidad: sin daño", "Control de daño: sin daño estructural", "Último o de supervivencia: sin colapso"],
+      "respuesta": [0, 1, 2],
+      "explicacion": "Sismo menor → serviciabilidad; moderado → control de daño; severo → supervivencia.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 15"
+    },
+    {
+      "id": "c3-15", "tema": "cap3-desempeno", "parcial": 1, "tipo": "vf",
+      "enunciado": "En el diseño basado en desempeño (DBDS), la matriz de objetivos tiene 3 filas que representan los niveles de sismo y 4 columnas que representan los niveles de desempeño.",
+      "respuesta": true,
+      "explicacion": "Matriz 3 × 4: filas = niveles sísmicos, columnas = niveles de desempeño; cada casillero es un objetivo de diseño.",
+      "fuente": "CAPITULO 3 - IE 2024.pdf, p. 17"
+    }
+  ]
+}

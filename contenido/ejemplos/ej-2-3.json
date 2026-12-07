@@ -1,0 +1,24 @@
+{
+  "id": "ej-2-3",
+  "titulo": "Ejemplo 2.3 · Combinaciones P-M de la columna exterior izquierda",
+  "capitulo": 2,
+  "parcial": 1,
+  "tema": "cap2-columnas",
+  "fuente": "CAPÍTULO 2 IE - 2025.pdf, pp. 31-32",
+  "enunciado": "Obtenga las combinaciones de momento flector y carga axial para 1.4D + 1.7L+ y 0.75(1.4D + 1.7L− + 1.87E→) en la columna exterior izquierda del Ejemplo 2.1.",
+  "datos": [
+    { "nombre": "Pórtico", "valor": "El del Ejemplo 2.1 (qD = 2 t/m, qL = 0.75 t/m, E = 7.0 t)" },
+    { "nombre": "Código", "valor": "CEC 2001" },
+    { "nombre": "Convención", "valor": "P negativo = compresión; s = extremo superior, i = extremo inferior" }
+  ],
+  "pasos": [
+    { "seccion": "Combinación 1: 1.4D + 1.7L+", "titulo": "Extremo superior", "formula": "(P_{us},\\ M_{us})", "sustitucion": "", "resultado": "Pus = −11.12 t ;  Mus = +6.03 t·m", "unidad": "", "norma": "CEC 2001 ec. (2.8)" },
+    { "seccion": "Combinación 1: 1.4D + 1.7L+", "titulo": "Extremo inferior", "formula": "(P_{ui},\\ M_{ui})", "sustitucion": "", "resultado": "Pui = −11.12 t ;  Mui = −2.81 t·m", "unidad": "", "norma": "", "nota": "Con cada par se lee la cuantía ρ en los ábacos de interacción." },
+    { "seccion": "Combinación 3: 0.75(1.4D + 1.7L− + 1.87E→)", "titulo": "Extremo superior", "formula": "(P_{us},\\ M_{us})", "sustitucion": "", "resultado": "Pus = −7.59 t ;  Mus = +2.62 t·m", "unidad": "", "norma": "CEC 2001 ec. (2.9a)" },
+    { "seccion": "Combinación 3: 0.75(1.4D + 1.7L− + 1.87E→)", "titulo": "Extremo inferior", "formula": "(P_{ui},\\ M_{ui})", "sustitucion": "", "resultado": "Pui = −7.59 t ;  Mui = +0.15 t·m", "unidad": "", "norma": "" },
+    { "seccion": "Siguiente paso", "titulo": "Combinación crítica", "formula": "\\rho_{diseño} = \\max(\\rho_{us},\\ \\rho_{ui})\\ \\text{de todas las combinaciones}", "sustitucion": "", "resultado": "", "unidad": "", "norma": "Cap. 2 sec. 2.7.2" }
+  ],
+  "graficos": [],
+  "figuras": [{ "modulo": "columna", "entradas": { "origen": "portico", "vanos": [6, 6, 6], "alturas": [3.5], "qD": 2, "qL": 0.75, "fuerzas": [7] }, "seccion": "datos" }],
+  "comentario": "Los valores salen del modelo en SAP2000 del profesor. En el enunciado del ejemplo la combinación aparece escrita sin el 1.87 (0.75(1.4D + 1.7L− + E+)), es un error de tipeo (confirmado): la combinación correcta es 0.75(1.4D + 1.7L− + 1.87E→), como en la resolución del mismo ejemplo y en la ec. (2.9a) del Cap. 2. Para practicar con sus propios valores, use la calculadora de Columna con origen «tabla»."
+}

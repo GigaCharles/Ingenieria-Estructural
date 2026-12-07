@@ -1,0 +1,12 @@
+{
+  "modulo": "predimensionamiento",
+  "casos": [
+    {
+      "nombre": "Ej. 5.3 a) · Columna C2, piso 1",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 25-27",
+      "entradas": { "reduccion": "asce", "Lx1": 7, "Lx2": 6, "Ly1": 5, "Ly2": 4, "pisos": 4, "wD": 0.79, "wL": 0.25, "wDcub": 0.64, "wLcub": 0.07, "KLL": 4, "alfa": 0.21, "fc": 280, "b": 40 },
+      "resultados": { "A": "29.25", "KA": "117", "L": "0.17", "Pcub": "20.77", "P": "133.09", "Ac": "2264", "hReq": "56.6", "hAdop": "60" },
+      "explicacion": "El profesor redondea L = 0.17 T/m² antes de seguir; el módulo usa 0.168 T/m². Por eso P, Ac y h salen 0.2 % menores. La sección adoptada (40 × 60 cm) es la misma."
+    }
+  ]
+}

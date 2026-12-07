@@ -1,0 +1,16 @@
+{
+  "titulo": "Cargas, combinaciones y columnas (Capítulo 2)",
+  "parcial": 1,
+  "capitulo": 2,
+  "formulas": [
+    { "nombre": "Diseño por resistencia", "formula": "\\phi R_n \\ge \\sum \\gamma_i Q_i", "norma": "Cap. 2 ec. (2.20)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "NEC: gravitacional", "formula": "1.4D;\\quad 1.2D + 1.6L + 0.5(L_r\\ ó\\ S\\ ó\\ R)", "norma": "NEC-SE-CG 3.4.3 · ec. (2.13), (2.14)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "NEC: con sismo", "formula": "1.2D + 1.0E + L + 0.2S;\\quad 0.9D + 1.0E", "norma": "NEC-SE-CG 3.4.3 · ec. (2.17), (2.19)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "ASCE: gravedad + sismo", "formula": "(1.2 + 0.2S_{DS})D + \\rho Q_E + 0.5L", "norma": "ASCE 7-22 2.3 · Cap. 2 ec. (2.5d)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "ASCE: muerta + sismo", "formula": "(0.9 - 0.2S_{DS})D + \\rho Q_E", "norma": "ASCE 7-22 2.3 · Cap. 2 ec. (2.7a)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "Efecto sísmico ASCE", "formula": "E = E_h + E_v,\\quad E_h = \\rho Q_E,\\quad E_v = 0.2S_{DS}D", "norma": "Cap. 2 ec. (2.5a)-(2.5c)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "CEC 2001", "formula": "1.4D + 1.7L;\\quad 0.75(1.4D + 1.7L + 1.87E);\\quad 0.9D + 1.43E", "norma": "CEC 2001 9.2 · ec. (2.8), (2.9a), (2.10a)", "tema": "cap2-cargas-combinaciones" },
+    { "nombre": "Cuantía de columna", "formula": "A_s = \\rho\\,b\\,h,\\quad 1\\% \\le \\rho \\le 6\\%\\ (\\text{ACI sísmico}),\\ 3\\%\\ (\\text{NEC})", "norma": "ACI 318-19 10.6.1, 18.7.4.1 · NEC-SE-HM 4.3.3", "tema": "cap2-columnas" },
+    { "nombre": "Carga axial máxima de diseño (estribos)", "formula": "\\phi P_{n,max} = 0.80\\,\\phi\\left[0.85 f'_c (A_g - A_s) + f_y A_s\\right],\\ \\phi = 0.65", "norma": "ACI 318-19 22.4.2.1 y 21.2.2", "tema": "cap2-columnas" }
+  ]
+}

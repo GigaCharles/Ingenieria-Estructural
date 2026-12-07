@@ -1,0 +1,33 @@
+{
+  "curso": "Ingeniería Estructural",
+  "profesor": "Ing. Pedro Rojas Cruz",
+  "semestre": "7.º semestre · UCSG",
+  "parciales": [
+    { "id": 1, "nombre": "Primer parcial", "descripcion": "Tareas 1 a 6 · Capítulos 1 a 4" },
+    { "id": 2, "nombre": "Segundo parcial", "descripcion": "Tarea 7 en adelante · Capítulo 5 y losas nervadas" }
+  ],
+  "capitulos": [
+    { "numero": 1, "titulo": "Generalidades", "parcial": 1, "fuente": "CAPITULO 1- IE 2024.pdf" },
+    { "numero": 2, "titulo": "Códigos y cargas para edificaciones", "parcial": 1, "fuente": "CAPÍTULO 2 IE - 2025.pdf" },
+    { "numero": 3, "titulo": "Diseño basado en desempeño sísmico", "parcial": 1, "fuente": "CAPITULO 3 - IE 2024.pdf" },
+    { "numero": 4, "titulo": "Criterios para diseño sismo resistente", "parcial": 1, "fuente": "CAPITULO 4 - IE 2024.pdf" },
+    { "numero": 5, "titulo": "Requerimientos de diseño para estructuras de edificios", "parcial": 2, "fuente": "CAPITULO 5 Parte 1, 2 y 3" },
+    { "numero": "losas", "nombre": "Losas nervadas", "titulo": "Losas nervadas", "parcial": 2, "fuente": "Tarea #7 y material de apoyo" }
+  ],
+  "teoria": [
+    "cap1-generalidades", "cap1-viga-continua", "cap1-diseno-vigas",
+    "cap2-codigos", "cap2-cargas-combinaciones", "cap2-envolvente", "cap2-columnas",
+    "cap3-sismologia", "cap3-pedernales", "cap3-oscilador", "cap3-espectro-respuesta", "cap3-desempeno",
+    "conf1-criterios-sismo", "cap4-espectro-nec", "cap4-espectro-asce", "cap4-espectro-inelastico",
+    "cap5-sistemas", "cap5-cortante-basal", "cap5-distribucion-vertical", "cap5-predimensionamiento",
+    "cap5-portal", "cap5-distribucion-horizontal", "cap5-irregularidades", "cap5-derivas", "conf1-configuracion",
+    "losas-nervadas"
+  ],
+  "ejemplos": ["ej-2-1", "ej-2-2", "ej-2-3", "ej-2-4", "ej-3-1", "ej-4-1", "ej-4-2", "ej-4-3", "ej-5-1", "ej-5-2", "ej-5-3", "ej-5-4", "ej-5-5"],
+  "tareas": ["tarea-1", "tarea-2", "tarea-3", "tarea-4", "tarea-5", "tarea-6", "tarea-7", "tarea-8"],
+  "preguntas": ["cap1-generalidades", "cap2-codigos-cargas", "cap3-sismos", "cap4-espectros", "cap5-edificios", "losas-nervadas", "conf1-criterios"],
+  "modulos": ["cargas", "viga-continua", "envolvente", "viga-diseno", "columna", "ugdl", "respuesta", "espectros", "cortante", "predimensionamiento", "portal", "derivas", "irregularidades", "losas"],
+  "formulario": ["cap1-vigas", "cap2-cargas", "cap3-dinamica", "cap4-espectros", "cap5-edificios"],
+  "tablas": ["nec-se-cg", "nec-se-ds", "asce7-16", "metodo2"],
+  "guias": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "tarea-8",
+  "titulo": "Tarea 8 · Columna C2 y fuerzas sísmicas con NEC-2015 (edificio del Ej. 5.3)",
+  "capitulo": 5,
+  "parcial": 2,
+  "tema": "cap5-cortante-basal",
+  "fuente": "Tarea # 8.pdf (enunciado); resolución: Tarea8_resolucion_detallada.pdf (no es del profesor)",
+  "enunciado": "Para el edificio del Ejemplo 5.3: a) predimensione la columna C2; b) calcule el cortante basal y su distribución en altura en ambas direcciones con la NEC-2015 (Guayaquil, suelo E).",
+  "datos": [
+    { "nombre": "Edificio", "valor": "El del Ej. 5.3: 5 pisos, hn = 16 m, W = 938 T (158 T en la terraza y 195 T en cada piso)" },
+    { "nombre": "Peligro", "valor": "Z = 0.40, suelo E, Costa (η = 1.8): Fa = 1.0, Fd = 1.6, Fs = 1.9, r = 1.5" },
+    { "nombre": "Sistemas", "valor": "X: pórticos especiales (R = 8). Y: pórticos con mampostería (R = 5 por analogía con el Ej. 5.3, por confirmar con el profesor)" },
+    { "nombre": "Importancia", "valor": "I = 1.0; regular: φP = φE = 1.0" }
+  ],
+  "modulo": "cortante",
+  "entradasBase": { "norma": "nec", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "Z": 0.40, "suelo": "E", "region": "costa", "I": 1.0, "phiP": 1, "phiE": 1 },
+  "casos": [
+    { "id": "x", "nombre": "Dirección X (pórticos, R = 8)", "entradas": { "sistemaNEC": "hormigon", "R": 8 } },
+    { "id": "y", "nombre": "Dirección Y (pórticos con mampostería, R = 5)", "entradas": { "sistemaNEC": "hormigon-muros", "R": 5 } }
+  ],
+  "pasos": [
+    { "seccion": "a) Columna C2", "titulo": "Igual que el Ej. 5.3 a)", "formula": "A_i = 29.25\\ \\text{m}^2;\\quad L = 0.168\\ \\text{T/m}^2", "sustitucion": "P = 133.09\\ \\text{T};\\quad A_c = \\dfrac{133.09}{0.21 \\times 0.28} = 2264\\ \\text{cm}^2", "resultado": "40 × 60", "unidad": "cm", "norma": "ASCE 7-16 4.7.2; Cap. 5 ec. (5.26)" },
+    { "seccion": "b) Espectro NEC-2015", "titulo": "Períodos límite", "formula": "T_o = 0.10\\,F_s\\dfrac{F_d}{F_a},\\quad T_c = 0.55\\,F_s\\dfrac{F_d}{F_a}", "sustitucion": "T_o = 0.10 \\times 1.9 \\times \\dfrac{1.6}{1.0};\\quad T_c = 0.55 \\times 1.9 \\times \\dfrac{1.6}{1.0}", "resultado": "To = 0.304 s; Tc = 1.672 s", "unidad": "", "norma": "NEC-SE-DS 3.3.1" },
+    { "seccion": "b) Espectro NEC-2015", "titulo": "Meseta", "formula": "S_a = \\eta\\,Z\\,F_a", "sustitucion": "S_a = 1.8 \\times 0.40 \\times 1.0", "resultado": "0.72", "unidad": "g", "norma": "NEC-SE-DS 3.3.1" },
+    { "seccion": "b) Dirección X", "titulo": "Período", "formula": "T = 0.055\\,h_n^{0.9}", "sustitucion": "T = 0.055 \\times 16^{0.9}", "resultado": "0.667 (< Tc: meseta)", "unidad": "s", "norma": "NEC-SE-DS 6.3.3" },
+    { "seccion": "b) Dirección X", "titulo": "Cortante basal", "formula": "C_s = \\dfrac{I\\,S_a}{R\\,\\phi_P\\,\\phi_E}", "sustitucion": "C_s = \\dfrac{0.72}{8} = 0.090;\\quad V_x = 0.090 \\times 938", "resultado": "84.4", "unidad": "T", "norma": "NEC-SE-DS 6.3.2" },
+    { "seccion": "b) Dirección X", "titulo": "Distribución (k = 0.75 + 0.5 × 0.667 = 1.08)", "formula": "F_x = \\dfrac{W_x h_x^k}{\\sum W_i h_i^k}\\,V", "sustitucion": "", "resultado": "", "unidad": "", "norma": "NEC-SE-DS 6.3.5",
+      "tabla": { "columnas": ["Piso", "W·h^k", "Cv", "F (T)", "V (T)"], "filas": [["5", "3186", "0.285", "24.1", "24.1"], ["4", "3140", "0.281", "23.7", "47.8"], ["3", "2363", "0.212", "17.9", "65.7"], ["2", "1606", "0.144", "12.1", "77.8"], ["1", "876", "0.078", "6.6", "84.4"]], "muestra": "Σ W·h^k = 11171 en la resolución; con k = 1.08 exacto la calculadora da 11079 (diferencia de 0.8 %, no cambia las fuerzas)." } },
+    { "seccion": "b) Dirección Y", "titulo": "Período", "formula": "T = 0.055\\,h_n^{0.75}", "sustitucion": "T = 0.055 \\times 16^{0.75}", "resultado": "0.44", "unidad": "s", "norma": "NEC-SE-DS 6.3.3" },
+    { "seccion": "b) Dirección Y", "titulo": "Cortante basal", "formula": "C_s = \\dfrac{0.72}{5}", "sustitucion": "C_s = 0.144;\\quad V_y = 0.144 \\times 938", "resultado": "135.1", "unidad": "T", "norma": "NEC-SE-DS 6.3.2" },
+    { "seccion": "b) Dirección Y", "titulo": "Distribución (k = 1, Σ W·h = 9158)", "formula": "F_x = \\dfrac{W_x h_x}{\\sum W_i h_i}\\,V", "sustitucion": "", "resultado": "", "unidad": "", "norma": "NEC-SE-DS 6.3.5",
+      "tabla": { "columnas": ["Piso", "Cv", "F (T)", "V (T)"], "filas": [["5", "0.276", "37.3", "37.3"], ["4", "0.277", "37.4", "74.7"], ["3", "0.213", "28.8", "103.4"], ["2", "0.149", "20.1", "123.6"], ["1", "0.085", "11.5", "135.1"]] } },
+    { "seccion": "Comparación con el Ej. 5.3 (ASCE 7-16)", "titulo": "Cortantes basales", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Dirección", "ASCE 7-16 (Ej. 5.3)", "NEC-2015 (Tarea 8)"], "filas": [["X", "103 T", "84.4 T"], ["Y", "169 T", "135.1 T"]] } }
+  ],
+  "graficos": [],
+  "comentario": "Por confirmar con el profesor: el R de la dirección Y. Las Tablas 15 y 16 de la NEC-SE-DS no tienen una fila exacta para este sistema; se usa R = 5 por analogía con el Ej. 5.3. La NEC-2015 no tiene Cs mínimo (NEC-SE-DS 6.3.2), por eso no se revisa."
+}

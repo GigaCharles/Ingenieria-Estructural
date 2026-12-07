@@ -1,0 +1,87 @@
+{
+  "nombre": "NEC-SE-CG (cargas no sísmicas)",
+  "parcial": 1,
+  "tablas": [
+    {
+      "id": "cargas-vivas",
+      "titulo": "Sobrecargas mínimas uniformemente distribuidas Lo",
+      "norma": "NEC-SE-CG 4.2.1, Tabla 9",
+      "fuente": "NEC-SE-CG (2015), pp. 25-28, Tabla 9",
+      "etiquetaFilas": "Ocupación o uso",
+      "etiquetaColumnas": "Carga uniforme",
+      "columnas": ["Lo (kN/m²)"],
+      "filas": {
+        "Almacenes · venta al por menor, primer piso": [4.80],
+        "Almacenes · venta al por menor, pisos superiores": [3.60],
+        "Almacenes · venta al por mayor, todos los pisos": [6.00],
+        "Áreas de reunión · asientos fijos": [2.90],
+        "Áreas de reunión · áreas de recepción": [4.80],
+        "Áreas de reunión · asientos móviles": [4.80],
+        "Áreas de reunión · plataformas de reunión": [4.80],
+        "Áreas de reunión · escenarios": [7.20],
+        "Balcones": [4.80],
+        "Bibliotecas · salas de lectura": [2.90],
+        "Bibliotecas · estanterías": [7.20],
+        "Bibliotecas · corredores en pisos superiores": [4.00],
+        "Bodegas · livianas": [6.00],
+        "Bodegas · pesadas": [12.00],
+        "Comedores y restaurantes": [4.80],
+        "Corredores · primer piso": [4.80],
+        "Cubiertas · planas, inclinadas y curvas": [0.70],
+        "Cubiertas · áreas de paseo": [3.00],
+        "Cubiertas · jardinería o patios de reunión": [4.80],
+        "Edificios de oficinas · recepción y corredores del primer piso": [4.80],
+        "Edificios de oficinas · oficinas": [2.40],
+        "Edificios de oficinas · corredores sobre el primer piso": [4.00],
+        "Escaleras y rutas de escape": [4.80],
+        "Escaleras y rutas de escape · solo residencias unifamiliares y bifamiliares": [2.00],
+        "Fábricas · livianas": [6.00],
+        "Fábricas · pesadas": [12.00],
+        "Garaje · vehículos de pasajeros": [2.00],
+        "Gimnasios": [4.80],
+        "Graderíos para estadios y similares": [4.80],
+        "Hospitales · quirófanos y laboratorios": [2.90],
+        "Hospitales · habitaciones de pacientes": [2.00],
+        "Hospitales · corredores en pisos superiores": [4.00],
+        "Instalaciones penales · celdas": [2.00],
+        "Instalaciones penales · corredores": [4.80],
+        "Patios y terrazas peatonales": [4.80],
+        "Residencias · viviendas (unifamiliares y bifamiliares)": [2.00],
+        "Residencias · hoteles y multifamiliares, habitaciones": [2.00],
+        "Residencias · hoteles y multifamiliares, salones de uso público y sus corredores": [4.80],
+        "Salas de baile": [4.80],
+        "Salas de billar, bolos y similares": [3.60],
+        "Unidades educativas · aulas": [2.00],
+        "Unidades educativas · corredores segundo piso y superior": [4.00],
+        "Unidades educativas · corredores primer piso": [4.80],
+        "Veredas y áreas de circulación sujetas a camiones": [12.00]
+      },
+      "notas": [
+        "1 kN/m² = 0.102 T/m². Oficinas: 2.40 kN/m² ≈ 0.25 T/m², valor usado en clase (Cap. 1).",
+        "La tabla completa tiene además cargas concentradas; aquí solo se transcriben las cargas uniformes. Revise la norma para usos no listados."
+      ]
+    },
+    {
+      "id": "combinaciones",
+      "titulo": "Combinaciones de carga para diseño por última resistencia",
+      "norma": "NEC-SE-CG 3.4.3",
+      "fuente": "NEC-SE-CG (2015), p. 19; CAPÍTULO 2 IE - 2025.pdf, ec. (2.13)-(2.19)",
+      "etiquetaFilas": "Combinación",
+      "etiquetaColumnas": "Expresión",
+      "columnas": ["Expresión"],
+      "filas": {
+        "1 (2.13)": ["1.4D"],
+        "2 (2.14)": ["1.2D + 1.6L + 0.5 máx[Lr; S; R]"],
+        "3 (2.15)*": ["1.2D + 1.6 máx[Lr; S; R] + máx[L; 0.5W]"],
+        "4 (2.16)*": ["1.2D + 1.0W + L + 0.5 máx[Lr; S; R]"],
+        "5 (2.17)*": ["1.2D + 1.0E + L + 0.2S"],
+        "6 (2.18)": ["0.9D + 1.0W"],
+        "7 (2.19)": ["0.9D + 1.0E"]
+      },
+      "notas": [
+        "* En las combinaciones 3, 4 y 5 el factor de L puede ser 0.5 si Lo ≤ 4.8 kN/m² (0.5 T/m²), excepto en estacionamientos y lugares de reunión pública (NEC-SE-CG 3.4.3 b).",
+        "La NEC no incluye la componente vertical del sismo, salvo en voladizos (Cap. 2, p. 9)."
+      ]
+    }
+  ]
+}

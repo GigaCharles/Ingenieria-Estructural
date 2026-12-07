@@ -1,0 +1,90 @@
+{
+  "modulo": "espectros",
+  "descripcion": "Valores esperados escritos como texto para conservar los decimales con que los publicó la fuente.",
+  "casos": [
+    {
+      "nombre": "Ejemplo 4.2 · NEC-2015, Guayaquil, suelo D (N = 40)",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 22 (resuelto por el profesor)",
+      "entradas": { "norma": "nec", "objetivo": "espectro", "Z": 0.40, "suelo": "D", "region": "costa", "Tmax": 4, "paso": 0.5 },
+      "resultados": { "nec.Z": "0.40", "nec.Fa": "1.2", "nec.Fd": "1.19", "nec.Fs": "1.28", "nec.eta": "1.8", "nec.To": "0.127", "nec.Tc": "0.70", "nec.ZFa": "0.48", "nec.meseta": "0.864" },
+      "puntos": [
+        { "T": 0, "serie": "nec-elastico", "esperado": "0.48" },
+        { "T": 0.127, "serie": "nec-elastico", "esperado": "0.864" },
+        { "T": 0.5, "serie": "nec-elastico", "esperado": "0.864" },
+        { "T": 1.0, "serie": "nec-elastico", "esperado": "0.605" },
+        { "T": 1.5, "serie": "nec-elastico", "esperado": "0.403" },
+        { "T": 2.0, "serie": "nec-elastico", "esperado": "0.303" },
+        { "T": 2.5, "serie": "nec-elastico", "esperado": "0.242" },
+        { "T": 3.0, "serie": "nec-elastico", "esperado": "0.202" },
+        { "T": 3.5, "serie": "nec-elastico", "esperado": "0.173" },
+        { "T": 4.0, "serie": "nec-elastico", "esperado": "0.151" }
+      ],
+      "explicacion": "En clase Tc se redondea a 0.70 s antes de calcular la rama descendente (0.864 × 0.70 = 0.605). El módulo usa Tc = 0.698 s sin redondear (0.864 × 0.698 = 0.603)."
+    },
+    {
+      "nombre": "Ejemplo 4.1 · ASCE 7-16, Memphis, sitio D",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 10 (resuelto por el profesor)",
+      "entradas": { "norma": "asce", "objetivo": "espectro", "Ss": 1.5, "S1": 0.4, "sitio": "D", "Tmax": 4, "paso": 0.5 },
+      "resultados": { "asce.Fa": "1.0", "asce.Fv": "1.9", "asce.SMS": "1.5", "asce.SM1": "0.76", "asce.SDS": "1.0", "asce.SD1": "0.51", "asce.Ts": "0.51", "asce.To": "0.10" },
+      "puntos": [
+        { "T": 0, "serie": "asce-elastico", "esperado": "0.4" },
+        { "T": 0.3, "serie": "asce-elastico", "esperado": "1.0" },
+        { "T": 1.0, "serie": "asce-elastico", "esperado": "0.51" },
+        { "T": 2.0, "serie": "asce-elastico", "esperado": "0.26" },
+        { "T": 2.5, "serie": "asce-elastico", "esperado": "0.20" },
+        { "T": 3.0, "serie": "asce-elastico", "esperado": "0.17" }
+      ],
+      "explicacion": "En clase SD1 se redondea a 0.51 antes de dividir (0.51/2.0 = 0.255 → 0.26). El módulo usa SD1 = 0.5067 sin redondear (0.5067/2.0 = 0.253)."
+    },
+    {
+      "nombre": "Ejemplo 4.3 · Inelásticos de los Ej. 4.1 (ASCE) y 4.2 (NEC), R = 8, I = 1.0",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 26 (Cs mínimo calculado; demás valores leídos de las gráficas)",
+      "entradas": { "norma": "ambas", "objetivo": "inelastico", "Z": 0.40, "suelo": "D", "region": "costa", "Ss": 1.5, "S1": 0.4, "sitio": "D", "R": 8, "I": 1.0, "Ie": 1.0, "Tmax": 4, "paso": 0.5 },
+      "resultados": { "asce.Csmin": "0.044" },
+      "puntos": [
+        { "T": 0, "serie": "asce-inelastico", "esperado": "0.05" },
+        { "T": 0.3, "serie": "asce-inelastico", "esperado": "0.125" },
+        { "T": 3.0, "serie": "asce-inelastico", "esperado": "0.044" },
+        { "T": 0, "serie": "nec-inelastico", "esperado": "0.06" },
+        { "T": 0.5, "serie": "nec-inelastico", "esperado": "0.108" }
+      ],
+      "explicacion": ""
+    },
+    {
+      "nombre": "Tarea 6 · ASCE 7-16, Pedernales, sitios A a E (Ss = 1.5, S1 = 0.6, R = 8)",
+      "fuente": "Tarea 6 - Espectros de diseño ASCE 7-16 y NEC 2015 (Pedernales).docx (resolución de Carlos, no del profesor)",
+      "variantes": [
+        { "entradas": { "sitio": "A" }, "resultados": { "asce.Fa": "0.8", "asce.Fv": "0.8", "asce.SDS": "0.800", "asce.SD1": "0.320", "asce.To": "0.080", "asce.Ts": "0.400", "asce.Csmin": "0.0375", "asce.Tstar": "1.067" },
+          "puntos": [{ "T": 1.5, "serie": "asce-elastico", "esperado": "0.213" }, { "T": 1.5, "serie": "asce-inelastico", "esperado": "0.0375" }] },
+        { "entradas": { "sitio": "B" }, "resultados": { "asce.Fa": "0.9", "asce.Fv": "0.8", "asce.SDS": "0.900", "asce.SD1": "0.320", "asce.To": "0.071", "asce.Ts": "0.356", "asce.Csmin": "0.0396", "asce.Tstar": "1.010" },
+          "puntos": [{ "T": 0, "serie": "asce-elastico", "esperado": "0.360" }] },
+        { "entradas": { "sitio": "C" }, "resultados": { "asce.Fa": "1.2", "asce.Fv": "1.4", "asce.SDS": "1.200", "asce.SD1": "0.560", "asce.To": "0.093", "asce.Ts": "0.467", "asce.Csmin": "0.0528", "asce.Tstar": "1.326" },
+          "puntos": [{ "T": 0.75, "serie": "asce-elastico", "esperado": "0.747" }, { "T": 1.25, "serie": "asce-inelastico", "esperado": "0.0560" }] },
+        { "entradas": { "sitio": "D" }, "resultados": { "asce.Fa": "1.0", "asce.Fv": "1.7", "asce.SDS": "1.000", "asce.SD1": "0.680", "asce.To": "0.136", "asce.Ts": "0.680", "asce.Csmin": "0.0440", "asce.Tstar": "1.932" },
+          "puntos": [{ "T": 0.75, "serie": "asce-elastico", "esperado": "0.907" }, { "T": 3.5, "serie": "asce-inelastico", "esperado": "0.0440" }] },
+        { "entradas": { "sitio": "E", "FaManual": 1.2, "FvManual": 2.0 }, "resultados": { "asce.Fa": "1.2", "asce.Fv": "2.0", "asce.SDS": "1.200", "asce.SD1": "0.800", "asce.To": "0.133", "asce.Ts": "0.667", "asce.Csmin": "0.0528", "asce.Tstar": "1.894" },
+          "puntos": [{ "T": 3.5, "serie": "asce-elastico", "esperado": "0.229" }, { "T": 1.75, "serie": "asce-inelastico", "esperado": "0.0571" }] }
+      ],
+      "entradas": { "norma": "asce", "objetivo": "inelastico", "Ss": 1.5, "S1": 0.6, "R": 8, "Ie": 1.0, "Tmax": 3.5, "paso": 0.25 },
+      "explicacion": "Sitio E: Fa por la Excepción 1 de 11.4.8 (igual al sitio C) y Fv = 2.0 ingresado a mano, como en la resolución."
+    },
+    {
+      "nombre": "Tarea 6 · NEC-2015, Pedernales, suelos A a E (Z = 0.50, Costa, R = 8)",
+      "fuente": "Tarea 6 - Espectros de diseño ASCE 7-16 y NEC 2015 (Pedernales).docx (resolución de Carlos, no del profesor)",
+      "variantes": [
+        { "entradas": { "suelo": "A" }, "resultados": { "nec.Fa": "0.90", "nec.Fd": "0.90", "nec.Fs": "0.75", "nec.To": "0.075", "nec.Tc": "0.4125", "nec.ZFa": "0.450", "nec.meseta": "0.810" },
+          "puntos": [{ "T": 1.0, "serie": "nec-elastico", "esperado": "0.334" }, { "T": 3.5, "serie": "nec-inelastico", "esperado": "0.0119" }] },
+        { "entradas": { "suelo": "B" }, "resultados": { "nec.Fa": "1.00", "nec.Fd": "1.00", "nec.Fs": "0.75", "nec.To": "0.075", "nec.Tc": "0.4125", "nec.ZFa": "0.500", "nec.meseta": "0.900" },
+          "puntos": [{ "T": 0.5, "serie": "nec-elastico", "esperado": "0.743" }] },
+        { "entradas": { "suelo": "C" }, "resultados": { "nec.Fa": "1.18", "nec.Fd": "1.06", "nec.Fs": "1.23", "nec.To": "0.110", "nec.Tc": "0.6077", "nec.ZFa": "0.590", "nec.meseta": "1.062" },
+          "puntos": [{ "T": 1.0, "serie": "nec-elastico", "esperado": "0.645" }, { "T": 1.0, "serie": "nec-inelastico", "esperado": "0.0806" }] },
+        { "entradas": { "suelo": "D" }, "resultados": { "nec.Fa": "1.12", "nec.Fd": "1.11", "nec.Fs": "1.40", "nec.To": "0.139", "nec.Tc": "0.7631", "nec.ZFa": "0.560", "nec.meseta": "1.008" },
+          "puntos": [{ "T": 1.0, "serie": "nec-elastico", "esperado": "0.769" }, { "T": 3.5, "serie": "nec-elastico", "esperado": "0.220" }] },
+        { "entradas": { "suelo": "E" }, "resultados": { "nec.Fa": "0.85", "nec.Fd": "1.50", "nec.Fs": "2.00", "nec.To": "0.353", "nec.Tc": "1.9412", "nec.ZFa": "0.425", "nec.meseta": "0.765", "nec.r": "1.5" },
+          "puntos": [{ "T": 0.25, "serie": "nec-elastico", "esperado": "0.666" }, { "T": 2.0, "serie": "nec-elastico", "esperado": "0.731" }, { "T": 3.5, "serie": "nec-elastico", "esperado": "0.316" }, { "T": 2.5, "serie": "nec-inelastico", "esperado": "0.0654" }] }
+      ],
+      "entradas": { "norma": "nec", "objetivo": "inelastico", "Z": 0.50, "region": "costa", "R": 8, "I": 1.0, "phiP": 1, "phiE": 1, "Tmax": 3.5, "paso": 0.25 },
+      "explicacion": ""
+    }
+  ]
+}

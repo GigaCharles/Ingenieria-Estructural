@@ -1,0 +1,37 @@
+{
+  "id": "tarea-2",
+  "titulo": "Tarea 2 · Viga continua de 4 vanos: coeficientes ACI frente a Cross",
+  "capitulo": 1,
+  "parcial": 1,
+  "tema": "cap1-viga-continua",
+  "fuente": "Tarea 2.pdf (enunciado); procedimiento del CAPITULO 1- IE 2024.pdf, pp. 11-12",
+  "enunciado": "Una viga secundaria continua de 4 vanos, fundida monolíticamente con las vigas principales, soporta $q_D = 3.25$ t/m (incluye peso propio) y $q_L = 0.75$ t/m, con la combinación $1.2q_D + 1.6q_L$. a) Momentos y cortantes de diseño con los coeficientes del ACI 318-19. b) Diagramas M y V con el método de Cross (EI constante). c) Diferencias en %. d) Detallado según ACI 318-19.",
+  "datos": [
+    { "nombre": "Luces libres", "valor": "ln1 = ln4 = 5.25 m; ln2 = ln3 = 6.25 m" },
+    { "nombre": "Ancho de apoyos", "valor": "bw = 300 mm" },
+    { "nombre": "Cargas", "valor": "qD = 3.25 t/m; qL = 0.75 t/m" },
+    { "nombre": "Materiales", "valor": "f'c = 320 kg/cm²; fy = 4200 kg/cm²" }
+  ],
+  "modulo": "viga-continua",
+  "entradasBase": { "combinacion": "nec", "qD": 3.25, "qL": 0.75, "vanos": [5.25, 6.25, 6.25, 5.25], "a": 0.30, "apoyoExt": "viga", "extremos": "articulado", "luces": "centros" },
+  "casos": [
+    { "id": "aci", "nombre": "a) Coeficientes del ACI", "entradas": { "objetivo": "aci" } },
+    { "id": "cross", "nombre": "b) Método de Cross", "entradas": { "objetivo": "cross" } },
+    { "id": "comparar", "nombre": "c) Comparación en %", "entradas": { "objetivo": "comparar" } }
+  ],
+  "pasos": [
+    { "seccion": "Carga última", "titulo": "qu", "formula": "q_u = 1.2\\,q_D + 1.6\\,q_L", "sustitucion": "q_u = 1.2(3.25) + 1.6(0.75)", "resultado": "5.10", "unidad": "t/m", "norma": "NEC-SE-CG 3.4.3 (comb. 2); ACI 318-19 5.3.1" },
+    { "seccion": "a) Coeficientes del ACI", "titulo": "Condiciones de aplicación", "formula": "", "sustitucion": "", "resultado": "Se cumplen", "unidad": "", "norma": "ACI 318-19 6.5.1", "nota": "4 vanos; 6.25/5.25 = 1.19 ≤ 1.20; carga uniforme; L = 0.75 ≤ 3D = 9.75; prismática." },
+    { "seccion": "a) Coeficientes del ACI", "titulo": "Momento negativo en el primer apoyo interior", "formula": "M_u = -\\dfrac{q_u\\,\\bar l_n^2}{10},\\quad \\bar l_n = \\dfrac{5.25 + 6.25}{2} = 5.75", "sustitucion": "M_u = -\\dfrac{5.10 \\times 5.75^2}{10}", "resultado": "−16.86", "unidad": "t·m", "norma": "ACI 318-19 Tabla 6.5.2", "nota": "Con más de 2 vanos el coeficiente es 1/10 (1/9 es solo para 2 vanos)." },
+    { "seccion": "a) Coeficientes del ACI", "titulo": "Momento negativo exterior (viga de borde)", "formula": "M_u = -\\dfrac{q_u\\,l_{n1}^2}{24}", "sustitucion": "M_u = -\\dfrac{5.10 \\times 5.25^2}{24}", "resultado": "−5.86", "unidad": "t·m", "norma": "ACI 318-19 Tabla 6.5.2" },
+    { "seccion": "a) Coeficientes del ACI", "titulo": "Momentos positivos", "formula": "M_1 = \\dfrac{q_u l_{n1}^2}{14},\\quad M_2 = \\dfrac{q_u l_{n2}^2}{16}", "sustitucion": "M_1 = \\dfrac{5.10 \\times 5.25^2}{14};\\quad M_2 = \\dfrac{5.10 \\times 6.25^2}{16}", "resultado": "10.04 ;  12.45", "unidad": "t·m", "norma": "ACI 318-19 Tabla 6.5.2" },
+    { "seccion": "a) Coeficientes del ACI", "titulo": "Cortantes", "formula": "V_A = \\dfrac{q_u l_{n1}}{2},\\quad V_B = 1.15\\dfrac{q_u \\bar l_n}{2}", "sustitucion": "V_A = \\dfrac{5.10 \\times 5.25}{2};\\quad V_B = 1.15 \\times \\dfrac{5.10 \\times 5.75}{2}", "resultado": "13.39 ;  16.86", "unidad": "t", "norma": "ACI 318-19 Tabla 6.5.4", "nota": "Se usa el promedio de las luces, como en el ejemplo del Cap. 1 p. 12." },
+    { "seccion": "a) Coeficientes del ACI", "titulo": "Todas las caras (tabla completa)", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "tablasModulo": [{ "caso": "aci", "objetivo": "aci", "paso": "tablaNeg" }, { "caso": "aci", "objetivo": "aci", "paso": "tablaPos" }] },
+    { "seccion": "b) Método de Cross", "titulo": "Iteraciones y resultados por vano", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Luces centro a centro (ln + 0.30 m) y extremos articulados; los momentos se llevan a la cara de los apoyos.", "tablasModulo": [{ "caso": "cross", "objetivo": "cross", "paso": "tablaCross" }, { "caso": "cross", "objetivo": "cross", "paso": "tablaVanos" }] },
+    { "seccion": "c) Diferencias", "titulo": "ACI frente a Cross", "formula": "\\%\\,dif = \\dfrac{M_{ACI} - M_{Cross}}{M_{Cross}} \\times 100", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "tablasModulo": [{ "caso": "comparar", "objetivo": "comparar", "paso": "comparacion" }] }
+  ],
+  "graficos": [
+    { "tipo": "modulo", "caso": "comparar" }
+  ],
+  "comentario": "No hay resolución del profesor para esta tarea: los valores de a) son un cálculo a mano con su procedimiento del capítulo 1. Para b) se supuso extremos articulados y luces centro a centro; si en clase se indicó otra cosa, cambie esas opciones en la calculadora. El literal d) (detallado) se hace con la calculadora de Diseño de vigas."
+}

@@ -1,0 +1,122 @@
+{
+  "titulo": "Códigos, cargas, envolvente y columnas (Capítulo 2)",
+  "preguntas": [
+    {
+      "id": "c2-01", "tema": "cap2-codigos", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes enunciados es falso respecto a los códigos?",
+      "opciones": ["Los códigos son documentos legales", "Las especificaciones y recomendaciones no siempre tienen valor legal", "Los códigos reflejan el estado del conocimiento cuando se elaboraron", "El MDSREG-2001 y la norma SEIS son códigos de cumplimiento obligatorio en Guayaquil", "La NEC-2015 es la norma vigente en Ecuador"],
+      "respuesta": 3,
+      "explicacion": "El profesor aclara que el MDSREG-2001 y el documento SEIS no son códigos.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 1"
+    },
+    {
+      "id": "c2-02", "tema": "cap2-codigos", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Los requerimientos sísmicos del CEC 2001 se basaron en:",
+      "opciones": ["ASCE 7-16", "IBC 2021", "UBC 1997", "NEHRP 2003", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "Una desventaja del CEC 2001 es que su parte sísmica se basa en el UBC 1997 y no en el ASCE 7.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 5"
+    },
+    {
+      "id": "c2-03", "tema": "cap2-cargas-combinaciones", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada símbolo con su carga.",
+      "opciones": { "izquierda": ["D", "Lr", "E", "H"], "derecha": ["Carga muerta", "Carga viva de cubierta", "Carga sísmica", "Empuje lateral de tierras"] },
+      "respuesta": [0, 1, 2, 3],
+      "explicacion": "Nomenclatura de la sección 2.4.1.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, pp. 6-7"
+    },
+    {
+      "id": "c2-04", "tema": "cap2-cargas-combinaciones", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Según la NEC-2015 (NEC-SE-CG 3.4.3), la combinación de carga que incluye sismo con carga gravitacional es:",
+      "opciones": ["1.2D + 1.6L + 0.5Lr", "1.2D + 1.0E + L + 0.2S", "0.75(1.4D + 1.7L + 1.87E)", "1.4D + 1.7L", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Es la combinación (2.17). La opción c) es del CEC 2001 y la d) también es del CEC.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 9"
+    },
+    {
+      "id": "c2-05", "tema": "cap2-cargas-combinaciones", "parcial": 1, "tipo": "vf",
+      "enunciado": "En la NEC-2015, el factor de L en las combinaciones (2.15) a (2.17) puede ser 0.5 cuando Lo ≤ 4.8 kN/m², excepto en estacionamientos y áreas de reunión pública.",
+      "respuesta": true,
+      "explicacion": "Es la excepción 1 de las combinaciones NEC.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 10"
+    },
+    {
+      "id": "c2-06", "tema": "cap2-cargas-combinaciones", "parcial": 1, "tipo": "completar",
+      "enunciado": "Una viga soporta qD = 3.25 t/m y qL = 0.75 t/m. Con 1.2D + 1.6L, la carga última es qu = ___ t/m.",
+      "respuesta": { "valor": 5.10, "tolerancia": 0.01 },
+      "explicacion": "1.2 × 3.25 + 1.6 × 0.75 = 3.90 + 1.20 = 5.10 t/m (Tarea 2).",
+      "fuente": "Tarea 2 (enunciado)"
+    },
+    {
+      "id": "c2-07", "tema": "cap2-cargas-combinaciones", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes valores del factor φ (ACI 318-19) es incorrecto?",
+      "opciones": ["Secciones controladas por tracción: 0.90", "Compresión con refuerzo en espiral: 0.75", "Compresión con otros refuerzos (estribos): 0.65", "Longitudes de desarrollo: 1.0", "Corte en nudos: 0.60"],
+      "respuesta": 4,
+      "explicacion": "El corte en nudos o uniones usa φ = 0.85. El 0.60 es para corte en pórticos o muros especiales que resisten sismo.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 11"
+    },
+    {
+      "id": "c2-08", "tema": "cap2-cargas-combinaciones", "parcial": 1, "tipo": "multiple",
+      "enunciado": "En el CEC 2001, las combinaciones con sismo se obtienen de las de viento reemplazando W por:",
+      "opciones": ["1.0E", "1.1E", "1.43E", "1.87E", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "W se reemplaza por 1.1E: 1.7 × 1.1 = 1.87 y 1.3 × 1.1 = 1.43.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 9"
+    },
+    {
+      "id": "c2-09", "tema": "cap2-envolvente", "parcial": 1, "tipo": "multiple",
+      "enunciado": "La envolvente de momentos de una viga es:",
+      "opciones": ["El diagrama de momentos de la combinación 1.4D", "La gráfica M vs. L que da en cada punto los máximos momentos negativos y positivos de todas las combinaciones", "El diagrama de momentos por carga muerta más carga viva", "El promedio de los diagramas de todas las combinaciones", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Definición de la sección 2.6.1.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 16"
+    },
+    {
+      "id": "c2-10", "tema": "cap2-envolvente", "parcial": 1, "tipo": "ordenar",
+      "enunciado": "Ordene los pasos para construir la envolvente de momentos de una viga.",
+      "opciones": ["Construir el modelo en SAP2000 o ETABS", "Obtener los diagramas de momento para D, L y ±E", "Combinar las cargas según el código y graficarlas en M vs. L", "Determinar los máximos momentos negativos y positivos"],
+      "respuesta": [0, 1, 2, 3],
+      "explicacion": "Pasos de la sección 2.6.2.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 16"
+    },
+    {
+      "id": "c2-11", "tema": "cap2-envolvente", "parcial": 1, "tipo": "vf",
+      "enunciado": "Para el máximo momento positivo en un tramo, la carga viva se coloca solo en ese tramo (o en tramos alternos).",
+      "respuesta": true,
+      "explicacion": "Así lo indica la nota 1 de la Tarea 3. Cargar los tramos vecinos reduciría el positivo.",
+      "fuente": "Tarea # 3.pdf, nota 1"
+    },
+    {
+      "id": "c2-12", "tema": "cap2-columnas", "parcial": 1, "tipo": "correcta",
+      "enunciado": "¿Cuál de los siguientes enunciados es verdadero sobre la combinación crítica en columnas?",
+      "opciones": ["Siempre es la combinación con la mayor carga axial", "Se revisa solo el extremo superior de la columna", "Es la combinación que da la mayor cuantía de refuerzo longitudinal", "No depende del momento flector", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "Se obtienen ρus y ρui de cada combinación; la mayor cuantía controla el diseño.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 28"
+    },
+    {
+      "id": "c2-13", "tema": "cap2-columnas", "parcial": 1, "tipo": "caso",
+      "enunciado": "Una columna de 40 × 40 cm requiere ρ = 1.25 %. Con varillas de 18 mm (Ab = 2.54 cm²), el armado es:",
+      "opciones": ["4 φ18 mm", "6 φ18 mm", "8 φ18 mm", "10 φ18 mm", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "As = 0.0125 × 40 × 40 = 20 cm²; n = 20/2.54 = 7.87 → 8 φ18 mm (Ej. 2.4).",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 33"
+    },
+    {
+      "id": "c2-14", "tema": "cap2-columnas", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Según la NEC (NEC-SE-HM 4.3.3), la cuantía máxima de refuerzo longitudinal en columnas es:",
+      "opciones": ["1 %", "3 %", "6 %", "8 %", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "NEC: 3 %. ACI 318-19: 8 % en general (10.6.1) y 6 % en diseño sísmico (18.7.4.1). La mínima es 1 %.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 33"
+    },
+    {
+      "id": "c2-15", "tema": "cap2-codigos", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál NO es una desventaja del hormigón armado según el capítulo 2?",
+      "opciones": ["Poca resistencia a la tracción (ft ≈ 0.10 f'c)", "Requiere encofrado", "Deformaciones que aumentan con el tiempo", "Requiere control de calidad permanente", "Su carácter monolítico frente a cargas laterales"],
+      "respuesta": 4,
+      "explicacion": "El carácter monolítico es una ventaja: ayuda a resistir viento y sismo.",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, p. 34"
+    }
+  ]
+}

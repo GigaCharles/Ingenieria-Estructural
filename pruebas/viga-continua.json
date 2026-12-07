@@ -1,0 +1,29 @@
+{
+  "modulo": "viga-continua",
+  "casos": [
+    {
+      "nombre": "Cross · 2 vanos iguales articulados (solución exacta: MB = −qL²/8)",
+      "fuente": "Resultado clásico de vigas continuas (comprobación del método; no es un ejemplo del profesor)",
+      "entradas": { "combinacion": "manual", "qu": 1, "vanos": [6, 6], "a": 0, "luces": "libres", "extremos": "articulado", "apoyoExt": "viga", "objetivo": "cross" },
+      "resultados": { "MBeje": "-4.500", "crossPos.0": "2.531", "crossApoyos.0": "0.000" }
+    },
+    {
+      "nombre": "Cross · 3 vanos iguales articulados (MB = −0.100qL², M+ extremo = 0.080qL², M+ interior = 0.025qL²)",
+      "fuente": "Resultado clásico de vigas continuas (comprobación del método; no es un ejemplo del profesor)",
+      "entradas": { "combinacion": "manual", "qu": 1, "vanos": [6, 6, 6], "a": 0, "luces": "libres", "extremos": "articulado", "apoyoExt": "viga", "objetivo": "cross" },
+      "resultados": { "MBeje": "-3.600", "crossPos.0": "2.880", "crossPos.1": "0.900" }
+    },
+    {
+      "nombre": "Cross · 2 vanos iguales empotrados (MB = −qL²/12)",
+      "fuente": "Resultado clásico de vigas continuas (comprobación del método; no es un ejemplo del profesor)",
+      "entradas": { "combinacion": "manual", "qu": 1, "vanos": [6, 6], "a": 0, "luces": "libres", "extremos": "empotrado", "apoyoExt": "viga", "objetivo": "cross" },
+      "resultados": { "MBeje": "-3.000", "crossApoyos.0": "-3.000" }
+    },
+    {
+      "nombre": "Tarea 2 a) · coeficientes del ACI (cálculo a mano con el procedimiento del Cap. 1, p. 12)",
+      "fuente": "Tarea 2 (enunciado) y CAPITULO 1- IE 2024.pdf, p. 12. No hay resolución del profesor: los valores esperados son de un cálculo a mano.",
+      "entradas": { "combinacion": "nec", "qD": 3.25, "qL": 0.75, "vanos": [5.25, 6.25, 6.25, 5.25], "a": 0.30, "apoyoExt": "viga", "objetivo": "aci" },
+      "resultados": { "qu": "5.10", "MA": "-5.86", "MB": "-16.86", "M1": "10.04", "M2": "12.45", "VB": "16.86", "VA": "13.39" }
+    }
+  ]
+}

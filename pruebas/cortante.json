@@ -1,0 +1,60 @@
+{
+  "modulo": "cortante",
+  "casos": [
+    {
+      "nombre": "Ej. 5.1 · Cortante basal ASCE 7-16 (4 pisos, PCRM)",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 15-17",
+      "entradas": { "norma": "asce", "objetivo": "cortante", "alturas": [4, 3, 3, 3], "pesos": [105, 105, 105, 105], "sistemaASCE": "PCRM", "metodoTa": "promedio", "origenASCE": "dados", "SDSdado": 1.0, "SD1dado": 0.51, "S1": "", "Ie": 1.0, "R": 8 },
+      "resultados": { "hn": "13", "Ta1": "0.47", "Ta2": "0.40", "T": "0.435", "W": "420", "Cs0": "0.125", "Csmax": "0.147", "Csmin": "0.044", "Cs": "0.125", "V": "52.5" },
+      "explicacion": "El profesor redondea Ta = 0.47 s antes de promediar: (0.47 + 0.40)/2 = 0.435 s. Sin redondear, (0.4688 + 0.40)/2 = 0.434 s. No cambia Cs ni V."
+    },
+    {
+      "nombre": "Ej. 5.2 · Cortante basal NEC-2015 (mismo edificio)",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, p. 20",
+      "entradas": { "norma": "nec", "objetivo": "cortante", "alturas": [4, 3, 3, 3], "pesos": [105, 105, 105, 105], "sistemaNEC": "hormigon", "Z": 0.40, "suelo": "D", "region": "costa", "I": 1.0, "phiP": 1, "phiE": 1, "R": 8 },
+      "resultados": { "T": "0.55", "W": "420", "Sa": "0.864", "Cs": "0.108", "V": "45.36" },
+      "explicacion": "Sa = 0.864 g corresponde a la meseta con Z = 0.40, Fa = 1.2 (suelo D) y η = 1.8."
+    },
+    {
+      "nombre": "Ej. 5.3 · Dirección X, ASCE 7-16 (pórticos especiales, R = 8)",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 27-29",
+      "entradas": { "norma": "asce", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "sistemaASCE": "PCRM", "metodoTa": "promedio", "origenASCE": "calcular", "Ss": 1.5, "S1": 0.6, "sitio": "E", "FaManual": 0.9, "FvManual": 2.4, "Ie": 1.0, "R": 8 },
+      "resultados": { "hn": "16", "Ta1": "0.57", "Ta2": "0.5", "T": "0.535", "W": "938", "SDS": "0.90", "SD1": "0.96", "Csmax": "0.22", "Csmin": "0.038", "CsCalculado": "0.11", "k": "1.02" },
+      "variantes": [
+        {},
+        { "entradas": { "CsAdoptado": 0.11 }, "resultados": {
+          "V": "103", "sumaWhk": "9603",
+          "piso.5.Whk": "2672", "piso.4.Whk": "2668", "piso.3.Whk": "2042", "piso.2.Whk": "1419", "piso.1.Whk": "802",
+          "piso.5.F": "28.7", "piso.4.F": "28.6", "piso.3.F": "21.9", "piso.2.F": "15.2", "piso.1.F": "8.6",
+          "piso.5.V": "28.7", "piso.4.V": "57.3", "piso.3.V": "79.2", "piso.2.V": "94.4", "piso.1.V": "103.0" } }
+      ],
+      "explicacion": "Dos diferencias, ninguna es error del módulo. (1) Cs: 0.90/8 = 0.1125 y el profesor sigue con 0.11; por eso la variante con «Cs redondeado = 0.11» reproduce V = 103 T y toda la tabla. Sin redondear, V = 105.6 T (2.4 % más). (2) Cs mínimo: el profesor anota 0.038 (= 0.5·S1/(R/Ie) = 0.0375), pero la otra condición, 0.044·SDS·Ie = 0.0396, es mayor y es la que gobierna. No cambia el resultado porque Cs = 0.11 está muy por encima de ambas. (3) Límite superior: con T = 0.535 s, 0.96/(0.535 × 8) = 0.224; el profesor escribe 0.22 (truncado). El módulo usa T sin redondear (0.5325 s) y obtiene 0.225. Solo es una comprobación: Cs = 0.11 cumple igual."
+    },
+    {
+      "nombre": "Ej. 5.3 · Dirección Y, ASCE 7-16 (muros de mampostería A7, R = 5)",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 28-30",
+      "entradas": { "norma": "asce", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "sistemaASCE": "otros", "metodoTa": "ct", "origenASCE": "calcular", "Ss": 1.5, "S1": 0.6, "sitio": "E", "FaManual": 0.9, "FvManual": 2.4, "Ie": 1.0, "R": 5 },
+      "resultados": { "T": "0.39", "Cs": "0.18", "Csmax": "0.49", "Csmin": "0.06", "V": "169", "k": "1", "sumaWhk": "9158",
+        "piso.5.F": "46.70", "piso.4.F": "46.80", "piso.3.F": "36.00", "piso.2.F": "25.20", "piso.1.F": "14.40",
+        "piso.5.V": "46.70", "piso.4.V": "93.50", "piso.3.V": "129.50", "piso.2.V": "154.70", "piso.1.V": "169" },
+      "explicacion": "El profesor calcula F con Cv redondeado a 2 decimales y V = 169 T; el módulo usa Cv sin redondear y V = 168.84 T. Diferencias menores a 0.5 %."
+    },
+    {
+      "nombre": "Tarea 8 · Dirección X, NEC-2015 (suelo E, R = 8)",
+      "fuente": "Tarea8_resolucion_detallada.pdf (resolución de la tarea, no del profesor)",
+      "entradas": { "norma": "nec", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "sistemaNEC": "hormigon", "Z": 0.40, "suelo": "E", "region": "costa", "I": 1.0, "phiP": 1, "phiE": 1, "R": 8 },
+      "resultados": { "T": "0.667", "Tc": "1.672", "Sa": "0.72", "Cs": "0.090", "V": "84.4", "k": "1.08", "sumaWhk": "11171",
+        "piso.5.F": "24.1", "piso.4.F": "23.7", "piso.3.F": "17.9", "piso.2.F": "12.1", "piso.1.F": "6.6",
+        "piso.5.V": "24.1", "piso.4.V": "47.8", "piso.3.V": "65.7", "piso.2.V": "77.8", "piso.1.V": "84.4" }
+    },
+    {
+      "nombre": "Tarea 8 · Dirección Y, NEC-2015 (pórticos con mampostería, R = 5)",
+      "fuente": "Tarea8_resolucion_detallada.pdf (resolución de la tarea, no del profesor)",
+      "entradas": { "norma": "nec", "objetivo": "distribucion", "alturas": [4, 3, 3, 3, 3], "pesos": [195, 195, 195, 195, 158], "sistemaNEC": "hormigon-muros", "Z": 0.40, "suelo": "E", "region": "costa", "I": 1.0, "phiP": 1, "phiE": 1, "R": 5 },
+      "resultados": { "T": "0.44", "Cs": "0.144", "V": "135.1", "k": "1",
+        "piso.5.F": "37.3", "piso.4.F": "37.4", "piso.3.F": "28.8", "piso.2.F": "20.1", "piso.1.F": "11.5",
+        "piso.5.V": "37.3", "piso.4.V": "74.7", "piso.3.V": "103.4", "piso.2.V": "123.6", "piso.1.V": "135.1" },
+      "explicacion": "R = 5 en Y es una suposición de la resolución (pendiente de confirmar con el profesor)."
+    }
+  ]
+}

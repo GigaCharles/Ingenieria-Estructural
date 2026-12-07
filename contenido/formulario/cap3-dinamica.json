@@ -1,0 +1,17 @@
+{
+  "titulo": "Dinámica y espectros de respuesta (Capítulo 3)",
+  "parcial": 1,
+  "capitulo": 3,
+  "formulas": [
+    { "nombre": "Fuerza de inercia", "formula": "F_i = m_i\\,\\ddot u_i,\\quad m_i = \\dfrac{W_i}{g}", "norma": "Cap. 3 ec. (3.1)", "tema": "cap3-oscilador" },
+    { "nombre": "Deriva de entrepiso", "formula": "\\theta_i = \\dfrac{\\Delta_i - \\Delta_{i-1}}{h_i} \\le \\theta_{adm}", "norma": "Cap. 3 ec. (3.2)", "tema": "cap3-oscilador" },
+    { "nombre": "Amortiguamiento crítico", "formula": "C_c = 2\\,m\\,\\omega_n", "norma": "Cap. 3 ec. (3.3)", "tema": "cap3-oscilador" },
+    { "nombre": "Frecuencia circular natural", "formula": "\\omega_n = \\dfrac{2\\pi}{T} = \\sqrt{\\dfrac{k}{m}},\\quad f = \\dfrac{1}{T}", "norma": "Cap. 3 ec. (3.4)", "tema": "cap3-oscilador" },
+    { "nombre": "Razón de amortiguamiento", "formula": "\\beta = \\dfrac{C}{C_c}\\quad(3.5),\\qquad C = \\beta\\,C_c\\quad(3.6)", "norma": "Cap. 3 ec. (3.5) y (3.6)", "tema": "cap3-oscilador" },
+    { "nombre": "Seudo-velocidad espectral", "formula": "S_v = \\dfrac{S_a}{\\omega_n} = \\dfrac{T\\,S_a}{2\\pi}", "norma": "Cap. 3 ec. (3.7)", "tema": "cap3-espectro-respuesta" },
+    { "nombre": "Seudo-desplazamiento espectral", "formula": "S_d = \\dfrac{S_a}{\\omega_n^2} = \\dfrac{T^2 S_a}{4\\pi^2}", "norma": "Cap. 3 ec. (3.8)", "tema": "cap3-espectro-respuesta" },
+    { "nombre": "Momento de volcamiento", "formula": "M_v = F\\,H", "norma": "Cap. 3 ec. (3.9)", "tema": "cap3-oscilador" },
+    { "nombre": "Ecuación del oscilador ante sismo", "formula": "\\ddot u + 2\\beta\\omega_n\\dot u + \\omega_n^2 u = -\\ddot u_g(t)", "norma": "Dinámica estructural (base del espectro de respuesta)", "tema": "cap3-espectro-respuesta" },
+    { "nombre": "Momento sísmico", "formula": "M_o = G\\,A\\,D", "norma": "3.1 SISMOLOGIA, diap. 44", "tema": "cap3-sismologia" }
+  ]
+}

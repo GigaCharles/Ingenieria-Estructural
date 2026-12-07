@@ -1,0 +1,22 @@
+{
+  "id": "tarea-1",
+  "titulo": "Tarea 1 · Sistemas de protección estructural",
+  "capitulo": 1,
+  "parcial": 1,
+  "tema": "cap1-generalidades",
+  "fuente": "Tarea 1.pdf (enunciado); CAPITULO 1- IE 2024.pdf, p. 4",
+  "enunciado": "Investigue en qué consiste cada tecnología de protección estructural: aislamiento sísmico de base, control activo y disipadores pasivos de energía. Para cada una: 2 carillas escritas a mano, 2 carillas de figuras o fotos con ejemplos de aplicaciones desde 2018, y las referencias al final. Se puede usar IA si el texto se revisa y se parafrasea.",
+  "datos": [
+    { "nombre": "Entrega", "valor": "6 carillas de texto a mano + 6 de figuras + referencias" },
+    { "nombre": "Ejemplos", "valor": "Aplicaciones desde 2018 hasta la fecha" }
+  ],
+  "pasos": [
+    { "seccion": "Guía para organizar la tarea", "titulo": "Aislamiento sísmico de base (ASB)", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Según el capítulo 1: se colocan aisladores en la cimentación. En su investigación explique cómo separan el edificio del movimiento del suelo, cómo cambian su período y qué tipos existen." },
+    { "seccion": "Guía para organizar la tarea", "titulo": "Control activo (CA)", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Según el capítulo 1: se aplican fuerzas de control con actuadores hidráulicos y necesita un sistema de control (sensores y computadores). Explique de dónde saca energía y qué pasa si falla la alimentación." },
+    { "seccion": "Guía para organizar la tarea", "titulo": "Control pasivo con disipadores (CP)", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Según el capítulo 1: se colocan disipadores o amortiguadores que disipan la energía del sismo. Explique los tipos que encuentre y dónde se colocan en la estructura." },
+    { "seccion": "Guía para organizar la tarea", "titulo": "Comparación final", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Aspecto", "ASB", "CA", "CP"], "filas": [["Dónde se instala", "Cimentación", "En la estructura, con actuadores", "En la estructura (disipadores)"], ["Necesita energía externa", "No", "Sí", "No"], ["Necesita sensores y computador", "No", "Sí", "No"]] } }
+  ],
+  "graficos": [],
+  "comentario": "Esta tarea es de investigación: no tiene cálculo. La tabla solo resume lo que dice el capítulo 1 del profesor; los ejemplos de obras y las figuras debe buscarlos usted en fuentes confiables."
+}

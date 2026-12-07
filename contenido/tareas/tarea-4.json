@@ -1,0 +1,25 @@
+{
+  "id": "tarea-4",
+  "titulo": "Tarea 4 · Modelo en SAP2000 y familia de cuantías de la columna exterior",
+  "capitulo": 2,
+  "parcial": 1,
+  "tema": "cap2-columnas",
+  "fuente": "Tarea # 4.pdf (enunciado); procedimiento del CAPÍTULO 2 IE - 2025.pdf, pp. 28-33",
+  "enunciado": "Con los datos del Ejemplo 2.1 multiplicados por 1.25: 1) modele el pórtico en SAP2000; 2) con las 6 combinaciones de la NEC-2015 obtenga la familia de cuantías de la columna exterior izquierda (ábacos); 3) presente el detallado en sección y elevación, con vistas de los estados de carga y de los diagramas M y P de cada combinación.",
+  "datos": [
+    { "nombre": "Cargas (Ej. 2.1 × 1.25)", "valor": "qD = 2 × 1.25 = 2.50 t/m; qL = 0.75 × 1.25 = 0.9375 t/m; E = 7.0 × 1.25 = 8.75 t" },
+    { "nombre": "Norma", "valor": "NEC-2015 (NEC-SE-CG 3.4.3)" },
+    { "nombre": "Columna", "valor": "Exterior izquierda, 40 × 40 cm (Ej. 2.3-2.4)" }
+  ],
+  "pasos": [
+    { "seccion": "1) Modelo en SAP2000", "titulo": "Estados de carga", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "", "nota": "Cree los estados D, L y EX (sismo, aplicado a la izquierda y a la derecha). Use las mismas propiedades del ejemplo; anote en la tarea las inercias y los apoyos que usó." },
+    { "seccion": "2) Combinaciones NEC-2015", "titulo": "Las 6 combinaciones", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "NEC-SE-CG 3.4.3",
+      "tabla": { "columnas": ["N.º", "Combinación", "Comb. NEC"], "filas": [["1", "1.4D", "1"], ["2", "1.2D + 1.6L", "2"], ["3", "1.2D + 1.0E→ + L", "5"], ["4", "1.2D + 1.0E← + L", "5"], ["5", "0.9D + 1.0E→", "7"], ["6", "0.9D + 1.0E←", "7"]] }, "nota": "En la combinación con sismo, la NEC permite 0.5L si Lo ≤ 4.8 kN/m² (excepción 1)." },
+    { "seccion": "3) Familia de cuantías", "titulo": "Pares P-M y cuantías", "formula": "\\rho_{diseño} = \\max(\\rho_{us},\\ \\rho_{ui})", "sustitucion": "", "resultado": "", "unidad": "", "norma": "Cap. 2 sec. 2.7.2", "nota": "Para cada combinación anote (Pus, Mus) y (Pui, Mui) de SAP2000 y lea ρ en el ábaco. Gobierna la mayor.",
+      "tabla": { "columnas": ["Comb.", "Pus", "Mus", "ρus", "Pui", "Mui", "ρui"], "filas": [["1", "", "", "", "", "", ""], ["2", "", "", "", "", "", ""], ["3", "", "", "", "", "", ""], ["4", "", "", "", "", "", ""], ["5", "", "", "", "", "", ""], ["6", "", "", "", "", "", ""]] } },
+    { "seccion": "4) Armado y detallado", "titulo": "Cuantía y varillas", "formula": "A_s = \\rho\\,b\\,h;\\quad n = A_s/A_b", "sustitucion": "", "resultado": "", "unidad": "", "norma": "ACI 318-19 10.6.1 y 18.7.4.1; NEC-SE-HM 4.3.3", "nota": "Verifique 1 % ≤ ρ ≤ 3 % (NEC) o 6 % (ACI sísmico). Número par de varillas, mínimo 4." }
+  ],
+  "graficos": [],
+  "figuras": [{ "modulo": "columna", "entradas": { "origen": "portico", "vanos": [6, 6, 6], "alturas": [3.5], "qD": 2.5, "qL": 0.9375, "fuerzas": [8.75] }, "seccion": "datos" }],
+  "comentario": "Esta tarea depende de su modelo en SAP2000, así que no hay valores fijos aquí. Para hacerla con la página: abra la calculadora de Columna, elija «Escribo P y M de cada estado», copie los P y M de D, L y E de su modelo, y la calculadora arma las 6 combinaciones, dibuja el diagrama de interacción y le da la cuantía de cada una."
+}

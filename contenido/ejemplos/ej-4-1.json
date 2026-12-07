@@ -1,0 +1,34 @@
+{
+  "id": "ej-4-1",
+  "titulo": "Ejemplo 4.1 · Espectro elástico ASCE 7-16 (Memphis, sitio D)",
+  "capitulo": 4,
+  "parcial": 1,
+  "tema": "cap4-espectro-asce",
+  "fuente": "CAPITULO 4 - IE 2024.pdf, pp. 10-13",
+  "enunciado": "Construya el espectro de respuesta elástica de diseño para un edificio sobre suelo clase D en Memphis, cerca de la falla de Nuevo Madrid, con el ASCE 7-16. No considere la región 4 (T > TL).",
+  "datos": [
+    { "nombre": "Ss (USGS)", "valor": "1.5 g" },
+    { "nombre": "S1 (USGS)", "valor": "0.4 g" },
+    { "nombre": "Clase de sitio", "valor": "D" }
+  ],
+  "modulo": "espectros",
+  "entradas": { "norma": "asce", "objetivo": "espectro", "Ss": 1.5, "S1": 0.4, "sitio": "D", "Tmax": 4, "paso": 0.5 },
+  "pasos": [
+    { "seccion": "1) Coeficientes de sitio", "titulo": "Fa", "formula": "S_s = 1.5\\,g,\\ \\text{sitio D}", "sustitucion": "", "resultado": "1.0", "unidad": "", "norma": "ASCE 7-16 Tabla 11.4-1" },
+    { "seccion": "1) Coeficientes de sitio", "titulo": "Fv", "formula": "S_1 = 0.4\\,g,\\ \\text{sitio D}", "sustitucion": "", "resultado": "1.9", "unidad": "", "norma": "ASCE 7-16 Tabla 11.4-2", "nota": "Con el ASCE 7-10 era 1.6 (el profesor muestra ambas versiones en pp. 10 y 12)." },
+    { "seccion": "2) Parámetros MCE", "titulo": "SMS", "formula": "S_{MS} = F_a\\,S_s\\quad(4.1a)", "sustitucion": "S_{MS} = 1.0 \\times 1.5", "resultado": "1.5", "unidad": "g", "norma": "ASCE 7-16 ec. 11.4-1" },
+    { "seccion": "2) Parámetros MCE", "titulo": "SM1", "formula": "S_{M1} = F_v\\,S_1\\quad(4.1b)", "sustitucion": "S_{M1} = 1.9 \\times 0.4", "resultado": "0.76", "unidad": "g", "norma": "ASCE 7-16 ec. 11.4-2" },
+    { "seccion": "3) Parámetros de diseño", "titulo": "SDS", "formula": "S_{DS} = \\tfrac{2}{3}S_{MS}\\quad(4.2a)", "sustitucion": "S_{DS} = \\tfrac{2}{3} \\times 1.5", "resultado": "1.0", "unidad": "g", "norma": "ASCE 7-16 ec. 11.4-3" },
+    { "seccion": "3) Parámetros de diseño", "titulo": "SD1", "formula": "S_{D1} = \\tfrac{2}{3}S_{M1}\\quad(4.2b)", "sustitucion": "S_{D1} = \\tfrac{2}{3} \\times 0.76", "resultado": "0.51", "unidad": "g", "norma": "ASCE 7-16 ec. 11.4-4" },
+    { "seccion": "4) Períodos de esquina", "titulo": "Ts", "formula": "T_S = \\dfrac{S_{D1}}{S_{DS}}\\quad(4.5)", "sustitucion": "T_S = \\dfrac{0.51}{1.0}", "resultado": "0.51", "unidad": "s", "norma": "ASCE 7-16 11.4.6" },
+    { "seccion": "4) Períodos de esquina", "titulo": "T0", "formula": "T_0 = 0.2\\,T_S\\quad(4.3)", "sustitucion": "T_0 = 0.2 \\times 0.51", "resultado": "0.10", "unidad": "s", "norma": "ASCE 7-16 11.4.6" },
+    { "seccion": "5) Espectro", "titulo": "Región 1 (T ≤ T0)", "formula": "S_a = S_{DS}\\left(0.4 + 0.6\\dfrac{T}{T_0}\\right)\\quad(4.4)", "sustitucion": "T = 0 \\Rightarrow S_a = 0.4;\\quad T = 0.10 \\Rightarrow S_a = 1.0", "resultado": "0.4 → 1.0", "unidad": "g", "norma": "ASCE 7-16 ec. 11.4-5" },
+    { "seccion": "5) Espectro", "titulo": "Región 2 (T0 < T ≤ Ts)", "formula": "S_a = S_{DS}\\quad(4.6)", "sustitucion": "", "resultado": "1.0", "unidad": "g", "norma": "ASCE 7-16 11.4.6" },
+    { "seccion": "5) Espectro", "titulo": "Región 3 (Ts < T ≤ TL)", "formula": "S_a = \\dfrac{S_{D1}}{T}\\quad(4.7)", "sustitucion": "", "resultado": "", "unidad": "g", "norma": "ASCE 7-16 ec. 11.4-6",
+      "tabla": { "columnas": ["T (s)", "Sa (g)"], "filas": [["1.0", "0.51/1.0 = 0.51"], ["2.0", "0.51/2.0 = 0.26"], ["2.5", "0.51/2.5 = 0.20"], ["3.0", "0.51/3.0 = 0.17"]] } }
+  ],
+  "graficos": [
+    { "tipo": "modulo", "titulo": "Espectro elástico ASCE 7-16 · Ss = 1.5, S1 = 0.4, sitio D" }
+  ],
+  "comentario": "El profesor redondea SD1 = 0.51 antes de dividir; la calculadora usa 0.5067, por eso en T = 2.0 s da 0.253 en lugar de 0.26."
+}

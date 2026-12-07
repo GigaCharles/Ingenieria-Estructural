@@ -1,0 +1,18 @@
+{
+  "modulo": "envolvente",
+  "casos": [
+    {
+      "nombre": "Tarea 3 · tramo 2 con la NEC-2015 (momentos dados por el profesor)",
+      "fuente": "Tarea # 3.pdf (tabla de momentos). No hay resolución del profesor: los valores esperados son de un cálculo a mano con la NEC-SE-CG 3.4.3.",
+      "entradas": { "origen": "tabla", "norma": "nec", "factorL": "1" },
+      "resultados": { "x0.0": "-15.99", "x0.2": "-19.94", "Mneg": "-19.94", "Mpos": "9.78" }
+    },
+    {
+      "nombre": "Ej. 2.1 y 2.2 · envolvente del tramo 1 con el CEC 2001 (pórtico calculado)",
+      "fuente": "CAPÍTULO 2 IE - 2025.pdf, pp. 25-27 (Ej. 2.2: Mu− ≈ −18.6 T·m, Mu+ ≈ 10 T·m, leídos de la envolvente)",
+      "entradas": { "origen": "portico", "norma": "cec", "vanos": [6, 6, 6], "alturas": [3.5], "bViga": 0.3, "hViga": 0.6, "bCol": 0.4, "hCol": 0.4, "Ec": 2500000, "base": "empotrada", "qD": 2, "qL": 0.75, "fuerzas": [7], "vano": 1, "piso": 1 },
+      "resultados": { "Mneg": "-18.6", "Mpos": "10.0" },
+      "explicacion": "DIFERENCIA CONOCIDA. Los momentos del profesor salen de su modelo en SAP2000 y su gráfico de estados de carga (p. 22) tiene, por ejemplo, D ≈ −8.4 T·m en el apoyo derecho y E ≈ ±5.6 T·m en el izquierdo; un pórtico con los datos del enunciado da −7.0 y ±2.6 T·m. Con bases articuladas el sismo sí se parece (±5.5), pero no la carga muerta, y el Ej. 2.3 muestra momento en la base de la columna. No se pudo reconstruir su modelo (posible peso propio u otras propiedades). Por eso el módulo pide escribir los momentos de SAP2000 para las tareas."
+    }
+  ]
+}

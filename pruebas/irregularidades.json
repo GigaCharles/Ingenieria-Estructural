@@ -1,0 +1,17 @@
+{
+  "modulo": "irregularidades",
+  "casos": [
+    {
+      "nombre": "Caso de verificación (hecho a mano con las Tablas 13 y 14)",
+      "fuente": "No hay un ejemplo numérico del profesor: casos armados para revisar cada condición de la NEC-SE-DS",
+      "entradas": { "revisar": "ambas", "d": 1.5, "d1": 1.4, "d2": 1.0, "pA": 4, "pB": 20, "pC": 2, "pD": 15, "ejes": "no", "kC": 60, "kD": 100, "kE": 100, "kF": 100, "mD": 200, "mE": 200, "mC": 200, "cubierta": "no", "ga": 25, "gb": 20 },
+      "resultados": { "P1": "1", "P2": "0", "P4": "0", "E1": "1", "E2": "0", "E3": "0", "phiP": "0.90", "phiE": "0.90" },
+      "variantes": [
+        {},
+        { "entradas": { "ejes": "si" }, "resultados": { "phiP": "0.81" } },
+        { "entradas": { "ga": 27 }, "resultados": { "E3": "1", "phiE": "0.81" } }
+      ],
+      "explicacion": "Tipo 1 planta: 1.5 > 1.2 × (1.4 + 1.0)/2 = 1.44 → sí. Tipo 2: C/D = 0.133 < 0.15 → no. Piso flexible: 60 < 0.70 × 100 → sí. Geométrica: 25 < 1.3 × 20 = 26 → no; con a = 27 → sí. La combinación φP = φPA·φPB está pendiente de confirmar con el profesor."
+    }
+  ]
+}

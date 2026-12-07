@@ -1,0 +1,196 @@
+{
+  "titulo": "Requerimientos de diseño para edificios (Capítulo 5)",
+  "preguntas": [
+    {
+      "id": "c5-01", "tema": "cap5-sistemas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Según el ASCE 7-16 (Tabla 12.2-1), los pórticos especiales de hormigón armado resistentes a momento (C5) tienen:",
+      "opciones": ["R = 8, Ω0 = 3, Cd = 5½", "R = 5, Ω0 = 3, Cd = 4½", "R = 3, Ω0 = 3, Cd = 2½", "R = 6, Ω0 = 3, Cd = 5", "NDLA"],
+      "respuesta": 0,
+      "explicacion": "C5 especiales: 8, 3 y 5½. Los intermedios (C6) tienen 5, 3 y 4½; los ordinarios (C7), 3, 3 y 2½.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 2-7"
+    },
+    {
+      "id": "c5-02", "tema": "cap5-sistemas", "parcial": 2, "tipo": "relacionar",
+      "enunciado": "Relacione cada factor con lo que hace.",
+      "opciones": { "izquierda": ["R", "Ω0", "Cd"], "derecha": ["Amplifica los desplazamientos elásticos", "Reduce la fuerza sísmica elástica", "Amplifica la fuerza para elementos que deben quedar elásticos"] },
+      "respuesta": [1, 2, 0],
+      "explicacion": "R reduce la fuerza; Ω0 = Vmáx/Vdis es la sobrerresistencia; Cd convierte δ elástico en inelástico (δxi = Cd·δxe/Ie).",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 2-7, ec. (5.1) y (5.2)"
+    },
+    {
+      "id": "c5-03", "tema": "cap5-sistemas", "parcial": 2, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes valores de R de la NEC-SE-DS es incorrecto?",
+      "opciones": ["Sistema dual con vigas descolgadas: R = 8", "Pórticos especiales de hormigón con vigas banda: R = 5", "Mampostería no reforzada: R = 1", "Muros estructurales dúctiles de hormigón armado: R = 5", "Pórticos especiales de hormigón con vigas descolgadas: R = 6"],
+      "respuesta": 4,
+      "explicacion": "Los pórticos especiales con vigas descolgadas tienen R = 8 en la NEC-2015 (Tabla 15). R = 6 era el valor de la NEC 2011.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 8-10"
+    },
+    {
+      "id": "c5-04", "tema": "cap5-cortante-basal", "parcial": 2, "tipo": "completar",
+      "enunciado": "Pórtico de hormigón de 4 pisos y hn = 13 m (42.64 ft). Con ASCE 7-16: Ta = 0.016 × 42.64^0.9 = 0.47 s y Ta = 0.1N = 0.40 s. El período que adopta el profesor es T = ___ s.",
+      "respuesta": { "valor": 0.435, "tolerancia": 0.02 },
+      "explicacion": "En los ejemplos de clase se promedian los dos valores: (0.47 + 0.40)/2 = 0.435 s.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 15-16 (Ej. 5.1)"
+    },
+    {
+      "id": "c5-05", "tema": "cap5-cortante-basal", "parcial": 2, "tipo": "multiple",
+      "enunciado": "En la fórmula del ASCE 7-16 Ta = Ct·hn^x con Ct = 0.016 para pórticos de hormigón, hn debe estar en:",
+      "opciones": ["metros", "pies", "centímetros", "pulgadas", "Todas son correctas"],
+      "respuesta": 1,
+      "explicacion": "Los Ct del ASCE en pies son 0.016, 0.028, 0.03 y 0.02. Sus equivalentes en metros son 0.0466, 0.0724, 0.0731 y 0.0488.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 11-21, ec. (5.10)"
+    },
+    {
+      "id": "c5-06", "tema": "cap5-cortante-basal", "parcial": 2, "tipo": "vf",
+      "enunciado": "En un edificio de oficinas, el peso sísmico W incluye el 25 % de la carga viva de todos los pisos.",
+      "respuesta": false,
+      "explicacion": "El 25 % de la carga viva se suma solo en bodegas o áreas de almacenamiento (ec. 5.15 y 5.20). En oficinas W es solo carga muerta.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, ec. (5.15) y (5.20)"
+    },
+    {
+      "id": "c5-07", "tema": "cap5-cortante-basal", "parcial": 2, "tipo": "completar",
+      "enunciado": "Con NEC-2015: Sa = 0.864 g, I = 1, R = 8 y φP = φE = 1. Si W = 420 T, el cortante basal es V = ___ T.",
+      "respuesta": { "valor": 45.36, "tolerancia": 0.02 },
+      "explicacion": "Cs = 0.864/8 = 0.108; V = 0.108 × 420 = 45.36 T (Ej. 5.2).",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, p. 20"
+    },
+    {
+      "id": "c5-08", "tema": "cap5-cortante-basal", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Según la NEC-2015, para pórticos de hormigón armado con muros estructurales o mampostería, el período T = Ct·hn^α usa:",
+      "opciones": ["Ct = 0.055 y α = 0.9", "Ct = 0.055 y α = 0.75", "Ct = 0.072 y α = 0.8", "Ct = 0.073 y α = 0.75", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Con muros o mampostería el exponente baja a 0.75. Sin muros: 0.055 y 0.9.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, ec. (5.17)"
+    },
+    {
+      "id": "c5-09", "tema": "cap5-cortante-basal", "parcial": 2, "tipo": "incorrecta",
+      "enunciado": "Sobre el coeficiente sísmico Cs del ASCE 7-16, ¿cuál enunciado es falso?",
+      "opciones": ["Cs = SDS/(R/Ie)", "Cs no debe superar SD1/(T·R/Ie) cuando T ≤ TL", "Cs no debe ser menor que 0.044·SDS·Ie ni que 0.01", "Si S1 ≥ 0.6g, Cs ≥ 0.5·S1/(R/Ie)", "Cs no debe ser menor que el valor del espectro elástico"],
+      "respuesta": 4,
+      "explicacion": "Cs es el espectro dividido para R/Ie, así que siempre es menor que el elástico. Las otras cuatro son las ecuaciones (5.4) a (5.8).",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 11-21"
+    },
+    {
+      "id": "c5-10", "tema": "cap5-distribucion-vertical", "parcial": 2, "tipo": "multiple",
+      "enunciado": "En la distribución vertical Fx = Cvx·V, el exponente k vale 1 cuando:",
+      "opciones": ["T ≥ 2.5 s", "0.5 s < T < 2.5 s", "T ≤ 0.5 s", "El edificio tiene menos de 5 pisos", "NDLA"],
+      "respuesta": 2,
+      "explicacion": "k = 1 si T ≤ 0.5 s; k = 2 si T ≥ 2.5 s; entre ambos se interpola: k = 0.75 + 0.5T.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 22-23, ec. (5.24)"
+    },
+    {
+      "id": "c5-11", "tema": "cap5-distribucion-vertical", "parcial": 2, "tipo": "completar",
+      "enunciado": "Edificio con T = 0.535 s. El exponente de la distribución vertical es k = ___.",
+      "respuesta": { "valor": 1.02, "tolerancia": 0.01 },
+      "explicacion": "k = 0.75 + 0.5 × 0.535 = 1.0175 ≈ 1.02 (Ej. 5.3, dirección X).",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 25-30"
+    },
+    {
+      "id": "c5-12", "tema": "cap5-distribucion-vertical", "parcial": 2, "tipo": "vf",
+      "enunciado": "En la tabla de distribución vertical, h es la altura de entrepiso de cada nivel (3 m, 3 m, ...).",
+      "respuesta": false,
+      "explicacion": "h es la altura de cada piso medida desde la base. En el Ej. 5.3 el piso 2 está a 7 m.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 25-30"
+    },
+    {
+      "id": "c5-13", "tema": "cap5-predimensionamiento", "parcial": 2, "tipo": "multiple",
+      "enunciado": "En el predimensionamiento Ac = P/(α·f'c), el valor de α para una columna interior es:",
+      "opciones": ["0.17", "0.20", "0.21", "0.25", "NDLA"],
+      "respuesta": 3,
+      "explicacion": "Esquinera 0.17, exterior 0.20, interior 0.25. El profesor usa el promedio 0.21 en el Ej. 5.3.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 25-27"
+    },
+    {
+      "id": "c5-14", "tema": "cap5-predimensionamiento", "parcial": 2, "tipo": "vf",
+      "enunciado": "La reducción de carga viva del ASCE 7-16 se aplica también a la carga viva de la cubierta.",
+      "respuesta": false,
+      "explicacion": "En el Ej. 5.3 la carga viva de la terraza (0.07 T/m²) no se reduce; solo la de los pisos.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 25-26"
+    },
+    {
+      "id": "c5-15", "tema": "cap5-portal", "parcial": 2, "tipo": "correcta",
+      "enunciado": "¿Cuál es una hipótesis del método del portal?",
+      "opciones": ["Las columnas exteriores toman el doble de cortante que las interiores", "Los puntos de inflexión están a media altura de las columnas y a media luz de las vigas", "Las vigas son infinitamente rígidas", "El cortante de piso es igual a la fuerza aplicada en ese piso", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Las interiores toman el doble que las exteriores, y el cortante de piso es la suma de las fuerzas de ese piso y los de arriba.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 31-39 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-16", "tema": "cap5-portal", "parcial": 2, "tipo": "completar",
+      "enunciado": "Pórtico de 3 vanos. El cortante de un piso es 14.4 T. Por el método del portal, cada columna exterior toma ___ T.",
+      "respuesta": { "valor": 2.4, "tolerancia": 0.02 },
+      "explicacion": "3 vanos → 6 partes (1 + 2 + 2 + 1). 14.4/6 = 2.4 T (Ej. 5.4, piso 4).",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 31-39 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-17", "tema": "cap5-distribucion-horizontal", "parcial": 2, "tipo": "vf",
+      "enunciado": "Si el centro de masas coincide con el centro de rigidez, igual hay que considerar un momento torsor por excentricidad accidental.",
+      "respuesta": true,
+      "explicacion": "La excentricidad de diseño es e + 0.05L, así que aunque e = 0 queda 0.05L (Ej. 5.5: ex,d = 0.95 m).",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 40-52 (numeración del capítulo), ec. (5.34)"
+    },
+    {
+      "id": "c5-18", "tema": "cap5-irregularidades", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Según la NEC-SE-DS (Tabla 14), hay irregularidad de piso flexible cuando la rigidez lateral del piso es menor que:",
+      "opciones": ["el 70 % de la del piso superior, o el 80 % del promedio de los 3 pisos superiores", "el 50 % de la del piso superior", "el 130 % de la del piso inferior", "1.5 veces la del piso adyacente", "NDLA"],
+      "respuesta": 0,
+      "explicacion": "Tipo 1 en elevación: Kc < 0.70 KD o Kc < 0.80 (KD + KE + KF)/3. El 1.5 es de masa y el 1.3 de geometría.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 53-55 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-19", "tema": "cap5-irregularidades", "parcial": 2, "tipo": "vf",
+      "enunciado": "Un coeficiente φP = 0.9 reduce el cortante basal, porque multiplica al espectro.",
+      "respuesta": false,
+      "explicacion": "φP va en el denominador: Cs = I·Sa/(R·φP·φE). Un φ menor que 1 aumenta el cortante.",
+      "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, ec. (5.16)"
+    },
+    {
+      "id": "c5-20", "tema": "cap5-irregularidades", "parcial": 2, "tipo": "relacionar",
+      "enunciado": "Relacione cada irregularidad en elevación (NEC) con su condición.",
+      "opciones": { "izquierda": ["Piso flexible", "Distribución de masa", "Geométrica"], "derecha": ["a > 1.3 b", "Kc < 0.70 KD", "mD > 1.5 mE"] },
+      "respuesta": [1, 2, 0],
+      "explicacion": "Flexible = rigidez; masa = 1.5 veces la del piso adyacente; geométrica = dimensión del sistema resistente 1.3 veces la del piso adyacente.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 53-55 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-21", "tema": "cap5-derivas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Según la NEC-2015, el desplazamiento inelástico se obtiene como:",
+      "opciones": ["δxi = Cd·δxe/Ie", "δxi = 0.75·R·δxe", "δxi = R·δxe", "δxi = δxe/R", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "NEC: 0.75·R·δxe (ec. 5.37). La opción a) es la del ASCE 7-16 (ec. 5.2).",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 56-58 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-22", "tema": "cap5-derivas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "La deriva máxima permitida por la NEC-2015 para estructuras de mampostería es:",
+      "opciones": ["0.020", "0.015", "0.010", "0.007", "0.025"],
+      "respuesta": 2,
+      "explicacion": "Hormigón armado, acero y madera: 0.02. Mampostería: 0.01.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 56-58 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-23", "tema": "cap5-derivas", "parcial": 2, "tipo": "ordenar",
+      "enunciado": "Ordene el control de derivas.",
+      "opciones": ["Obtener δxe del análisis con fuerzas reducidas", "Amplificar: δxi = 0.75·R·δxe (NEC) o Cd·δxe/Ie (ASCE)", "Restar los desplazamientos de pisos consecutivos", "Dividir para la altura de entrepiso", "Comparar con el límite θa"],
+      "respuesta": [0, 1, 2, 3, 4],
+      "explicacion": "Primero se amplifica y después se resta; la deriva se calcula con desplazamientos inelásticos.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 56-58 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-24", "tema": "cap5-derivas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Según la NEC-2015, si el índice de estabilidad Qi está entre 0.1 y 0.3:",
+      "opciones": ["El efecto P-Δ se ignora", "Se multiplican las fuerzas y desplazamientos por 1/(1 − Qi)", "La estructura es inestable", "Se reduce R a la mitad", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Qi < 0.1: se ignora. Entre 0.1 y 0.3: fPΔ = 1/(1 − Qi). Mayor a 0.3: inestable.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 63-64 (numeración del capítulo)"
+    },
+    {
+      "id": "c5-25", "tema": "cap5-derivas", "parcial": 2, "tipo": "multiple",
+      "enunciado": "Para el análisis, la NEC-2015 indica inercias agrietadas de:",
+      "opciones": ["0.5 Ig en vigas y 0.8 Ig en columnas", "0.8 Ig en vigas y 0.5 Ig en columnas", "0.35 Ig en vigas y 0.7 Ig en columnas", "Ig en todos los elementos", "NDLA"],
+      "respuesta": 0,
+      "explicacion": "Vigas 0.5 Ig, columnas 0.8 Ig, muros 0.6 Ig en los dos primeros pisos, mampostería 0.5 Ig.",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 63-64 (numeración del capítulo)"
+    }
+  ]
+}

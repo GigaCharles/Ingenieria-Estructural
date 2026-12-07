@@ -1,0 +1,38 @@
+{
+  "id": "ej-5-4",
+  "titulo": "Ejemplo 5.4 · Método del portal y diseño preliminar de la viga del eje 2",
+  "capitulo": 5,
+  "parcial": 2,
+  "tema": "cap5-portal",
+  "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 31-39 (numeración del capítulo)",
+  "enunciado": "Para el edificio del Ej. 5.3, analice el pórtico del eje 2 con el método del portal (sismo en X) y predimensione la viga del piso 4 combinando cargas de gravedad y sismo.",
+  "datos": [
+    { "nombre": "Pórtico", "valor": "Eje 2: vanos de 6, 7 y 6 m; columnas de 40 cm" },
+    { "nombre": "Fuerzas", "valor": "F5 = F4 = 28.7/4 ≈ 7.2 T por pórtico (4 pórticos en X)" },
+    { "nombre": "Cargas", "valor": "wD + wPP = 0.70 T/m² (solo vigas), wL = 0.25 T/m²; ancho tributario 4.5 m" },
+    { "nombre": "Sismo", "valor": "SDS = 0.90 g, ρ = 1" },
+    { "nombre": "Hormigón", "valor": "f'c = 280 kgf/cm²" }
+  ],
+  "modulo": "portal",
+  "entradas": { "vanos": [6, 7, 6], "alturas": [4, 3, 3, 3, 3], "fuerzas": [2.2, 3.8, 5.5, 7.2, 7.2], "bcol": 0.4, "pisoMuestra": 4 },
+  "pasos": [
+    { "seccion": "1) Cargas de gravedad en la viga", "titulo": "Carga muerta por metro", "formula": "q_D = w_D\\,a_{trib}", "sustitucion": "q_D = 0.70 \\times 4.5", "resultado": "3.15", "unidad": "T/m", "norma": "" },
+    { "seccion": "1) Cargas de gravedad en la viga", "titulo": "Momento por carga muerta (luz libre promedio 6.1 m)", "formula": "M_D = \\dfrac{q_D\\,l_n^2}{10}", "sustitucion": "M_D = \\dfrac{3.15 \\times 6.1^2}{10}", "resultado": "−11.72", "unidad": "T·m", "norma": "ACI 318-19 Tabla 6.5.2", "nota": "ln = 5.6 y 6.6 m; promedio 6.1 m." },
+    { "seccion": "1) Cargas de gravedad en la viga", "titulo": "Momento por carga viva", "formula": "q_L = 0.25 \\times 4.5 = 1.13", "sustitucion": "M_L = \\dfrac{1.13 \\times 6.1^2}{10}", "resultado": "−4.20", "unidad": "T·m", "norma": "" },
+    { "seccion": "2) Método del portal (sismo en X)", "titulo": "Columnas del piso 5", "formula": "V_{ext} = \\dfrac{F_5}{6}", "sustitucion": "V_{ext} = \\dfrac{7.2}{6}", "resultado": "1.2", "unidad": "T", "norma": "", "nota": "3 vanos → 2 exteriores (1 parte) + 2 interiores (2 partes) = 6 partes." },
+    { "seccion": "2) Método del portal (sismo en X)", "titulo": "Columnas del piso 4", "formula": "V_{ext} = \\dfrac{F_5 + F_4}{6}", "sustitucion": "V_{ext} = \\dfrac{7.2 + 7.2}{6}", "resultado": "2.4", "unidad": "T", "norma": "" },
+    { "seccion": "2) Método del portal (sismo en X)", "titulo": "Subestructuras (cortantes en las vigas)", "formula": "", "sustitucion": "C_y = 0.6;\\ A_y = 0.6;\\ F_x = 6;\\ F_y = 1.8;\\ D_y = 2.4", "resultado": "", "unidad": "T", "norma": "", "nota": "Equilibrio de cada parte cortada en los puntos de inflexión." },
+    { "seccion": "2) Método del portal (sismo en X)", "titulo": "Momento sísmico en la columna exterior del piso 4", "formula": "M_c = V_c\\,\\dfrac{h}{2}\\quad(5.27)", "sustitucion": "M_E = 2.4 \\times 1.5", "resultado": "3.6", "unidad": "T·m", "norma": "Cap. 5 ec. (5.27)" },
+    { "seccion": "2) Método del portal (sismo en X)", "titulo": "Momento sísmico en la viga del piso 4", "formula": "M_v = V_v\\,\\dfrac{l}{2}\\quad(5.28)", "sustitucion": "M_E = 1.8 \\times \\dfrac{6}{2} = 5.40;\\quad \\text{en la cara: } 5.40 \\times \\dfrac{2.8}{3}", "resultado": "5.00", "unidad": "T·m", "norma": "Cap. 5 ec. (5.28)", "nota": "5.40 × 2.8/3 = 5.04; el profesor anota 5.00." },
+    { "seccion": "3) Combinaciones y sección de la viga", "titulo": "Combinación de gravedad", "formula": "M_u = 1.2\\,D + 1.6\\,L", "sustitucion": "M_u = 1.2(11.72) + 1.6(4.20)", "resultado": "20.78", "unidad": "T·m", "norma": "ASCE 7-16 2.3.1" },
+    { "seccion": "3) Combinaciones y sección de la viga", "titulo": "Combinación con sismo (controla)", "formula": "M_u = (1.2 + 0.2\\,S_{DS})\\,D + \\rho\\,Q_E + 0.5\\,L", "sustitucion": "M_u = (1.2 + 0.2 \\times 0.9)(11.72) + 1.0(5.00) + 0.5(4.20)", "resultado": "23.27", "unidad": "T·m", "norma": "ASCE 7-16 12.4.2.3" },
+    { "seccion": "3) Combinaciones y sección de la viga", "titulo": "Sección por flexión", "formula": "b\\,d^2 = \\dfrac{M_u}{K_u},\\quad K_u = 40.6\\ (f'_c = 280)", "sustitucion": "b\\,d^2 = \\dfrac{23.27 \\times 10^5}{40.6} = 57324;\\quad b = 25 \\Rightarrow d = 48", "resultado": "25 × 55", "unidad": "cm", "norma": "" },
+    { "seccion": "4) Cortante en la viga", "titulo": "Cortantes de gravedad", "formula": "V = 1.15\\,\\dfrac{q\\,l_n}{2}", "sustitucion": "V_D = 1.15 \\times \\dfrac{3.15 \\times 6.1}{2} = 11.05;\\quad V_L = 4.00", "resultado": "Vu = 19.66 (1.2D + 1.6L)", "unidad": "T", "norma": "ACI 318-19 Tabla 6.5.4" },
+    { "seccion": "4) Cortante en la viga", "titulo": "Resistencia del hormigón", "formula": "V_c = 0.53\\sqrt{f'_c}\\,b\\,d", "sustitucion": "V_c = 0.53\\sqrt{280} \\times 25 \\times 49/1000", "resultado": "10.86", "unidad": "T", "norma": "ACI 318-19 22.5.5.1" },
+    { "seccion": "4) Cortante en la viga", "titulo": "Cortante que toman los estribos", "formula": "V_s = \\dfrac{V_u}{\\phi} - V_c", "sustitucion": "V_s = \\dfrac{19.05}{0.75} - 10.86 = 14.54 < 45.10", "resultado": "Cumple", "unidad": "", "norma": "ACI 318-19 22.5.1.2", "nota": "La diapositiva usa Vu = 19.05 T (combinación con sismo). Con 19.66 T: Vs = 15.35 T, que también cumple." },
+    { "seccion": "5) Secciones finales", "titulo": "Vigas y columnas por piso", "formula": "", "sustitucion": "", "resultado": "", "unidad": "", "norma": "",
+      "tabla": { "columnas": ["Piso", "Viga (mm)", "Columna (mm)"], "filas": [["5", "250 × 550", "400 × 400"], ["4", "250 × 550", "400 × 400"], ["3", "250 × 550", "400 × 500"], ["2", "250 × 600", "400 × 500"], ["1", "250 × 600", "400 × 600"]] } }
+  ],
+  "graficos": [],
+  "comentario": "En la calculadora, las fuerzas de los pisos 3 a 1 (5.5, 3.8 y 2.2 T) salen de dividir la tabla del Ej. 5.3 para los 4 pórticos; el profesor solo usa los pisos 5 y 4."
+}

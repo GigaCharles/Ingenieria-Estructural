@@ -1,0 +1,83 @@
+{
+  "titulo": "Espectros de diseño (Capítulo 4)",
+  "preguntas": [
+    {
+      "id": "c4e-01", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Los códigos basan el diseño sismorresistente en el sismo de diseño (DBE), con período de retorno de 475 años. Este sismo es el que tiene una probabilidad de ser excedido de:",
+      "opciones": ["10 % en 75 años", "2 % en 50 años", "10 % en 475 años", "2 % en 475 años", "NDLA"],
+      "respuesta": 4,
+      "explicacion": "475 años equivalen a 10 % de probabilidad de excedencia en 50 años. Ninguna opción lo dice, por eso la respuesta es NDLA.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 16"
+    },
+    {
+      "id": "c4e-02", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "completar",
+      "enunciado": "Edificio en Guayaquil (Z = 0.40, Costa) sobre suelo D (Fa = 1.2). La meseta del espectro elástico NEC-2015 vale η·Z·Fa = ___ g.",
+      "respuesta": { "valor": 0.864, "tolerancia": 0.02 },
+      "explicacion": "η = 1.8 en la Costa: 1.8 × 0.40 × 1.2 = 0.864 g (Ejemplo 4.2).",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 22"
+    },
+    {
+      "id": "c4e-03", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "vf",
+      "enunciado": "En la NEC-2015, el exponente r de la rama descendente del espectro vale 1.5 para suelo tipo E y 1.0 para suelos A a D.",
+      "respuesta": true,
+      "explicacion": "Así lo indica el paso 5 del espectro NEC: r = 1.0 para A a D y r = 1.5 para E. Por eso en suelo E la curva cae más lento.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 19"
+    },
+    {
+      "id": "c4e-04", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "incorrecta",
+      "enunciado": "¿Cuál de los siguientes enunciados es falso en relación al factor η de la NEC-2015?",
+      "opciones": ["η = 1.8 para las provincias de la Costa, excepto Esmeraldas", "η = 2.48 para la Sierra, Esmeraldas y Galápagos", "η = 2.6 para las provincias del Oriente", "η es la razón entre Sa (T = 0.1 s) y el PGA", "η depende del tipo de suelo"],
+      "respuesta": 4,
+      "explicacion": "η depende de la región del país, no del suelo. El suelo entra a través de Fa, Fd y Fs.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, pp. 19-20"
+    },
+    {
+      "id": "c4e-05", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Un estudio de suelos da un número de golpes N = 40. Según la NEC-2015, el perfil de suelo es tipo:",
+      "opciones": ["A", "B", "C", "D", "NDLA"],
+      "respuesta": 3,
+      "explicacion": "Suelo D: 50 > N ≥ 15. El tipo C requiere N ≥ 50.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, pp. 17 y 22"
+    },
+    {
+      "id": "c4e-06", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "ordenar",
+      "enunciado": "Ordene los pasos para construir el espectro elástico de diseño NEC-2015.",
+      "opciones": ["Determinar el factor de zona Z", "Clasificar el suelo y leer Fa, Fd y Fs", "Elegir η según la región", "Calcular To y Tc", "Calcular Sa en cada región del espectro"],
+      "respuesta": [0, 1, 2, 3, 4],
+      "explicacion": "Primero el peligro en roca (Z), luego el suelo, la región, los períodos límite y al final las ordenadas.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, pp. 16-19"
+    },
+    {
+      "id": "c4e-07", "tema": "cap4-espectro-asce", "parcial": 1, "tipo": "relacionar",
+      "enunciado": "Relacione cada parámetro del ASCE 7-16 con su significado.",
+      "opciones": { "izquierda": ["Ss", "S1", "SDS", "TL"], "derecha": ["Aceleración espectral MCE en roca para 0.2 s", "Aceleración espectral MCE en roca para 1 s", "2/3 de la aceleración ajustada por sitio en período corto", "Período de transición a períodos largos"] },
+      "respuesta": [0, 1, 2, 3],
+      "explicacion": "Ss y S1 vienen del mapa (roca, MCE). SDS = 2/3·Fa·Ss. TL separa las regiones 3 y 4.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, pp. 3-4"
+    },
+    {
+      "id": "c4e-08", "tema": "cap4-espectro-inelastico", "parcial": 1, "tipo": "correcta",
+      "enunciado": "¿Cuál de los siguientes enunciados es verdadero respecto al espectro inelástico de diseño?",
+      "opciones": ["Se obtiene multiplicando las ordenadas del espectro elástico por R", "Se obtiene dividiendo las ordenadas elásticas para R y multiplicando por el factor de importancia", "Para un edificio de oficinas el factor de importancia es 1.5", "La estructura diseñada con él debe permanecer elástica ante el sismo severo", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "Se divide para R y se multiplica por I (1.0 en edificios convencionales). La estructura sí entra en el rango inelástico: necesita ductilidad.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 25"
+    },
+    {
+      "id": "c4e-09", "tema": "cap4-espectro-nec", "parcial": 1, "tipo": "caso",
+      "enunciado": "Se diseña un edificio de oficinas en Guayaquil sobre suelo con N = 40 (datos del Ejemplo 4.2: To = 0.127 s, Tc = 0.70 s, η·Z·Fa = 0.864 g). El período fundamental estimado es T = 1.0 s. ¿Cuánto vale Sa según la NEC-2015?",
+      "opciones": ["0.864 g", "0.605 g", "0.480 g", "0.302 g", "NDLA"],
+      "respuesta": 1,
+      "explicacion": "T = 1.0 s > Tc, región 3 con r = 1: Sa = 0.864 × (0.70/1.0) = 0.605 g.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 22"
+    },
+    {
+      "id": "c4e-10", "tema": "cap4-espectro-asce", "parcial": 1, "tipo": "multiple",
+      "enunciado": "Según el ASCE 7-16, el período T0 donde termina la rama ascendente del espectro de diseño se calcula como:",
+      "opciones": ["0.2·SD1/SDS", "SD1/SDS", "0.1·Fs·Fd/Fa", "0.55·Fs·Fd/Fa", "NDLA"],
+      "respuesta": 0,
+      "explicacion": "T0 = 0.2·Ts = 0.2·SD1/SDS. Las opciones c y d son To y Tc de la NEC.",
+      "fuente": "CAPITULO 4 - IE 2024.pdf, p. 3"
+    }
+  ]
+}

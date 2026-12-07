@@ -1,0 +1,32 @@
+{
+  "modulo": "cargas",
+  "casos": [
+    {
+      "nombre": "Cap. 1, tabla de cargas de losas · oficinas (Lo = 0.25 T/m²)",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 10",
+      "entradas": { "norma": "nec", "usarLo": "si", "ocupacion": "manual", "Lo": 0.25, "reunion": "no", "D": 0.63, "Lr": 0, "S": 0, "R": 0, "W": 0, "E": 0 },
+      "variantes": [
+        { "entradas": { "D": 0.63 }, "resultados": { "c2": "1.16" } },
+        { "entradas": { "D": 0.68 }, "resultados": { "c2": "1.22" } },
+        { "entradas": { "D": 0.74 }, "resultados": { "c2": "1.29" } }
+      ],
+      "explicacion": "wu = 1.2 wD + 1.6 wL (combinación 2 de la NEC). El profesor luego redondea hacia arriba (1.20, 1.25, 1.30)."
+    },
+    {
+      "nombre": "Cap. 1, tabla de cargas de losas · multifamiliar (Lo = 0.20 T/m²)",
+      "fuente": "CAPITULO 1- IE 2024.pdf, p. 10",
+      "entradas": { "norma": "nec", "usarLo": "si", "ocupacion": "manual", "Lo": 0.20, "reunion": "no", "D": 0.63, "Lr": 0, "S": 0, "R": 0, "W": 0, "E": 0 },
+      "variantes": [
+        { "entradas": { "D": 0.63 }, "resultados": { "c2": "1.08" } },
+        { "entradas": { "D": 0.68 }, "resultados": { "c2": "1.14" } },
+        { "entradas": { "D": 0.74 }, "resultados": { "c2": "1.21" } }
+      ]
+    },
+    {
+      "nombre": "Tarea 2 · carga última de la viga (1.2D + 1.6L)",
+      "fuente": "Tarea 2 (enunciado): D = 3.25 T/m, L = 0.75 T/m",
+      "entradas": { "norma": "nec", "usarLo": "no", "ocupacion": "Edificios de oficinas · oficinas", "reunion": "no", "D": 3.25, "L": 0.75, "Lr": 0, "S": 0, "R": 0, "W": 0, "E": 0 },
+      "resultados": { "c2": "5.10", "max": "5.10" }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ej-5-1",
+  "titulo": "Ejemplo 5.1 · Cortante basal con ASCE 7-16 (edificio de 4 pisos)",
+  "capitulo": 5,
+  "parcial": 2,
+  "tema": "cap5-cortante-basal",
+  "fuente": "CAPITULO 5 Parte 1 IE 2024.pdf, pp. 15-17",
+  "enunciado": "Edificio de 4 pisos de pórticos de hormigón resistentes a momento (PCRM), con planta de 100 m² y alturas de entrepiso de 4, 3, 3 y 3 m. Calcule el período aproximado, el peso sísmico y el cortante basal con ASCE 7-16.",
+  "datos": [
+    { "nombre": "Área en planta", "valor": "A = 100 m²" },
+    { "nombre": "Alturas", "valor": "4 + 3 + 3 + 3 = 13 m (42.64 ft)" },
+    { "nombre": "Sistema", "valor": "Pórticos de hormigón resistentes a momento, R = 8, Ie = 1.0" },
+    { "nombre": "Parámetros sísmicos", "valor": "SDS = 1.0 g, SD1 = 0.51 g" }
+  ],
+  "modulo": "cortante",
+  "entradas": { "norma": "asce", "objetivo": "cortante", "alturas": [4, 3, 3, 3], "pesos": [105, 105, 105, 105], "sistemaASCE": "PCRM", "metodoTa": "promedio", "origenASCE": "dados", "SDSdado": 1.0, "SD1dado": 0.51, "S1": "", "Ie": 1.0, "R": 8 },
+  "pasos": [
+    { "seccion": "1) Período aproximado", "titulo": "Con Ct (hn en pies)", "formula": "T_a = C_t\\,h_n^{\\,x}\\quad(5.10)", "sustitucion": "T_a = 0.016 \\times 42.64^{0.9}", "resultado": "0.47", "unidad": "s", "norma": "ASCE 7-16 12.8.2.1" },
+    { "seccion": "1) Período aproximado", "titulo": "Con el número de pisos", "formula": "T_a = 0.1\\,N\\quad(5.12)", "sustitucion": "T_a = 0.1 \\times 4", "resultado": "0.40", "unidad": "s", "norma": "ASCE 7-16 ec. 12.8-8" },
+    { "seccion": "1) Período aproximado", "titulo": "Período adoptado (promedio)", "formula": "T = \\dfrac{0.47 + 0.40}{2}", "sustitucion": "", "resultado": "0.435", "unidad": "s", "norma": "" },
+    { "seccion": "2) Peso sísmico", "titulo": "Espesor de la losa", "formula": "h_{mín} = \\dfrac{L}{18.5}", "sustitucion": "h_{mín} = \\dfrac{5}{18.5} = 0.27\\ \\text{m}", "resultado": "Se adopta 0.30", "unidad": "m", "norma": "ACI 318-19 Tabla 9.3.1.1" },
+    { "seccion": "2) Peso sísmico", "titulo": "Carga muerta por m²", "formula": "w_D + w_{pp}", "sustitucion": "0.74 + 0.30 = 1.04", "resultado": "Se adopta 1.05", "unidad": "T/m²", "norma": "", "nota": "Oficinas: la carga viva no entra en W (solo 25 % en bodegas)." },
+    { "seccion": "2) Peso sísmico", "titulo": "Peso sísmico total", "formula": "W = w\\,A\\,N", "sustitucion": "W = 1.05 \\times 100 \\times 4", "resultado": "420", "unidad": "T", "norma": "ASCE 7-16 12.7.2" },
+    { "seccion": "3) Coeficiente sísmico", "titulo": "Cs", "formula": "C_s = \\dfrac{S_{DS}}{R/I_e}\\quad(5.4)", "sustitucion": "C_s = \\dfrac{1.0}{8/1}", "resultado": "0.125", "unidad": "", "norma": "ASCE 7-16 ec. 12.8-2" },
+    { "seccion": "3) Coeficiente sísmico", "titulo": "Límite superior", "formula": "C_s \\le \\dfrac{S_{D1}}{T\\,(R/I_e)}\\quad(5.5)", "sustitucion": "\\dfrac{0.51}{0.435 \\times 8} = 0.147 > 0.125", "resultado": "Cumple", "unidad": "", "norma": "ASCE 7-16 ec. 12.8-3" },
+    { "seccion": "3) Coeficiente sísmico", "titulo": "Límite inferior", "formula": "C_{s,mín} = 0.044\\,S_{DS}\\,I_e\\quad(5.7)", "sustitucion": "0.044 \\times 1.0 \\times 1 = 0.044 < 0.125", "resultado": "Cumple", "unidad": "", "norma": "ASCE 7-16 ec. 12.8-5" },
+    { "seccion": "4) Cortante basal", "titulo": "V", "formula": "V = C_s\\,W\\quad(5.3)", "sustitucion": "V = 0.125 \\times 420", "resultado": "52.5", "unidad": "T", "norma": "ASCE 7-16 ec. 12.8-1" }
+  ],
+  "graficos": [],
+  "comentario": "En la calculadora el peso se ingresa por piso: 105 T en cada uno de los 4 pisos (1.05 × 100)."
+}

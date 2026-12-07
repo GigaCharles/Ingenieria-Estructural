@@ -1,0 +1,42 @@
+{
+  "id": "tarea-7",
+  "titulo": "Tarea 7 · Losas nervadas en una y dos direcciones (oficinas, f'c = 240)",
+  "capitulo": "losas",
+  "parcial": 2,
+  "tema": "losas-nervadas",
+  "fuente": "Tarea # 7.pdf (enunciado); resolución: Tarea 7 - Losas nervadas (resolucion).pdf (no es del profesor)",
+  "enunciado": "Edificio de oficinas, f'c = 240 kgf/cm². Losa 1: losa nervada en una dirección, 3 vanos de 6 m en X y 4 vanos de 4.5 m en Y, vigas de 0.35 m. Losa 2: losa nervada en dos direcciones, 3 × 4 paneles de 8 × 8 m. Diseñe los nervios.",
+  "datos": [
+    { "nombre": "Materiales", "valor": "f'c = 240 kgf/cm², fy = 4200 kgf/cm² (supuesto)" },
+    { "nombre": "Nervios", "valor": "bw = 10 cm cada 50 cm, bloques de 40 cm, loseta de 5 cm (supuestos; medidas usuales del Cap. 1, Fig. 1.13)" },
+    { "nombre": "Pesos", "valor": "Hormigón 2.4 T/m³, bloques 0.8 T/m³" },
+    { "nombre": "Cargas", "valor": "Viva de oficinas 0.25 T/m²; muertas adicionales 0.10 + 0.20 + 0.04 = 0.34 T/m²" },
+    { "nombre": "Peralte efectivo", "valor": "d = h − 3 cm (una dirección), d = h − 4 cm (dos direcciones)" }
+  ],
+  "modulo": "losas",
+  "entradasBase": { "ts": 5, "bw": 10, "sep": 50, "gc": 2.4, "gb": 0.8, "wAdic": 0.34, "wL": 0.25, "redondeo": "si", "fc": 240, "fy": 4200, "bv": 0.35 },
+  "casos": [
+    { "id": "losa1", "nombre": "Losa 1 · una dirección (vanos de 4.5 m)", "entradas": { "tipo": "una", "L": 4.5, "vanos": 4, "h": "", "rec": 3 } },
+    { "id": "losa2-c1", "nombre": "Losa 2 · panel interior (caso 1)", "entradas": { "tipo": "dos", "S": 8, "Llarga": 8, "caso": 1, "h": 30, "rec": 4 } },
+    { "id": "losa2-c2", "nombre": "Losa 2 · panel de borde (caso 2)", "entradas": { "tipo": "dos", "S": 8, "Llarga": 8, "caso": 2, "h": 30, "rec": 4 } },
+    { "id": "losa2-c3", "nombre": "Losa 2 · panel de esquina (caso 3)", "entradas": { "tipo": "dos", "S": 8, "Llarga": 8, "caso": 3, "h": 30, "rec": 4 } }
+  ],
+  "pasos": [
+    { "seccion": "Losa 1 · Una dirección", "titulo": "Espesor", "formula": "h_{mín} = \\dfrac{L}{18.5}", "sustitucion": "h_{mín} = \\dfrac{450}{18.5} = 24.3\\ \\text{cm}", "resultado": "h = 25 cm (hc = 20 cm)", "unidad": "", "norma": "ACI 318-19 Tabla 9.3.1.1", "nota": "Los nervios van en la dirección corta (4.5 m); ln = 4.5 − 0.35 = 4.15 m." },
+    { "seccion": "Losa 1 · Una dirección", "titulo": "Cargas", "formula": "w_D = 0.46 + 1.12\\,h_c", "sustitucion": "w_D = 0.46 + 1.12 \\times 0.20 = 0.684;\\quad w_u = 1.2(0.684) + 1.6(0.25) = 1.221", "resultado": "wu = 1.25 T/m² → qu = 0.625 T/m por nervio", "unidad": "", "norma": "ACI 318-19 Tabla 5.3.1", "nota": "0.46 = loseta (0.12) + cargas adicionales (0.34). 1.12 hc = nervios (0.2 × 2.4) + bloques (0.8 × 0.8)." },
+    { "seccion": "Losa 1 · Una dirección", "titulo": "Momentos por nervio (qu·ln² = 10.764 T·m)", "formula": "M_u = C\\,q_u\\,l_n^2", "sustitucion": "", "resultado": "", "unidad": "", "norma": "ACI 318-19 Tabla 6.5.2",
+      "tabla": { "columnas": ["Ubicación", "Coef.", "Mu (T·m)", "As (cm²)", "Barras"], "filas": [["Apoyo exterior (−)", "1/24", "0.449", "0.73 (mín.)", "1φ10"], ["Vano extremo (+)", "1/14", "0.769", "1.03", "1φ12"], ["Primer apoyo interior (−)", "1/10", "1.076", "1.44", "1φ14"], ["Vanos interiores (+)", "1/16", "0.673", "0.90", "1φ12"], ["Apoyos interiores (−)", "1/11", "0.979", "1.31", "1φ14"]], "muestra": "As = Mu/(3400·d) con d = 22 cm: 1.076 × 10⁵/74800 = 1.44 cm²" } },
+    { "seccion": "Losa 1 · Una dirección", "titulo": "Peralte y acero mínimo", "formula": "d = \\sqrt{\\dfrac{M_u}{K_u\\,b_w}},\\ K_u = 0.145f'_c = 34.8", "sustitucion": "d = \\sqrt{\\dfrac{1.076 \\times 10^5}{34.8 \\times 10}} = 17.6 < 22\\ \\text{cm};\\quad A_{s,mín} = 0.00333 \\times 10 \\times 22", "resultado": "As,mín = 0.73 cm²", "unidad": "", "norma": "ACI 318-19 9.6.1.2" },
+    { "seccion": "Losa 1 · Una dirección", "titulo": "Cortante", "formula": "V_u = 1.15\\,\\dfrac{q_u\\,l_n}{2} = 1.491;\\quad V_{u,d} = 1.491 - 0.625 \\times 0.22", "sustitucion": "\\phi V_c = 0.75 \\times 1.1 \\times 0.53\\sqrt{240} \\times 10 \\times 22 = 1.49\\ \\text{T}", "resultado": "Vu,d = 1.354 T < 1.49 T: cumple", "unidad": "", "norma": "ACI 318-19 9.8.1.5" },
+    { "seccion": "Losa 1 · Una dirección", "titulo": "Loseta y vigas", "formula": "A_{s,t} = 0.0018 \\times 100 \\times 5", "sustitucion": "", "resultado": "0.90 cm²/m → malla φ6 @ 25 cm. Carga a las vigas: 2.59, 5.58 y 5.19 T/m", "unidad": "", "norma": "ACI 318-19 24.4.3.2" },
+
+    { "seccion": "Losa 2 · Dos direcciones", "titulo": "Espesor", "formula": "h_{mín} = \\dfrac{l_n(0.8 + f_y/14000)}{36 + 9\\beta}", "sustitucion": "h_{mín} = \\dfrac{765 \\times 1.10}{45} = 18.7\\ \\text{cm}", "resultado": "h = 30 cm (heq = 21.5 cm)", "unidad": "", "norma": "ACI 318-19 Tabla 8.3.1.2", "nota": "Con h = 25 cm la altura equivalente es 18.1 cm < 18.7: no cumple. Se suponen vigas de 35 × 70 (αf = 2.61 interior, 4.23 de borde, ambos > 2)." },
+    { "seccion": "Losa 2 · Dos direcciones", "titulo": "Cargas", "formula": "w_D = 0.46 + 1.376\\,h_c", "sustitucion": "w_D = 0.46 + 1.376 \\times 0.25 = 0.804;\\quad w_u = 1.365", "resultado": "wu = 1.40 T/m²; wS² = 89.6 T·m/m (m = 1)", "unidad": "", "norma": "", "nota": "En dos direcciones los nervios ocupan 1 − 0.8² = 0.36 del área." },
+    { "seccion": "Losa 2 · Dos direcciones", "titulo": "Momentos por metro (Método 2)", "formula": "M = C\\,w\\,S^2\\quad(2.12)", "sustitucion": "", "resultado": "", "unidad": "", "norma": "Método 2, Tabla 2.1",
+      "tabla": { "columnas": ["Panel", "M− continuo", "M− discontinuo", "M+"], "filas": [["Caso 1 (interior)", "2.957", "—", "2.240"], ["Caso 2 (borde)", "3.674", "1.882", "2.778"], ["Caso 3 (esquina)", "4.390", "2.240", "3.315"]], "muestra": "Por nervio: × 0.5. Franja de columna: × 2/3. As = Mu/(3400 × 26) = Mu/88400." } },
+    { "seccion": "Losa 2 · Dos direcciones", "titulo": "Cortante", "formula": "V = \\dfrac{w\\,S}{3} = 3.733\\ \\text{T/m} \\Rightarrow 1.867\\ \\text{T por nervio}", "sustitucion": "\\phi V_c = 1.761\\ \\text{T};\\quad V_{u,d} = 1.740\\ \\text{T}", "resultado": "Cumple por poco: se maciza una franja de 0.50 m junto a las vigas", "unidad": "", "norma": "ACI 318-19 9.8.1.5" },
+    { "seccion": "Losa 2 · Dos direcciones", "titulo": "Carga sobre las vigas", "formula": "w = \\dfrac{wS}{3}\\ (2.13);\\quad \\dfrac{wS}{3}\\cdot\\dfrac{3-m^2}{2}\\ (2.14)", "sustitucion": "", "resultado": "3.73 T/m (viga de borde) y 7.47 T/m (viga interior)", "unidad": "", "norma": "" }
+  ],
+  "graficos": [],
+  "comentario": "Esta resolución no es del profesor. El enunciado solo da f'c = 240 kgf/cm² y uso de oficinas; fy y las medidas de los nervios son supuestos válidos según el Cap. 1, Fig. 1.13. El acero sigue el Cap. 1, ec. 1.4: As = Mu/(φ·j·d·fy) con φ = j = 0.9, es decir Mu/(3400·d). wu se redondea hacia arriba (Cap. 1, nota 1 de la tabla); aquí a múltiplos de 0.05 T/m², que es una aproximación."
+}

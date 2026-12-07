@@ -1,0 +1,12 @@
+{
+  "modulo": "portal",
+  "casos": [
+    {
+      "nombre": "Ej. 5.4 · Pórtico del eje 2 (pisos 5 y 4)",
+      "fuente": "CAPITULO 5 Parte 3 IE 2024.pdf, pp. 31-39 (numeración del capítulo)",
+      "entradas": { "vanos": [6, 7, 6], "alturas": [4, 3, 3, 3, 3], "fuerzas": [2.2, 3.8, 5.5, 7.2, 7.2], "bcol": 0.4, "pisoMuestra": 4 },
+      "resultados": { "partes": "6", "piso.5.Vext": "1.2", "piso.4.V": "14.4", "piso.4.Vext": "2.4", "piso.4.Vint": "4.8", "piso.4.Mext": "3.6", "piso.5.Vv": "0.6", "piso.4.Mv": "5.40", "piso.4.Vv": "1.8", "piso.4.Mcara": "5.00" },
+      "explicacion": "Las fuerzas de los pisos 5 y 4 (7.2 T) son las del profesor: F/4 pórticos. Las de los pisos 3 a 1 se tomaron de la tabla del Ej. 5.3 dividida para 4 y no afectan a los valores revisados. Momento en la cara: 5.40 × 2.8/3 = 5.04 T·m; el profesor anota 5.00."
+    }
+  ]
+}
